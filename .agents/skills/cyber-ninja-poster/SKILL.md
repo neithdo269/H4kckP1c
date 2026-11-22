@@ -105,3 +105,22 @@ Twitter có thể ẩn hoặc đổi tên nút bấm, nhưng phím tắt `Ctrl +
 | **Chạy lịch 2.5h tàng hình 100%** | Nhấp đúp `start_silent.vbs` | Laptop |
 | **Khởi động đồng bộ hình nền Tablet** | `python sync_tab_wallpaper.py` | Termux (Tab A9) |
 | **Sao lưu Google Drive thủ công** | `python gdrive_uploader.py` | Laptop |
+
+---
+
+## 6. Quy Trình Kiểm Thử Chuẩn (Skill Verification Protocol)
+
+Để kiểm chứng tính toàn vẹn 100% của bộ skill và toàn bộ hệ sinh thái:
+
+1. **Kiểm tra tính toàn vẹn 7 thành phần của Skill**:
+   ```powershell
+   python verify_skill.py
+   ```
+   *(Kiểm tra: SKILL.md, 6 chủ đề cốt lõi, 6 file mã nguồn, Win32 Wallpaper API, Máy chủ Port 8080, Thư mục lưu trữ ngày, Bộ giáp thích ứng Resilience).*
+
+2. **Kiểm thử 5 lần sinh ảnh AI & Đổi hình nền song kiếm**:
+   ```powershell
+   python test_5_runs.py
+   ```
+   *(Chạy 5 chủ đề tiêu biểu với Multi-Model Waterfall, giãn cách 45s, đổi hình nền Windows và phát sóng sang Tab A9).*
+
