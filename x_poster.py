@@ -15,6 +15,21 @@ ENV_FILE = BASE_DIR / ".env"
 # Mặc định: Mỗi 2.5 giờ đăng 1 bài (2 giờ 30 phút) và tự động đổi hình nền Desktop Windows
 DEFAULT_INTERVAL_HOURS = 2.5
 
+def notify_windows(title: str, message: str):
+    """Gửi thông báo Windows Toast Notification khi có cảnh báo quan trọng."""
+    try:
+        ps_cmd = f"""
+        [reflection.assembly]::loadwithpartialname('System.Windows.Forms') | Out-Null
+        $notify = New-Object System.Windows.Forms.NotifyIcon
+        $notify.Icon = [System.Drawing.SystemIcons]::Information
+        $notify.Visible = $True
+        $notify.ShowBalloonTip(5000, '{title}', '{message}', [System.Windows.Forms.ToolTipIcon]::Warning)
+        """
+        import subprocess
+        subprocess.run(["powershell", "-NoProfile", "-Command", ps_cmd], check=False, timeout=5)
+    except Exception:
+        pass
+
 def set_windows_wallpaper(image_path) -> bool:
     """Tự động đổi hình nền Desktop Windows sang tấm ảnh tương ứng."""
     try:
@@ -260,20 +275,89 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
         page.on("response", on_response)
         
         try:
+            # Danh sách Selector Đa Tầng (Adaptive Selectors) phòng trường hợp X thay đổi cấu trúc DOM
+            EDITOR_SELECTORS = [
+                '[data-testid="tweetTextarea_0"]',
+                'div[role="textbox"][contenteditable="true"]',
+                'div[data-testid="tweetTextarea_0_label"]',
+                'div[aria-label="Post text"]',
+                'div[aria-label="Soạn bài viết"]',
+                'div.public-DraftEditor-content'
+            ]
+            FILE_SELECTORS = [
+                'input[data-testid="fileInput"]',
+                'input[type="file"][accept*="image"]',
+                'input[type="file"]'
+            ]
+            BUTTON_SELECTORS = [
+                '[data-testid="tweetButton"]',
+                '[data-testid="tweetButtonInline"]',
+                'button:has-text("Post")',
+                'button:has-text("Đăng")',
+                'button[role="button"][data-testid*="tweet"]'
+            ]
+
+            def find_first_element(selectors, timeout_sec=8):
+                end_time = time.time() + timeout_sec
+                while time.time() < end_time:
+                    for sel in selectors:
+                        try:
+                            el = page.query_selector(sel)
+                            if el and el.is_visible():
+                                return el
+                        except Exception:
+                            pass
+                    time.sleep(0.4)
+                return None
+
             page.goto("https://x.com/compose/post", wait_until="domcontentloaded", timeout=45000)
             time.sleep(2)
 
+            # Use Case 1: Kiểm tra xem phiên làm việc có bị Twitter đẩy về trang Login không
+            current_url = page.url.lower()
+            if "login" in current_url or "i/flow/login" in current_url:
+                print("\n[!] =====================================================================")
+                print("[!] CẢNH BÁO: Phiên đăng nhập X.com đã hết hạn (Twitter yêu cầu đăng nhập lại).")
+                print("[!] Vui lòng mở terminal chạy: python x_poster.py --login để làm mới phiên!")
+                print("[!] =====================================================================\n")
+                notify_windows("Cyber Ninja Bot: Cần đăng nhập lại X.com", "Phiên đăng nhập đã hết hạn. Vui lòng chạy: python x_poster.py --login")
+                debug_shot = BASE_DIR / "error_debug.png"
+                page.screenshot(path=str(debug_shot))
+                browser.close()
+                return False
+
+            # Use Case 2: Tìm khung soạn bài (Hỗ trợ chuyển sang https://x.com/home nếu /compose/post đổi UI)
+            editor = find_first_element(EDITOR_SELECTORS, timeout_sec=8)
+            if not editor:
+                print("[*] Không tìm thấy khung soạn bài tại /compose/post. Đang chuyển sang trang chủ https://x.com/home...")
+                page.goto("https://x.com/home", wait_until="domcontentloaded", timeout=30000)
+                time.sleep(2)
+                editor = find_first_element(EDITOR_SELECTORS, timeout_sec=8)
+
+            if not editor:
+                raise Exception("Không tìm thấy khung nhập bài viết (Twitter có thể đã cập nhật giao diện mới)")
+
             # 1. Nhập Caption vào editor
-            editor = page.wait_for_selector('[data-testid="tweetTextarea_0"]', timeout=20000)
             editor.click()
             time.sleep(0.3)
             page.keyboard.type(caption)
             time.sleep(1)
 
-            # 2. Đính kèm danh sách file ảnh (hỗ trợ nhiều ảnh)
-            file_input = page.wait_for_selector('input[data-testid="fileInput"]', timeout=15000)
-            file_input.set_input_files([str(p) for p in abs_images])
-            print(f"[*] Đã chọn {total_images} file ảnh. Đang tải toàn bộ ảnh lên X...")
+            # 2. Đính kèm danh sách file ảnh (hỗ trợ nhiều ảnh + fallback selector)
+            file_input = None
+            for f_sel in FILE_SELECTORS:
+                try:
+                    file_input = page.wait_for_selector(f_sel, timeout=5000)
+                    if file_input:
+                        break
+                except Exception:
+                    pass
+
+            if file_input:
+                file_input.set_input_files([str(p) for p in abs_images])
+                print(f"[*] Đã chọn {total_images} file ảnh. Đang tải toàn bộ ảnh lên X...")
+            else:
+                print("[-] Không tìm thấy nút tải ảnh, tiếp tục thử đăng bằng text...")
 
             # Chờ quá trình upload của tất cả các ảnh hoàn tất (upload.json FINALIZE)
             for _ in range(40):
@@ -284,7 +368,7 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
 
             time.sleep(2)  # Chờ UI xử lý nhãn phát hiện AI
 
-            # 3. Gửi bài đăng
+            # 3. Gửi bài đăng: Ưu tiên phím tắt Control+Enter (chuẩn vĩnh viễn của Twitter), nút bấm làm dự phòng
             posted = False
             print("[*] Đang kích hoạt gửi bài đăng...")
             for attempt in range(4):
@@ -303,13 +387,15 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
                     posted = True
                     break
 
-                # Fallback: click chuột trực tiếp vào nút Đăng
-                btn = page.query_selector('[data-testid="tweetButton"]')
-                if btn and not btn.is_disabled():
-                    try:
-                        btn.click(force=True)
-                    except Exception:
-                        pass
+                # Fallback: click chuột trực tiếp vào nút Đăng qua danh sách selector dự phòng
+                for b_sel in BUTTON_SELECTORS:
+                    btn = page.query_selector(b_sel)
+                    if btn and not btn.is_disabled():
+                        try:
+                            btn.click(force=True)
+                            break
+                        except Exception:
+                            pass
 
                 time.sleep(2)
                 if upload_status["posted"]:
@@ -317,7 +403,7 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
                     break
 
             # Kiểm tra thêm nếu modal soạn thảo đã đóng
-            if not posted and not page.query_selector('[data-testid="tweetTextarea_0"]'):
+            if not posted and not find_first_element(EDITOR_SELECTORS, timeout_sec=2):
                 posted = True
 
             if posted:
@@ -336,8 +422,11 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
         except Exception as e:
             print(f"[-] Lỗi khi tương tác trình duyệt: {e}")
             debug_shot = BASE_DIR / "error_debug.png"
-            page.screenshot(path=str(debug_shot))
-            print(f"    [i] Đã lưu ảnh chụp màn hình lỗi tại: {debug_shot}")
+            try:
+                page.screenshot(path=str(debug_shot))
+                print(f"    [i] Đã lưu ảnh chụp màn hình lỗi tại: {debug_shot}")
+            except Exception:
+                pass
             browser.close()
             return False
 
@@ -432,6 +521,7 @@ def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_
     print("[*] Đang chạy nền... Bấm Ctrl+C để dừng.\n")
 
     last_status_report = 0
+    fail_count = 0
 
     while True:
         try:
@@ -539,11 +629,23 @@ def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_
                     next_post_str = datetime.fromtimestamp(next_post_ts).strftime("%H:%M:%S")
                     print(f"[OK] Đã đăng bài #{pid} và cập nhật hình nền desktop thành công!")
                     print(f"[*] Bài tiếp theo sẽ được đăng sau {interval_hours} giờ (dự kiến lúc: {next_post_str}).\n")
+                    fail_count = 0
                     last_status_report = time.time()
                 else:
-                    print(f"[-] Đăng bài #{pid} chưa thành công, sẽ thử lại sau 3 phút...")
-                    time.sleep(180)
-                    continue
+                    fail_count += 1
+                    print(f"[-] Đăng bài #{pid} chưa thành công (lần thử {fail_count}/3)...")
+                    if fail_count >= 3:
+                        print(f"[!] Đã thử 3 lần không thành công do Twitter thay đổi hoặc lỗi mạng.")
+                        print(f"[*] Vẫn cập nhật hình nền Laptop & Tablet và tiếp tục chu kỳ {interval_hours} giờ tiếp theo.")
+                        set_windows_wallpaper(item.get("image_path") or post_images[0])
+                        state["last_post_time"] = time.time()
+                        state["last_post_datetime"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                        save_daily_state(state)
+                        fail_count = 0
+                    else:
+                        print(f"[*] Sẽ thử lại sau 2 phút...")
+                        time.sleep(120)
+                        continue
 
             time.sleep(check_interval_sec)
         except KeyboardInterrupt:
