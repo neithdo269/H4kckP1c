@@ -46,6 +46,20 @@ def set_windows_wallpaper(image_path) -> bool:
         )
         if res:
             print(f"[WALLPAPER] >>> Đã đổi hình nền Windows sang: {Path(image_path).name} <<<")
+            # Đồng bộ ảnh sang d:\current_wallpaper.jpg để Samsung Tab A9 kéo về
+            try:
+                import shutil
+                shutil.copy2(abs_path, r"d:\current_wallpaper.jpg")
+                info = {
+                    "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                    "image_name": Path(image_path).name,
+                    "image_path": str(abs_path)
+                }
+                with open(r"d:\current_wallpaper_info.json", "w", encoding="utf-8") as inf:
+                    json.dump(info, inf, ensure_ascii=False, indent=2)
+                print(f"[SYNC] >>> Đã cập nhật ảnh đồng bộ cho Samsung Tab A9 (current_wallpaper.jpg) <<<")
+            except Exception as e_sync:
+                print(f"[-] Lỗi cập nhật ảnh đồng bộ cho Tablet: {e_sync}")
             return True
         else:
             print(f"[-] Lỗi khi gọi SystemParametersInfoW để đổi wallpaper.")

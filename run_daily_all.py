@@ -48,7 +48,7 @@ from x_poster import load_daily_posts, playwright_post_tweet, tweepy_post_tweet,
 
 def main():
     if "--schedule" in sys.argv:
-        interval = 5.25
+        interval = 2.5
         for i, arg in enumerate(sys.argv):
             if arg == "--interval-hours" and i + 1 < len(sys.argv):
                 try:
