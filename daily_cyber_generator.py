@@ -1,10 +1,12 @@
 import os
 import sys
+import re
 import json
 import time
 import random
 import urllib.parse
 import urllib.request
+import urllib.error
 from datetime import datetime
 from pathlib import Path
 
@@ -13,13 +15,13 @@ BASE_DIR = Path(__file__).parent.resolve()
 OUTPUT_DIR = BASE_DIR / "daily_archive" / datetime.now().strftime("%Y_%m_%d")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# Danh sách các model AI tạo ảnh MIỄN PHÍ 100% (Ưu tiên FLUX chất lượng cao)
+# Danh sách model FLUX miễn phí (ưu tiên flux)
 FREE_IMAGE_MODELS = [
-    "flux",          # Chất lượng hàng đầu, chi tiết cao, rất ổn định
-    "flux-realism",  # Tối ưu hóa ánh sáng thực tế & phản chiếu neon
-    "flux-3d",       # Phong cách cinematic 3D render
-    "flux-anime",    # Phong cách anime/samurai sắc nét
-    None             # Fallback về default engine của Pollinations
+    "flux",
+    "flux-realism",
+    "flux-3d",
+    "flux-anime",
+    None
 ]
 
 # 5 chủ đề chính: Mỗi chủ đề gồm 1 ảnh cảnh chính và 1 ảnh suy tưởng kèm caption
@@ -81,65 +83,76 @@ THEMES_CONFIG = [
         "captions": [
             "Càn, Khảm, Cấn, Chấn, Tốn, Ly, Khôn, Đoài.\nĐồ hình Bát Quái xoay vần dưới chân, hào âm dương hòa trong biển dữ liệu đỏ thẫm. Hiểu được lẽ biến dịch chính là nhìn thấu cõi hư vô.\n#BatQuai #ThaiCuc #AmDuong #TrietLy #CyberDao",
             "Âm cực sinh Dương, Dương cực sinh Âm. Trong ánh đỏ rực có mầm mống bóng tối, trong bóng tối lại ẩn chứa bình minh.\nTâm an tịnh thì đứng giữa tâm bão Bát Quái vẫn vững như bàn thạch.\n#BatQuai #AmDuong #DaoGiao #CyberNinja #TrietLy",
-            "Trời đất phân lưỡng nghi, lưỡng nghi sinh tứ tượng, tứ tượng sinh bát quái.\nKhi quẻ dịch hóa thành mã nhị phân đỏ thẫm, nhận ra: thế giới là mộng số, chỉ có đạo tâm trường tồn.\n#BatQuai #TrietLy #ThaiCuc #DaoTam #CyberpunkMystic"
+            "Trà ngấm vị đắng trước ngọt sau, nhận ra vạn vật biến ảo vô thường.\nKhi quẻ dịch hóa thành mã nhị phân đỏ thẫm, nhận ra: thế giới là mộng số, chỉ có đạo tâm trường tồn.\n#BatQuai #TrietLy #ThaiCuc #DaoTam #CyberpunkMystic"
         ]
     }
 ]
 
-def generate_image_free_multimodel(prompt: str, output_path: Path, max_retries_per_model: int = 2) -> bool:
+def generate_image_free_multimodel(prompt: str, output_path: Path, max_attempts: int = 3) -> bool:
     """
-    Tạo ảnh AI hoàn toàn miễn phí bằng cơ chế Multi-Model Fallback:
-    Tự động thử các model FLUX hàng đầu (flux, flux-realism, flux-3d, flux-anime, default).
-    Nếu một model gặp lỗi rate-limit/timeout, sẽ tự động chuyển sang model kế tiếp.
+    Tạo ảnh AI miễn phí 100% qua Pollinations FLUX với thuật toán tự động xử lý Rate Limit (45s/ảnh):
+    - Tự động nhận diện thời gian chờ từ thông báo lỗi (ví dụ: 'Retry after 41s').
+    - Tự động chuyển model dự phòng (flux -> flux-realism -> flux-3d -> flux-anime -> default).
+    - Cam kết tỷ lệ thành công tối đa mà không tốn chi phí.
     """
     encoded_prompt = urllib.parse.quote(prompt)
-    
-    for model_name in FREE_IMAGE_MODELS:
-        model_label = model_name if model_name else "default"
-        for attempt in range(1, max_retries_per_model + 1):
+
+    for attempt in range(1, max_attempts + 1):
+        for model_name in FREE_IMAGE_MODELS:
+            model_label = model_name if model_name else "default"
+            seed = random.randint(1000, 99999999)
+            if model_name:
+                url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1024&height=1024&nologo=true&seed={seed}&model={model_name}"
+            else:
+                url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1024&height=1024&nologo=true&seed={seed}"
+
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+                }
+            )
+
             try:
-                seed = random.randint(1000, 99999999)
-                if model_name:
-                    url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1024&height=1024&nologo=true&seed={seed}&model={model_name}"
-                else:
-                    url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1024&height=1024&nologo=true&seed={seed}"
-                
-                req = urllib.request.Request(
-                    url,
-                    headers={
-                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-                        "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
-                    }
-                )
-                
-                # Timeout 45s cho mỗi lượt tải
-                with urllib.request.urlopen(req, timeout=45) as response:
+                with urllib.request.urlopen(req, timeout=50) as response:
                     if response.status == 200:
                         content = response.read()
                         if len(content) > 10000:
                             with open(output_path, "wb") as f:
                                 f.write(content)
-                            print(f"        [✓] Thành công tạo ảnh qua model [{model_label}] ({len(content) // 1024} KB)")
+                            print(f"        [✓] Tạo ảnh thành công bằng model [{model_label}] ({len(content) // 1024} KB)")
                             return True
-            except Exception as e:
-                err_msg = str(e)
-                if "402" in err_msg or "429" in err_msg or "503" in err_msg:
-                    # Model bị bận hoặc yêu cầu token, đổi sang model tiếp theo ngay
-                    print(f"        [!] Model [{model_label}] phản hồi: {err_msg} -> Chuyển model dự phòng...")
-                    break
+            except urllib.error.HTTPError as e:
+                body = e.read().decode("utf-8", errors="ignore")
+                
+                # Bắt hạn mức IP miễn phí: 1 ảnh mỗi 45 giây
+                if e.code == 402 or "FREE_LIMIT" in body:
+                    wait_sec = 45
+                    match = re.search(r"Retry after (\d+)s", body)
+                    if match:
+                        wait_sec = int(match.group(1)) + 2
+                    print(f"        [*] Đạt hạn mức IP miễn phí (1 ảnh/45s). Đang tự động nghỉ {wait_sec}s rồi tiếp tục...")
+                    time.sleep(wait_sec)
+                    # Sau khi đợi đủ thời gian thì thử lại với model này
+                    continue
+                elif e.code == 503:
+                    print(f"        [-] Máy chủ bận (503). Đợi 10s trước khi thử model tiếp theo...")
+                    time.sleep(10)
                 else:
-                    print(f"        [-] Model [{model_label}] thử lần {attempt}/{max_retries_per_model} lỗi: {err_msg}")
-                    time.sleep(2)
-        
-        # Nghỉ ngắn 1s trước khi gọi model tiếp theo
-        time.sleep(1)
+                    print(f"        [-] Model [{model_label}] lỗi HTTP {e.code}. Thử model khác...")
+            except Exception as e:
+                print(f"        [-] Model [{model_label}] kết nối gián đoạn: {e}")
+                time.sleep(3)
+
+        print(f"    [!] Hoàn thành lượt thử {attempt}/{max_attempts}, chuẩn bị thử lại...")
+        time.sleep(10)
 
     return False
 
 def generate_daily_batch(force_regenerate: bool = True):
     """
     Tạo 5 bài đăng trong ngày, mỗi bài gồm 2 ảnh (Ảnh cảnh chính + Ảnh suy tưởng) và status.
-    force_regenerate: Nếu True, luôn sinh ảnh mới cho ngày hôm nay để nội dung không bị trùng lặp.
+    force_regenerate: Nếu True, luôn sinh ảnh mới cho ngày hôm nay để nội dung phong phú và mới mẻ.
     """
     today_str = datetime.now().strftime("%Y-%m-%d")
     print(f"\n=====================================================================")
@@ -180,10 +193,11 @@ def generate_daily_batch(force_regenerate: bool = True):
             elif dest_main.exists():
                 print(f"    [!] Giữ lại ảnh cảnh chính hiện có làm fallback: {filename_main}")
         else:
-            print(f"    [1/2] Ảnh cảnh chính ngày hôm nay đã có sẵn trong archive: {archive_main.name}")
+            print(f"    [1/2] Ảnh cảnh chính ngày hôm nay đã có sẵn: {archive_main.name}")
         
-        # Giãn cách 3 giây giữa các lượt sinh ảnh để bảo vệ API không bị throttled
-        time.sleep(3)
+        # Giãn cách 45 giây theo quy định IP miễn phí để ảnh thứ 2 luôn thành công ngay lập tức
+        print("    [*] Đợi 45s để nạp hạn mức tạo ảnh suy tưởng tiếp theo...")
+        time.sleep(45)
 
         # 2. Sinh ảnh suy tưởng tưởng tượng thêm
         need_extra = force_regenerate or not archive_extra.exists()
@@ -197,7 +211,7 @@ def generate_daily_batch(force_regenerate: bool = True):
             elif dest_extra.exists():
                 print(f"    [!] Giữ lại ảnh suy tưởng hiện có làm fallback: {filename_extra}")
         else:
-            print(f"    [2/2] Ảnh suy tưởng ngày hôm nay đã có sẵn trong archive: {archive_extra.name}")
+            print(f"    [2/2] Ảnh suy tưởng ngày hôm nay đã có sẵn: {archive_extra.name}")
         
         # Gom danh sách đường dẫn ảnh cho bài đăng này
         image_paths = []
@@ -223,8 +237,9 @@ def generate_daily_batch(force_regenerate: bool = True):
             "created_at": datetime.now().isoformat()
         })
         
-        # Giãn cách 3 giây trước chủ đề tiếp theo
-        time.sleep(3)
+        # Giãn cách 45s trước chủ đề tiếp theo
+        print("    [*] Đợi 45s để nạp hạn mức cho chủ đề tiếp theo...")
+        time.sleep(45)
 
     # Lưu cấu trúc chuẩn hóa vào daily_posts.json
     json_path = BASE_DIR / "daily_posts.json"
