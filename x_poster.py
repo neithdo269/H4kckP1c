@@ -556,12 +556,14 @@ def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_
             # Lọc danh sách bài chưa đăng
             unposted = [p for p in posts if p["id"] not in state.get("posted_ids", [])]
 
-            # Nếu đã đăng hết 5 bài trong batch hiện tại, tự động sinh batch 5 bài mới
-            if not unposted:
-                print(f"\n[*] Đã đăng hết toàn bộ các bài trong đợt hiện tại. Đang khởi tạo đợt 5 bài mới...")
+            # Kiểm tra tự động sinh bài mới: Nếu sang ngày mới HOẶC đã đăng hết các bài
+            is_new_day = state.get("date") != today_str
+            if is_new_day or not unposted:
+                reason = f"Phát hiện sang ngày mới ({today_str})" if is_new_day else "Đã đăng hết các bài trong đợt"
+                print(f"\n[*] [{reason}]. Đang khởi tạo đợt ảnh & status Cyber Ninja mới...")
                 try:
                     from daily_cyber_generator import generate_daily_batch
-                    posts = generate_daily_batch()
+                    posts = generate_daily_batch(force_regenerate=True)
                     
                     # Tự động upload ảnh mới lên Google Drive folder c1DKck4h
                     try:
