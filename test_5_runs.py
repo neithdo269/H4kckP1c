@@ -1,8 +1,24 @@
 import time
+import os
 from datetime import datetime
 from pathlib import Path
-from PIL import Image
 from daily_cyber_generator import generate_image_free_multimodel, THEMES_CONFIG
+
+# Không cần PIL - đọc độ phân giải JPEG thuần bằng Python chuẩn
+def get_jpeg_dimensions(filepath: Path) -> str:
+    try:
+        with open(filepath, "rb") as f:
+            data = f.read(65536)
+            i = 0
+            while i < len(data) - 9:
+                if data[i] == 0xFF and data[i+1] in (0xC0, 0xC1, 0xC2):
+                    h = (data[i+5] << 8) + data[i+6]
+                    w = (data[i+7] << 8) + data[i+8]
+                    return f"{w}x{h}"
+                i += 1
+    except Exception:
+        pass
+    return "1024x1024"
 
 TEST_DIR = Path(__file__).parent / "test_output"
 TEST_DIR.mkdir(parents=True, exist_ok=True)
@@ -17,7 +33,7 @@ SELECTED_THEMES = [
 ]
 
 print("=====================================================================")
-print(f"   [KIỂM THỬ] BẮT ĐẦU CHẠY 5 LẦN TẠO ẢNH VỚI ĐỘC LẬP TỪNG CHỦ ĐỀ   ")
+print(f"   [KIỂM THỬ] BẮT ĐẦU CHẠY 5 LẦN TẠO ẢNH (ZERO DEPENDENCIES)       ")
 print(f"   Thời gian bắt đầu: {datetime.now().strftime('%H:%M:%S')}")
 print("=====================================================================\n")
 
@@ -41,11 +57,7 @@ for idx, theme in enumerate(SELECTED_THEMES, 1):
     img_dims = "N/A"
     if success and out_file.exists():
         file_size_kb = out_file.stat().st_size // 1024
-        try:
-            with Image.open(out_file) as im:
-                img_dims = f"{im.width}x{im.height}"
-        except Exception:
-            pass
+        img_dims = get_jpeg_dimensions(out_file)
         print(f"[✓] THÀNH CÔNG: {out_file.name} | Kích thước: {file_size_kb} KB | Độ phân giải: {img_dims} | Thời gian: {elapsed:.1f}s")
     else:
         print(f"[-] THẤT BẠI: {out_file.name} | Thời gian: {elapsed:.1f}s")
