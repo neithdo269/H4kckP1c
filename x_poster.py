@@ -3,6 +3,7 @@ import sys
 import json
 import time
 import argparse
+from datetime import datetime
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent.resolve()
@@ -11,8 +12,8 @@ SESSION_FILE = BASE_DIR / "x_session.json"
 STATE_FILE = BASE_DIR / "daily_state.json"
 ENV_FILE = BASE_DIR / ".env"
 
-# Mặc định: Mỗi 5.25 giờ đăng 1 bài (5 giờ 15 phút) và tự động đổi hình nền Desktop Windows
-DEFAULT_INTERVAL_HOURS = 5.25
+# Mặc định: Mỗi 2.5 giờ đăng 1 bài (2 giờ 30 phút) và tự động đổi hình nền Desktop Windows
+DEFAULT_INTERVAL_HOURS = 2.5
 
 def set_windows_wallpaper(image_path) -> bool:
     """Tự động đổi hình nền Desktop Windows sang tấm ảnh tương ứng."""
@@ -130,10 +131,6 @@ def playwright_login(use_opera: bool = True):
     print("[*] Vui lòng đăng nhập vào tài khoản của bạn trên cửa sổ vừa mở.")
     print("[*] Sau khi đăng nhập thành công vào trang chủ X.com, quay lại đây nhấn phím ENTER.")
     print("=======================================================\n")
-
-    # Safeguard character limit for non-premium Twitter accounts (max 270 chars)
-    if len(caption) > 260:
-        caption = caption[:257] + "..."
 
     with sync_playwright() as p:
         launch_kwargs = {
