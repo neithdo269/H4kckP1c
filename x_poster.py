@@ -234,7 +234,9 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
                 "--disable-blink-features=AutomationControlled",
                 "--no-first-run",
                 "--no-default-browser-check",
-                "--disable-background-networking"
+                "--disable-background-networking",
+                "--disable-features=OperaGxSplash,OperaGxIntro",
+                "--no-startup-window"
             ]
         }
         if opera_path:
