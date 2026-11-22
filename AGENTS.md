@@ -35,6 +35,8 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
 - Session Expiry Detection: Instant exit + Windows Toast Notification upon reaching `/login`.
 - Shortcut-First: Prioritizes `Ctrl + Enter` keyboard shortcut.
 - Retry Limiter: Max 3 retries, then auto-advances to maintain 24/7 background operation.
+- New Day Auto-Transition: Automatically generates a fresh 5-6 image batch on 00:00 every day without getting stuck on previous day.
+- Opera Splash Suppression: Uses `--disable-features=OperaGxSplash,OperaGxIntro` to prevent popups.
 - Dual Sync: Local HTTP server on `192.168.0.86:8080` syncs wallpaper silently to Samsung Tab A9.
 
 ## 🔒 Security Conventions

@@ -85,6 +85,13 @@ Twitter có thể ẩn hoặc đổi tên nút bấm, nhưng phím tắt `Ctrl +
 - Nếu lỗi mạng hoặc Twitter bảo trì: Thử lại tối đa 3 lần.
 - Sau 3 lần: **Vẫn đổi hình nền Laptop & Tablet, vẫn lưu Google Drive**, và chuyển sang chu kỳ 2.5 giờ tiếp theo, đảm bảo hệ thống không bao giờ bị nghẽn.
 
+### 6. Tự Động Chuyển Ngày & Tái Khởi Tạo Ảnh Hàng Ngày (New Day Transition)
+- **Cơ chế**: Vòng lặp canh giờ luôn so sánh `state["date"] != today_str`.
+- **Hành vi**: Cứ bước qua 00:00 của ngày mới, dù ngày hôm trước đã đăng hết bài hay chưa, hệ thống luôn tự động reset `posted_ids = []` và gọi `generate_daily_batch(force_regenerate=True)` để đảm bảo mỗi ngày luôn có bộ 5-6 ảnh Cyber Ninja mới toanh trong `daily_archive/YYYY_MM_DD/`, không bao giờ bị kẹt lại ở ngày cũ.
+
+### 7. Triệt Tiêu Splash Screen & Giảm Tải Opera GX
+- Dùng các cờ `--disable-features=OperaGxSplash,OperaGxIntro` và `--no-startup-window` để triệt tiêu hoàn toàn khung load app / intro animation của Opera GX khi chạy ngầm.
+
 ---
 
 ## 5. Sổ Tay Lệnh Vận Hành (Runbook)
