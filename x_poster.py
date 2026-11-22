@@ -1,0 +1,631 @@
+import os
+import sys
+import json
+import time
+import argparse
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent.resolve()
+DAILY_POSTS_FILE = BASE_DIR / "daily_posts.json"
+SESSION_FILE = BASE_DIR / "x_session.json"
+STATE_FILE = BASE_DIR / "daily_state.json"
+ENV_FILE = BASE_DIR / ".env"
+
+# Mặc định: Mỗi 5.25 giờ đăng 1 bài (5 giờ 15 phút) và tự động đổi hình nền Desktop Windows
+DEFAULT_INTERVAL_HOURS = 5.25
+
+def set_windows_wallpaper(image_path) -> bool:
+    """Tự động đổi hình nền Desktop Windows sang tấm ảnh tương ứng."""
+    try:
+        import ctypes
+        import winreg
+
+        if isinstance(image_path, (list, tuple)):
+            image_path = image_path[0]
+
+        abs_path = str(Path(image_path).resolve())
+        if not os.path.exists(abs_path):
+            print(f"[-] Không tìm thấy ảnh để đổi wallpaper: {abs_path}")
+            return False
+
+        # Thiết lập style wallpaper là Fill (phủ đầy màn hình) và không lặp (No Tile)
+        try:
+            key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Control Panel\Desktop", 0, winreg.KEY_SET_VALUE)
+            winreg.SetValueEx(key, "WallpaperStyle", 0, winreg.REG_SZ, "10") # 10 = Fill
+            winreg.SetValueEx(key, "TileWallpaper", 0, winreg.REG_SZ, "0")
+            winreg.CloseKey(key)
+        except Exception:
+            pass
+
+        # Gọi Win32 API SystemParametersInfoW để thay đổi hình nền ngay lập tức
+        SPI_SETDESKWALLPAPER = 20
+        SPIF_UPDATEINIFILE = 0x01
+        SPIF_SENDCHANGE = 0x02
+        res = ctypes.windll.user32.SystemParametersInfoW(
+            SPI_SETDESKWALLPAPER, 0, abs_path, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE
+        )
+        if res:
+            print(f"[WALLPAPER] >>> Đã đổi hình nền Windows sang: {Path(image_path).name} <<<")
+            return True
+        else:
+            print(f"[-] Lỗi khi gọi SystemParametersInfoW để đổi wallpaper.")
+            return False
+    except Exception as e:
+        print(f"[-] Lỗi khi đổi hình nền Windows: {e}")
+        return False
+
+# Load .env if exists
+if ENV_FILE.exists():
+    with open(ENV_FILE, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ[k.strip()] = v.strip().strip('"').strip("'")
+
+def get_opera_gx_path() -> str:
+    """Tự động tìm đường dẫn file thực thi của trình duyệt Opera GX trên Windows."""
+    # 1. Kiểm tra từ biến môi trường nếu có cấu hình thủ công
+    env_path = os.getenv("OPERA_GX_PATH")
+    if env_path and os.path.exists(env_path):
+        return env_path
+    
+    # 2. Đường dẫn mặc định trong Local AppData (Cài đặt cho người dùng hiện tại)
+    local_app_data = os.environ.get("LOCALAPPDATA", "")
+    default_user_path = os.path.join(local_app_data, "Programs", "Opera GX", "opera.exe")
+    if os.path.exists(default_user_path):
+        return default_user_path
+
+    # 3. Đường dẫn Program Files
+    program_files = os.environ.get("ProgramFiles", r"C:\Program Files")
+    pf_path = os.path.join(program_files, "Opera GX", "opera.exe")
+    if os.path.exists(pf_path):
+        return pf_path
+
+    # 4. Đường dẫn Program Files (x86)
+    pf86 = os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")
+    pf86_path = os.path.join(pf86, "Opera GX", "opera.exe")
+    if os.path.exists(pf86_path):
+        return pf86_path
+
+    return None
+
+def load_daily_posts():
+    if not DAILY_POSTS_FILE.exists():
+        print(f"[-] Không tìm thấy file {DAILY_POSTS_FILE}. Hãy chạy `python daily_cyber_generator.py` trước.")
+        return []
+    with open(DAILY_POSTS_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+# ==================== METHOD 1: OPERA GX (PLAYWRIGHT) AUTOMATION ====================
+def playwright_login(use_opera: bool = True):
+    """Mở trình duyệt Opera GX để bạn đăng nhập tài khoản @NeithOd_7 trên X.com một lần duy nhất."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("[-] Vui lòng cài đặt playwright: pip install playwright")
+        return False
+
+    opera_path = get_opera_gx_path() if use_opera else None
+    browser_name = "Opera GX" if opera_path else "Chromium"
+
+    print("\n=======================================================")
+    print(f"[*] ĐANG MỞ TRÌNH DUYỆT [{browser_name.upper()}] ĐỂ ĐĂNG NHẬP X.COM (@NeithOd_7)...")
+    if opera_path:
+        print(f"[*] Đường dẫn: {opera_path}")
+    print("[*] Vui lòng đăng nhập vào tài khoản của bạn trên cửa sổ vừa mở.")
+    print("[*] Sau khi đăng nhập thành công vào trang chủ X.com, quay lại đây nhấn phím ENTER.")
+    print("=======================================================\n")
+
+    # Safeguard character limit for non-premium Twitter accounts (max 270 chars)
+    if len(caption) > 260:
+        caption = caption[:257] + "..."
+
+    with sync_playwright() as p:
+        launch_kwargs = {
+            "headless": False,
+            "args": [
+                "--disable-blink-features=AutomationControlled",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--start-maximized"
+            ]
+        }
+        if opera_path:
+            launch_kwargs["executable_path"] = opera_path
+
+        browser = p.chromium.launch(**launch_kwargs)
+        context = browser.new_context(
+            no_viewport=True,
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 OPR/115.0.0.0"
+        )
+        page = context.new_page()
+        page.goto("https://x.com/login")
+        page.bring_to_front()
+
+        # Đóng các tab/cửa sổ trống (about:blank) nếu Opera GX tự mở thêm
+        time.sleep(1)
+        for stray_page in context.pages:
+            if stray_page != page and ("about:blank" in stray_page.url or not stray_page.url):
+                try:
+                    stray_page.close()
+                except Exception:
+                    pass
+        page.bring_to_front()
+        
+        input(">>> Nhấn ENTER sau khi bạn đã hoàn tất đăng nhập trên Opera GX... <<<")
+        
+        # Save storage state
+        context.storage_state(path=str(SESSION_FILE))
+        print(f"[OK] Đã lưu phiên đăng nhập thành công vào: {SESSION_FILE}")
+        browser.close()
+    return True
+
+def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera: bool = True):
+    """Đăng ảnh + status lên X.com bằng trình duyệt Opera GX và phiên đã lưu.
+    Tham số `images` có thể là đường dẫn 1 ảnh (str) hoặc danh sách nhiều ảnh (list[str]).
+    """
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("[-] Vui lòng cài đặt playwright: pip install playwright")
+        return False
+
+    if not SESSION_FILE.exists():
+        print(f"[-] Chưa tìm thấy file phiên đăng nhập {SESSION_FILE}.")
+        print("[!] Hãy chạy: python x_poster.py --login để đăng nhập một lần bằng Opera GX.")
+        return False
+
+    # Chuẩn hóa danh sách đường dẫn ảnh
+    if isinstance(images, (list, tuple)):
+        abs_images = [Path(p).resolve() for p in images if Path(p).exists()]
+    else:
+        p = Path(images).resolve()
+        abs_images = [p] if p.exists() else []
+
+    if not abs_images:
+        print(f"[-] Không tìm thấy file ảnh hợp lệ nào để đăng: {images}")
+        return False
+
+    total_images = len(abs_images)
+    img_names = ", ".join([img.name for img in abs_images])
+
+    opera_path = get_opera_gx_path() if use_opera else None
+    browser_name = "Opera GX" if opera_path else "Chromium"
+
+    print(f"\n[*] Đang mở [{browser_name}] để đăng bài lên X.com...")
+    print(f"    - Đính kèm {total_images} ảnh: {img_names}")
+    print(f"    - Caption: {caption[:60]}...")
+
+    # Giới hạn ký tự Twitter cho tài khoản thường
+    if len(caption) > 260:
+        caption = caption[:257] + "..."
+
+    with sync_playwright() as p:
+        launch_kwargs = {
+            "headless": headless,
+            "args": [
+                "--disable-blink-features=AutomationControlled",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--disable-background-networking"
+            ]
+        }
+        if opera_path:
+            launch_kwargs["executable_path"] = opera_path
+
+        browser = p.chromium.launch(**launch_kwargs)
+        context = browser.new_context(
+            storage_state=str(SESSION_FILE),
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 OPR/115.0.0.0"
+        )
+        page = context.new_page()
+
+        # Đóng các tab/cửa sổ phụ about:blank nếu Opera GX tự mở thêm
+        for stray in context.pages:
+            if stray != page and ("about:blank" in stray.url or not stray.url):
+                try:
+                    stray.close()
+                except Exception:
+                    pass
+
+        upload_status = {
+            "finalized_count": 0,
+            "total_expected": total_images,
+            "posted": False,
+            "error": None
+        }
+
+        def on_response(res):
+            url = res.url
+            if "upload.json" in url and "FINALIZE" in url and res.status in (200, 201):
+                upload_status["finalized_count"] += 1
+            elif "CreateTweet" in url:
+                if res.status == 200:
+                    upload_status["posted"] = True
+                else:
+                    upload_status["error"] = f"HTTP {res.status}"
+
+        page.on("response", on_response)
+        
+        try:
+            page.goto("https://x.com/compose/post", wait_until="domcontentloaded", timeout=45000)
+            time.sleep(2)
+
+            # 1. Nhập Caption vào editor
+            editor = page.wait_for_selector('[data-testid="tweetTextarea_0"]', timeout=20000)
+            editor.click()
+            time.sleep(0.3)
+            page.keyboard.type(caption)
+            time.sleep(1)
+
+            # 2. Đính kèm danh sách file ảnh (hỗ trợ nhiều ảnh)
+            file_input = page.wait_for_selector('input[data-testid="fileInput"]', timeout=15000)
+            file_input.set_input_files([str(p) for p in abs_images])
+            print(f"[*] Đã chọn {total_images} file ảnh. Đang tải toàn bộ ảnh lên X...")
+
+            # Chờ quá trình upload của tất cả các ảnh hoàn tất (upload.json FINALIZE)
+            for _ in range(40):
+                time.sleep(1)
+                if upload_status["finalized_count"] >= total_images:
+                    print(f"[+] Toàn bộ {total_images} ảnh đã được upload hoàn tất lên hệ thống X!")
+                    break
+
+            time.sleep(2)  # Chờ UI xử lý nhãn phát hiện AI
+
+            # 3. Gửi bài đăng
+            posted = False
+            print("[*] Đang kích hoạt gửi bài đăng...")
+            for attempt in range(4):
+                if upload_status["posted"]:
+                    posted = True
+                    break
+
+                try:
+                    editor.focus()
+                    page.keyboard.press("Control+Enter")
+                except Exception:
+                    pass
+
+                time.sleep(2)
+                if upload_status["posted"]:
+                    posted = True
+                    break
+
+                # Fallback: click chuột trực tiếp vào nút Đăng
+                btn = page.query_selector('[data-testid="tweetButton"]')
+                if btn and not btn.is_disabled():
+                    try:
+                        btn.click(force=True)
+                    except Exception:
+                        pass
+
+                time.sleep(2)
+                if upload_status["posted"]:
+                    posted = True
+                    break
+
+            # Kiểm tra thêm nếu modal soạn thảo đã đóng
+            if not posted and not page.query_selector('[data-testid="tweetTextarea_0"]'):
+                posted = True
+
+            if posted:
+                print(f"[OK] Đăng bài thành công lên @NeithOd_7! (Gồm {total_images} ảnh: {img_names})")
+                context.storage_state(path=str(SESSION_FILE))  # Cập nhật cookies mới
+                browser.close()
+                return True
+            else:
+                err_msg = upload_status["error"] if upload_status["error"] else "Không nhận được phản hồi đăng thành công từ X"
+                print(f"[-] Đăng bài thất bại: {err_msg}")
+                debug_shot = BASE_DIR / "error_debug.png"
+                page.screenshot(path=str(debug_shot))
+                browser.close()
+                return False
+
+        except Exception as e:
+            print(f"[-] Lỗi khi tương tác trình duyệt: {e}")
+            debug_shot = BASE_DIR / "error_debug.png"
+            page.screenshot(path=str(debug_shot))
+            print(f"    [i] Đã lưu ảnh chụp màn hình lỗi tại: {debug_shot}")
+            browser.close()
+            return False
+
+# ==================== METHOD 2: OFFICIAL X API (TWEEPY) ====================
+def tweepy_post_tweet(images, caption: str):
+    """Đăng bài qua Official X API (nếu người dùng có API Key và Access Token)."""
+    try:
+        import tweepy
+    except ImportError:
+        print("[-] Vui lòng cài đặt tweepy: pip install tweepy")
+        return False
+
+    api_key = os.getenv("X_API_KEY")
+    api_secret = os.getenv("X_API_SECRET")
+    access_token = os.getenv("X_ACCESS_TOKEN")
+    access_token_secret = os.getenv("X_ACCESS_TOKEN_SECRET")
+
+    if not all([api_key, api_secret, access_token, access_token_secret]):
+        print("[-] Chưa cấu hình đủ API Keys trong file .env hoặc biến môi trường.")
+        print("    Cần: X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET")
+        return False
+
+    if isinstance(images, (list, tuple)):
+        abs_images = [Path(p).resolve() for p in images if Path(p).exists()]
+    else:
+        p = Path(images).resolve()
+        abs_images = [p] if p.exists() else []
+
+    try:
+        auth = tweepy.OAuth1UserHandler(api_key, api_secret, access_token, access_token_secret)
+        api_v1 = tweepy.API(auth)
+        
+        client_v2 = tweepy.Client(
+            consumer_key=api_key,
+            consumer_secret=api_secret,
+            access_token=access_token,
+            access_token_secret=access_token_secret
+        )
+
+        media_ids = []
+        for img in abs_images:
+            print(f"[*] Đang tải ảnh lên X qua API: {img.name}...")
+            media = api_v1.media_upload(filename=str(img))
+            media_ids.append(media.media_id)
+
+        print(f"[*] Đang tạo bài đăng...")
+        response = client_v2.create_tweet(text=caption, media_ids=media_ids if media_ids else None)
+        print(f"[OK] Đăng thành công qua API! Tweet ID: {response.data['id']}")
+        return True
+    except Exception as e:
+        print(f"[-] Lỗi Tweepy API: {e}")
+        return False
+
+def load_daily_state():
+    """Tải trạng thái các bài đã đăng và thời gian gần nhất."""
+    from datetime import datetime
+    today = datetime.now().strftime("%Y-%m-%d")
+    default_state = {
+        "date": today,
+        "posted_ids": [],
+        "last_post_time": None,
+        "last_post_datetime": None,
+        "interval_hours": DEFAULT_INTERVAL_HOURS
+    }
+    if STATE_FILE.exists():
+        try:
+            with open(STATE_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                # Đảm bảo các trường cần thiết luôn có
+                for k, v in default_state.items():
+                    if k not in data:
+                        data[k] = v
+                return data
+        except Exception:
+            pass
+    return default_state
+
+def save_daily_state(state):
+    """Lưu lại bài đã đăng và mốc thời gian."""
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+
+def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_hours: float = DEFAULT_INTERVAL_HOURS, check_interval_sec: int = 30):
+    """Vòng lặp tự động canh thời gian: Cứ mỗi 2.5 giờ đăng 1 bài và tự động thay đổi hình nền Windows."""
+    from datetime import datetime
+    interval_seconds = int(interval_hours * 3600)
+
+    print("\n=================================================================")
+    print(f"  CHẾ ĐỘ TỰ ĐỘNG ĐĂNG BÀI & ĐỔI HÌNH NỀN WINDOWS (MỖI {interval_hours} GIỜ 1 LẦN)  ")
+    print("=================================================================")
+    print(f"Khoảng cách giữa các bài đăng: {interval_hours} giờ ({interval_hours * 60:.1f} phút)")
+    print("[*] Đang chạy nền... Bấm Ctrl+C để dừng.\n")
+
+    last_status_report = 0
+
+    while True:
+        try:
+            now = datetime.now()
+            now_ts = time.time()
+            today_str = now.strftime("%Y-%m-%d")
+
+            # Tự động kiểm tra bắn Windows Notification nhắc Quiz 13:00 hàng ngày
+            try:
+                import glob
+                ai_docs = glob.glob(r"D:\*li*u\1. A.I Document")
+                if ai_docs:
+                    notifier_path = Path(ai_docs[0]) / "quiz_notifier.py"
+                    if notifier_path.exists():
+                        import subprocess
+                        no_win = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
+                        subprocess.run(["python", str(notifier_path)], capture_output=True, text=True, timeout=5, creationflags=no_win)
+            except Exception:
+                pass
+
+            state = load_daily_state()
+            if "interval_hours" in state:
+                try:
+                    interval_hours = float(state["interval_hours"])
+                    interval_seconds = int(interval_hours * 3600)
+                except Exception:
+                    pass
+            posts = load_daily_posts()
+
+            # Lọc danh sách bài chưa đăng
+            unposted = [p for p in posts if p["id"] not in state.get("posted_ids", [])]
+
+            # Nếu đã đăng hết 5 bài trong batch hiện tại, tự động sinh batch 5 bài mới
+            if not unposted:
+                print(f"\n[*] Đã đăng hết toàn bộ các bài trong đợt hiện tại. Đang khởi tạo đợt 5 bài mới...")
+                try:
+                    from daily_cyber_generator import generate_daily_batch
+                    posts = generate_daily_batch()
+                    
+                    # Tự động upload ảnh mới lên Google Drive folder c1DKck4h
+                    try:
+                        from gdrive_uploader import upload_via_gdrive_cli
+                        for p in posts:
+                            imgs = p.get("image_paths") or [p["image_path"]]
+                            upload_via_gdrive_cli(imgs, "c1DKck4h")
+                    except Exception as e:
+                        print(f"[-] Bỏ qua upload Google Drive: {e}")
+
+                    state["date"] = today_str
+                    state["posted_ids"] = []
+                    save_daily_state(state)
+                    unposted = posts
+                except Exception as e:
+                    print(f"[-] Lỗi sinh đợt bài mới: {e}")
+
+            # Kiểm tra thời gian kể từ bài đăng gần nhất
+            last_post_time = state.get("last_post_time")
+            time_to_post = False
+
+            if last_post_time is None:
+                # Nếu chưa có bài đăng nào được ghi nhận, đăng bài đầu tiên ngay
+                time_to_post = True
+            else:
+                elapsed = now_ts - last_post_time
+                if elapsed >= interval_seconds:
+                    time_to_post = True
+                else:
+                    remaining = interval_seconds - elapsed
+                    rem_minutes = remaining / 60
+                    # Báo cáo tiến trình mỗi 5 phút hoặc lần đầu chạy
+                    if now_ts - last_status_report >= 300 or last_status_report == 0:
+                        next_time_str = datetime.fromtimestamp(last_post_time + interval_seconds).strftime("%H:%M:%S")
+                        next_title = unposted[0]['theme_title'] if unposted else "Bài mới"
+                        next_id = unposted[0]['id'] if unposted else "?"
+                        print(f"[*] [CANH GIỜ: {now.strftime('%H:%M:%S')}] Bài tiếp theo (#{next_id}: {next_title}) sẽ đăng lúc {next_time_str} (còn ~{rem_minutes:.1f} phút nữa)...")
+                        last_status_report = now_ts
+
+            if time_to_post and unposted:
+                item = unposted[0]
+                pid = item["id"]
+                post_images = item.get("image_paths") or [item["image_path"]]
+                print(f"\n[*] [ĐÃ ĐỦ {interval_hours} GIỜ - {now.strftime('%H:%M:%S')}]")
+                print(f"    -> Đang đăng bài #{pid}: {item['theme_title']} ({len(post_images)} ảnh)...")
+                
+                success = False
+                if method == "api":
+                    success = tweepy_post_tweet(post_images, item["caption"])
+                else:
+                    success = playwright_post_tweet(post_images, item["caption"], headless=True, use_opera=use_opera)
+
+                if success:
+                    # Đổi hình nền Windows ngay lập tức
+                    set_windows_wallpaper(item.get("image_path") or post_images[0])
+                    
+                    if "posted_ids" not in state:
+                        state["posted_ids"] = []
+                    state["posted_ids"].append(pid)
+                    state["last_post_time"] = time.time()
+                    state["last_post_datetime"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                    state["interval_hours"] = interval_hours
+                    state["date"] = today_str
+                    save_daily_state(state)
+
+                    next_post_ts = state["last_post_time"] + interval_seconds
+                    next_post_str = datetime.fromtimestamp(next_post_ts).strftime("%H:%M:%S")
+                    print(f"[OK] Đã đăng bài #{pid} và cập nhật hình nền desktop thành công!")
+                    print(f"[*] Bài tiếp theo sẽ được đăng sau {interval_hours} giờ (dự kiến lúc: {next_post_str}).\n")
+                    last_status_report = time.time()
+                else:
+                    print(f"[-] Đăng bài #{pid} chưa thành công, sẽ thử lại sau 3 phút...")
+                    time.sleep(180)
+                    continue
+
+            time.sleep(check_interval_sec)
+        except KeyboardInterrupt:
+            print("\n[*] Đã dừng chế độ canh giờ tự động.")
+            break
+        except Exception as e:
+            print(f"[-] Lỗi trong vòng lặp canh giờ: {e}")
+            time.sleep(30)
+
+# ==================== CLI DISPATCHER ====================
+def main():
+    parser = argparse.ArgumentParser(description="Tool tự động đăng bài Cyber Ninja lên X.com (@NeithOd_7) mặc định bằng Opera GX")
+    parser.add_argument("--login", action="store_true", help="Mở Opera GX để đăng nhập X.com và lưu phiên")
+    parser.add_argument("--post-id", type=int, choices=[1, 2, 3, 4, 5], help="Đăng bài theo ID cụ thể (1-5) và đổi wallpaper")
+    parser.add_argument("--post-all", action="store_true", help="Đăng toàn bộ 5 bài trong ngày (cách nhau một khoảng delay)")
+    parser.add_argument("--delay-minutes", type=int, default=5, help="Số phút chờ giữa các bài đăng khi dùng --post-all (mặc định: 5 phút)")
+    parser.add_argument("--schedule", action="store_true", help="Bật chế độ canh giờ tự động (mỗi 2.5 giờ đăng 1 bài) để đăng bài và đổi wallpaper")
+    parser.add_argument("--interval-hours", type=float, default=DEFAULT_INTERVAL_HOURS, help="Khoảng cách giữa các lần đăng bài tính theo giờ (mặc định: 2.5 giờ)")
+    parser.add_argument("--set-wallpaper-id", type=int, choices=[1, 2, 3, 4, 5], help="Đổi hình nền Windows sang ảnh tương ứng (1-5) ngay lập tức mà không đăng bài")
+    parser.add_argument("--no-wallpaper", action="store_true", help="Không tự động đổi hình nền Windows khi đăng bài")
+    parser.add_argument("--method", choices=["browser", "api"], default="browser", help="Phương thức đăng: 'browser' (Mặc định: Opera GX) hoặc 'api' (Tweepy)")
+    parser.add_argument("--headless", action="store_true", help="Chạy browser ở chế độ ẩn (headless)")
+    parser.add_argument("--no-opera", action="store_true", help="Không dùng Opera GX, dùng Chromium mặc định của Playwright")
+    parser.add_argument("--dry-run", action="store_true", help="Chỉ hiển thị nội dung sẽ đăng, không gửi lên X")
+
+    args = parser.parse_args()
+    use_opera = not args.no_opera
+
+    if args.login:
+        playwright_login(use_opera=use_opera)
+        return
+
+    posts = load_daily_posts()
+    if not posts:
+        return
+
+    # Nếu chỉ muốn đổi hình nền ngay lập tức
+    if args.set_wallpaper_id:
+        target = next((p for p in posts if p["id"] == args.set_wallpaper_id), None)
+        if target:
+            set_windows_wallpaper(target["image_path"])
+        else:
+            print(f"[-] Không tìm thấy ảnh #{args.set_wallpaper_id}")
+        return
+
+    if args.schedule:
+        run_schedule_loop(use_opera=use_opera, method=args.method, interval_hours=args.interval_hours)
+        return
+
+    if args.dry_run:
+        opera_path = get_opera_gx_path() if use_opera else None
+        print(f"\n=== [DRY RUN] DANH SÁCH 5 BÀI ĐĂNG HÔM NAY (MẶC ĐỊNH TRÌNH DUYỆT: { 'OPERA GX (' + str(opera_path) + ')' if opera_path else 'CHROMIUM' }) ===")
+        print(f"Lịch trình: Cứ mỗi {args.interval_hours} giờ đăng 1 bài (gồm 2 ảnh: Cảnh chính + Ảnh suy tưởng) và tự động đổi hình nền Windows.")
+        for p in posts:
+            imgs = p.get("image_paths") or [p["image_path"]]
+            print(f"\n--- [Bài #{p['id']}: {p['theme_title']} - Khoảng cách: Mỗi {args.interval_hours} giờ ({len(imgs)} ảnh)] ---")
+            for idx, img in enumerate(imgs, 1):
+                label = "Cảnh chính" if idx == 1 else "Ảnh suy tưởng"
+                print(f"  + Ảnh {idx} ({label}): {img}")
+            print(f"Nội dung:\n{p['caption']}")
+        print("\n[OK] Chế độ chạy thử hoàn tất. Không có dữ liệu nào được đăng lên mạng.")
+        return
+
+    def execute_post(item):
+        success = False
+        post_images = item.get("image_paths") or [item["image_path"]]
+        if args.method == "api":
+            success = tweepy_post_tweet(post_images, item["caption"])
+        else:
+            success = playwright_post_tweet(post_images, item["caption"], headless=args.headless, use_opera=use_opera)
+        
+        if success and not args.no_wallpaper:
+            set_windows_wallpaper(item.get("image_path") or post_images[0])
+        return success
+
+    if args.post_id:
+        target = next((p for p in posts if p["id"] == args.post_id), None)
+        if target:
+            execute_post(target)
+        else:
+            print(f"[-] Không tìm thấy bài #{args.post_id}")
+    elif args.post_all:
+        print(f"[*] Bắt đầu đăng toàn bộ {len(posts)} bài và đổi hình nền theo từng bài...")
+        for i, p in enumerate(posts):
+            print(f"\n>>> Đang đăng bài #{p['id']} ({i+1}/{len(posts)}) <<<")
+            execute_post(p)
+            if i < len(posts) - 1:
+                wait_sec = args.delay_minutes * 60
+                print(f"[*] Nghỉ {args.delay_minutes} phút trước khi đăng bài tiếp theo...")
+                time.sleep(wait_sec)
+        print("\n[Hoàn thành] Đã đăng hết 5 bài hôm nay lên @NeithOd_7 và cập nhật hình nền!")
+    else:
+        parser.print_help()
+
+if __name__ == "__main__":
+    main()

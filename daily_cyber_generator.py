@@ -1,0 +1,237 @@
+import os
+import sys
+import json
+import time
+import random
+import urllib.parse
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+
+# Cấu hình thư mục
+BASE_DIR = Path(__file__).parent.resolve()
+OUTPUT_DIR = BASE_DIR / "daily_archive" / datetime.now().strftime("%Y_%m_%d")
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+# Danh sách các model AI tạo ảnh MIỄN PHÍ 100% (Ưu tiên FLUX chất lượng cao)
+FREE_IMAGE_MODELS = [
+    "flux",          # Chất lượng hàng đầu, chi tiết cao, rất ổn định
+    "flux-realism",  # Tối ưu hóa ánh sáng thực tế & phản chiếu neon
+    "flux-3d",       # Phong cách cinematic 3D render
+    "flux-anime",    # Phong cách anime/samurai sắc nét
+    None             # Fallback về default engine của Pollinations
+]
+
+# 5 chủ đề chính: Mỗi chủ đề gồm 1 ảnh cảnh chính và 1 ảnh suy tưởng kèm caption
+THEMES_CONFIG = [
+    {
+        "id": 1,
+        "theme": "tra",
+        "theme_title": "Trà & Tĩnh Lặng Giữa Hỗn Mang",
+        "prompt_main": "Masterpiece, cinematic digital art, solitary cyber ninja in high-tech obsidian black armor with glowing crimson red accents, drinking hot tea in a rainy cyberpunk tea house ruins, cyber Wudang Jian straight sword resting on the table glowing with faint red neon light, steam rising from ceramic cup, hyper-detailed, red neon reflections on wet surface, atmospheric, 8k resolution",
+        "prompt_extra": "Masterpiece, macro close-up of steaming ceramic tea cup on wet dark lacquer wood table, glowing red holographic reflection of Bagua Yin-Yang symbol on liquid tea surface, gentle wisps of crimson steam rising, raindrops and cybernetic reflections, cyberpunk zen contemplation, 8k resolution",
+        "captions": [
+            "Rót tuần trà ấm giữa đêm mưa neon đỏ rực.\nKiếm Võ Đang dĩ tĩnh chế động, lấy nhu thắng cương. Một ngụm trà đắng, lòng bất động thì vạn dặm sóng gió công nghệ cũng hóa hư không.\n#CyberNinja #VoDangKiem #TraDao #TamTrang",
+            "Trà ngấm vị đắng trước ngọt sau, tựa như kiếp nhân sinh giữa chốn hồng trần ma trận.\nMột chén trà thanh, một thanh trường kiếm Võ Đang. Giữ cho tâm lặng giữa thế sự đảo điên.\n#TraDao #VoDang #CyberSamurai #TamTrang",
+            "Mỗi giọt trà rơi vào chén như giọt thời gian vào cõi hư vô.\nLưỡi kiếm rực đỏ đã mỏi mệt sau những trận chiến. Nâng chén trà lên, nhận ra vạn vật quy về một chữ 'Tĩnh'.\n#CyberNinja #ThanhTinh #TraDao #KiemDao #TamTrang"
+        ]
+    },
+    {
+        "id": 2,
+        "theme": "coffee",
+        "theme_title": "Cà Phê Đắng & Kiếm Khách Cô Độc",
+        "prompt_main": "Masterpiece, cinematic cyberpunk digital painting, lone cyber ninja sitting in a dark rainy cyberpunk alleyway, holding a futuristic thermal mug of black coffee, mechanical cybernetic hands with glowing red circuit lines, sleek carbon-fiber armor, glowing red visor, a high-tech katana sheathed on the back, puddles reflecting neon red holographic signs, melancholic mood, hyper-detailed",
+        "prompt_extra": "Masterpiece, aesthetic macro shot of dark black coffee dripping from a futuristic titanium cybernetic drip filter into a glass mug, glowing red neon backlighting passing through dark coffee liquid, rain pouring outside the neon cyberpunk window, moody atmosphere, hyper-detailed",
+        "captions": [
+            "Mưa lạnh trên giáp thép, chỉ ly cà phê đen giữ lại chút hơi ấm.\nCà phê càng đắng, tâm trí càng thanh tỉnh. Rút kiếm giữa đêm không vì thù hận, mà để nhắc mình vẫn đang tồn tại.\n#CyberSamurai #BlackCoffee #DocHanh #TamTrang",
+            "Một ngụm cà phê đen đặc sánh, góc phố mưa rơi rỉ rả không ngớt.\nGiữa triệu ánh đèn neon đỏ rực, kiếm khách cô độc bầu bạn cùng vị đắng và bóng hình của chính mình.\n#CoffeeTime #Cyberpunk #Solitude #SamuraiRed #TamTrang",
+            "Cà phê nguội dần theo hơi thở đêm mưa.\nĐời người tựa như tách cà phê không đường: nếm hết đắng cay mới hiểu vị cô đơn. Khi kiếm còn lạnh, mong giọt cà phê sưởi ấm linh hồn.\n#BlackCoffee #CyberNinja #RedLight #TamTrang #CoDon"
+        ]
+    },
+    {
+        "id": 3,
+        "theme": "kiem",
+        "theme_title": "Võ Đang Kiếm Đạo & Thanh Tịnh",
+        "prompt_main": "Masterpiece, epic concept art, Wudang Cyber Swordmaster in flowing futuristic Taoist silk robes layered over crimson red cybernetic armor plates, holding an elegant dual-edged energy Jian straight sword, blade glowing fiercely with crimson plasma energy, swirling digital Qi flowing like red light ribbons around the blade, dark mystical cyberpunk temple background, razor-sharp focus, dynamic stance",
+        "prompt_extra": "Masterpiece, extreme macro detail of the Wudang Cyber Jian straight sword hilt and guard, ancient Taoist Bagua glyphs etched into obsidian steel with flowing red fiber-optic circuitry, faint crimson plasma energy humming along the straight double-edged blade, digital cherry blossom particles, razor-sharp focus",
+        "captions": [
+            "Kiếm không phân thiện ác, chỉ phản chiếu tâm can.\nKiếm Võ Đang uốn lượn như nước, ngưng tụ chân khí đỏ rực giữa ma trận vô tận. Người và kiếm hợp nhất, đất trời tự khắc lặng im.\n#KiemDao #VoDang #CyberSword #TamTrang",
+            "Dĩ nhu khắc cương, dĩ tĩnh chế động — yếu chỉ của Võ Đang kiếm pháp ngàn đời bất biến.\nDù thời thế chuyển sang AI hay cơ khí, khí phách kiếm hiệp vẫn vẹn nguyên trong từng đường kiếm.\n#VoDangKiem #KiemHiep #CyberDaoist #RedAesthetic #TamTrang",
+            "Một nhát kiếm vung lên, đoạn tuyệt tạp niệm.\nThân kiếm như gương soi tỏ lòng dạ nhân gian. Giữa vạn dặm công nghệ, chỉ có đường kiếm thẳng tắp mới dẫn lối về với chân tâm.\n#KiemDao #ThanhTam #CyberNinja #VoDang #TamTrang"
+        ]
+    },
+    {
+        "id": 4,
+        "theme": "kiem_samurai",
+        "theme_title": "Kiếm Samurai & Lời Thề Danh Dự",
+        "prompt_main": "Masterpiece, cinematic visual, futuristic cyber samurai warrior in mechanical red-and-black kabuto helmet and ornate cyber armor, slowly unsheathing a razor-sharp Katana emitting vibrant crimson energy glow, floating holographic red cherry blossom sakura petals in the air, dark stormy neo-Tokyo city skyline in background, dramatic lighting, 8k digital art",
+        "prompt_extra": "Masterpiece, dramatic split-second macro action: glowing crimson Katana razor blade slicing through a glowing digital red sakura petal in mid-air, particle trails of red neon sparks, dark rain droplets suspended in slow motion, reflections of neo-Tokyo neon signs, 8k digital art",
+        "captions": [
+            "Lưỡi Katana tuốt vỏ, ánh đỏ lóe lên như giọt máu giữa tàn tro công nghệ.\nSống như một cánh hoa anh đào số: rực rỡ trong khoảnh khắc, trọn vẹn cho nhát kiếm hiện tại.\n#Katana #Samurai #CyberRonin #DanhDu #RedTheme",
+            "Thanh Katana cong vút như trăng khuyết nhuộm đỏ lửa.\nNgười kiếm khách không cần vinh hoa, chỉ cần một lời hứa trọn đời khắc trên chuôi kiếm rực đỏ trong đêm neon.\n#SamuraiSoul #Katana #CyberSamurai #RedTheme #TamTrang",
+            "Mỗi vết chém là một câu chuyện, mỗi lần tra kiếm là một lần buông bỏ sinh tử.\nLưỡi Katana đỏ rực thiêu đốt mọi hoài nghi, bước tiếp trong ánh bình minh rực đỏ.\n#KatanaRed #Bushido #CyberRonin #TamTrang #Samurai"
+        ]
+    },
+    {
+        "id": 5,
+        "theme": "bat_quai",
+        "theme_title": "Bát Quái & Luân Hồi Công Nghệ",
+        "prompt_main": "Masterpiece, cinematic dark science-fiction art, cyber ninja martial artist standing at the center of an immense glowing red holographic Bagua Eight Trigrams floor diagram, rotating Taiji Yin-Yang matrix of crimson and black digital glyphs beneath feet, dual glowing red energy blades crossed, floating holographic Taoist hexagrams and sacred geometry in dark misty void, mystical, ethereal, profound atmosphere",
+        "prompt_extra": "Masterpiece, profound sacred geometry: floating 3D holographic spherical Taiji Yin-Yang matrix glowing in vibrant crimson and obsidian in empty dark cosmic void, surrounded by eight glowing hexagram trigram rings, streams of crimson binary quantum code and Taoist energy ribbons orbiting smoothly, surreal and mystical",
+        "captions": [
+            "Càn, Khảm, Cấn, Chấn, Tốn, Ly, Khôn, Đoài.\nĐồ hình Bát Quái xoay vần dưới chân, hào âm dương hòa trong biển dữ liệu đỏ thẫm. Hiểu được lẽ biến dịch chính là nhìn thấu cõi hư vô.\n#BatQuai #ThaiCuc #AmDuong #TrietLy #CyberDao",
+            "Âm cực sinh Dương, Dương cực sinh Âm. Trong ánh đỏ rực có mầm mống bóng tối, trong bóng tối lại ẩn chứa bình minh.\nTâm an tịnh thì đứng giữa tâm bão Bát Quái vẫn vững như bàn thạch.\n#BatQuai #AmDuong #DaoGiao #CyberNinja #TrietLy",
+            "Trời đất phân lưỡng nghi, lưỡng nghi sinh tứ tượng, tứ tượng sinh bát quái.\nKhi quẻ dịch hóa thành mã nhị phân đỏ thẫm, nhận ra: thế giới là mộng số, chỉ có đạo tâm trường tồn.\n#BatQuai #TrietLy #ThaiCuc #DaoTam #CyberpunkMystic"
+        ]
+    }
+]
+
+def generate_image_free_multimodel(prompt: str, output_path: Path, max_retries_per_model: int = 2) -> bool:
+    """
+    Tạo ảnh AI hoàn toàn miễn phí bằng cơ chế Multi-Model Fallback:
+    Tự động thử các model FLUX hàng đầu (flux, flux-realism, flux-3d, flux-anime, default).
+    Nếu một model gặp lỗi rate-limit/timeout, sẽ tự động chuyển sang model kế tiếp.
+    """
+    encoded_prompt = urllib.parse.quote(prompt)
+    
+    for model_name in FREE_IMAGE_MODELS:
+        model_label = model_name if model_name else "default"
+        for attempt in range(1, max_retries_per_model + 1):
+            try:
+                seed = random.randint(1000, 99999999)
+                if model_name:
+                    url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1024&height=1024&nologo=true&seed={seed}&model={model_name}"
+                else:
+                    url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1024&height=1024&nologo=true&seed={seed}"
+                
+                req = urllib.request.Request(
+                    url,
+                    headers={
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                        "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+                    }
+                )
+                
+                # Timeout 45s cho mỗi lượt tải
+                with urllib.request.urlopen(req, timeout=45) as response:
+                    if response.status == 200:
+                        content = response.read()
+                        if len(content) > 10000:
+                            with open(output_path, "wb") as f:
+                                f.write(content)
+                            print(f"        [✓] Thành công tạo ảnh qua model [{model_label}] ({len(content) // 1024} KB)")
+                            return True
+            except Exception as e:
+                err_msg = str(e)
+                if "402" in err_msg or "429" in err_msg or "503" in err_msg:
+                    # Model bị bận hoặc yêu cầu token, đổi sang model tiếp theo ngay
+                    print(f"        [!] Model [{model_label}] phản hồi: {err_msg} -> Chuyển model dự phòng...")
+                    break
+                else:
+                    print(f"        [-] Model [{model_label}] thử lần {attempt}/{max_retries_per_model} lỗi: {err_msg}")
+                    time.sleep(2)
+        
+        # Nghỉ ngắn 1s trước khi gọi model tiếp theo
+        time.sleep(1)
+
+    return False
+
+def generate_daily_batch(force_regenerate: bool = True):
+    """
+    Tạo 5 bài đăng trong ngày, mỗi bài gồm 2 ảnh (Ảnh cảnh chính + Ảnh suy tưởng) và status.
+    force_regenerate: Nếu True, luôn sinh ảnh mới cho ngày hôm nay để nội dung không bị trùng lặp.
+    """
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    print(f"\n=====================================================================")
+    print(f"   [START] BẮT ĐẦU TẠO 5 BỘ ẢNH CYBER NINJA MỚI CHO NGÀY {today_str}   ")
+    print(f"=====================================================================")
+    
+    daily_posts = []
+    
+    for item in THEMES_CONFIG:
+        theme_id = item["id"]
+        theme_name = item["theme"]
+        theme_title = item["theme_title"]
+        prompt_main = item["prompt_main"]
+        prompt_extra = item["prompt_extra"]
+        caption = random.choice(item["captions"])
+        
+        # Đường dẫn file ảnh 1 (Cảnh chính)
+        filename_main = f"cyber_ninja_{theme_id:02d}.jpg"
+        dest_main = BASE_DIR / filename_main
+        archive_main = OUTPUT_DIR / f"{theme_name}_{filename_main}"
+        
+        # Đường dẫn file ảnh 2 (Ảnh suy tưởng tưởng tượng thêm)
+        filename_extra = f"cyber_ninja_{theme_id:02d}_extra.jpg"
+        dest_extra = BASE_DIR / filename_extra
+        archive_extra = OUTPUT_DIR / f"{theme_name}_{filename_extra}"
+        
+        print(f"\n[+] Đang xử lý #{theme_id}: {theme_title}...")
+        
+        # 1. Sinh ảnh cảnh chính
+        need_main = force_regenerate or not archive_main.exists()
+        if need_main:
+            print(f"    [1/2] Đang tạo ảnh cảnh chính mới: {filename_main}...")
+            ok_main = generate_image_free_multimodel(prompt_main, archive_main)
+            if ok_main:
+                with open(archive_main, "rb") as s, open(dest_main, "wb") as d:
+                    d.write(s.read())
+                print(f"    -> Đã lưu ảnh chính mới: {filename_main}")
+            elif dest_main.exists():
+                print(f"    [!] Giữ lại ảnh cảnh chính hiện có làm fallback: {filename_main}")
+        else:
+            print(f"    [1/2] Ảnh cảnh chính ngày hôm nay đã có sẵn trong archive: {archive_main.name}")
+        
+        # Giãn cách 3 giây giữa các lượt sinh ảnh để bảo vệ API không bị throttled
+        time.sleep(3)
+
+        # 2. Sinh ảnh suy tưởng tưởng tượng thêm
+        need_extra = force_regenerate or not archive_extra.exists()
+        if need_extra:
+            print(f"    [2/2] Đang tưởng tượng thêm ảnh suy tưởng mới: {filename_extra}...")
+            ok_extra = generate_image_free_multimodel(prompt_extra, archive_extra)
+            if ok_extra:
+                with open(archive_extra, "rb") as s, open(dest_extra, "wb") as d:
+                    d.write(s.read())
+                print(f"    -> Đã lưu ảnh suy tưởng mới: {filename_extra}")
+            elif dest_extra.exists():
+                print(f"    [!] Giữ lại ảnh suy tưởng hiện có làm fallback: {filename_extra}")
+        else:
+            print(f"    [2/2] Ảnh suy tưởng ngày hôm nay đã có sẵn trong archive: {archive_extra.name}")
+        
+        # Gom danh sách đường dẫn ảnh cho bài đăng này
+        image_paths = []
+        if dest_main.exists():
+            image_paths.append(str(dest_main.resolve()))
+        if dest_extra.exists():
+            image_paths.append(str(dest_extra.resolve()))
+            
+        archive_paths = []
+        if archive_main.exists():
+            archive_paths.append(str(archive_main.resolve()))
+        if archive_extra.exists():
+            archive_paths.append(str(archive_extra.resolve()))
+        
+        daily_posts.append({
+            "id": theme_id,
+            "theme": theme_name,
+            "theme_title": theme_title,
+            "image_path": str(dest_main.resolve()),
+            "image_paths": image_paths,
+            "archive_paths": archive_paths,
+            "caption": caption,
+            "created_at": datetime.now().isoformat()
+        })
+        
+        # Giãn cách 3 giây trước chủ đề tiếp theo
+        time.sleep(3)
+
+    # Lưu cấu trúc chuẩn hóa vào daily_posts.json
+    json_path = BASE_DIR / "daily_posts.json"
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(daily_posts, f, ensure_ascii=False, indent=2)
+    print(f"\n[OK] Đã cập nhật toàn bộ bài đăng chuẩn hóa vào: {json_path}")
+    return daily_posts
+
+if __name__ == "__main__":
+    generate_daily_batch(force_regenerate=True)

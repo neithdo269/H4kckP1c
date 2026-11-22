@@ -1,0 +1,28 @@
+# Environment & Credentials (Bảo mật tuyệt đối)
+.env
+.env.local
+x_session.json
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Logs & debugging outputs
+daily_bot.log
+crash.log
+error_debug.png
+test_*.jpg
+test_*.png
+
+# Operating System files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
