@@ -1,0 +1,100 @@
+---
+name: cyber-ninja-poster
+description: >-
+  Autonomous Cyber Ninja & Samurai AI image generation, resilient X.com (Twitter) posting,
+  dual-device wallpaper synchronization (Laptop + Samsung Galaxy Tab A9), and Twitter UI
+  change resilience for 2. H4kckP1c (@NeithOd_7). Use whenever managing, maintaining,
+  debugging, or extending the autonomous posting bot, image pipeline, or cross-device sync.
+---
+
+# Cyber Ninja & Samurai Autonomous Content Engine (@NeithOd_7)
+
+Chuyên mục hướng dẫn vận hành, kiến trúc và các cơ chế phòng thủ thích ứng cho hệ thống đăng bài tự động **Cyber Ninja & Samurai** (`2. H4kckP1c`) trên tài khoản **X.com (@NeithOd_7)**.
+
+---
+
+## 1. Hệ Thống 6 Chủ Đề Cốt Lõi (Core Themes)
+
+Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh kiếm khách Cyber Shinobi mặc giáp Obsidian đen tuyền với viền Neon đỏ thẫm (Crimson Red):
+
+| ID | Chủ Đề | Nội Dung Trực Quan & Triết Lý |
+|:---|:---|:---|
+| **#1** | **Trà Đạo (Tea & Zen)** | Thưởng tuần trà ấm giữa đêm mưa neon đỏ rực, kiếm Võ Đang dĩ tĩnh chế động. |
+| **#2** | **Cà Phê Đắng (Coffee & Solitude)** | Tách cà phê đen không đường, kiếm khách cô độc đứng trong hẻm mưa neon. |
+| **#3** | **Kiếm Võ Đang (Wudang Energy Jian)** | Khí công Đạo gia, thanh kiếm plasma đỏ thẫm, lấy nhu thắng cương giữa ma trận số. |
+| **#4** | **Kiếm Samurai Katana (Bushido Honor)** | Katana cong vút rực lửa, cánh hoa sakura holographic đỏ rơi giữa phố cyber. |
+| **#5** | **Bát Quái & Thái Cực (Bagua Matrix)** | Đồ hình Bát Quái ma trận ánh sáng đỏ dưới sàn, cân bằng âm dương trong kỷ nguyên AI. |
+| **#6** | **Cyber Ninja (Shinobi Shadow)** | Nhẫn giả lướt bóng đêm, phi tiêu năng lượng crimson, digital ninjutsu. |
+
+---
+
+## 2. Động Cơ Sinh Ảnh Miễn Phí 100% (Pollinations Waterfall)
+
+- **File**: `daily_cyber_generator.py`
+- **Cơ chế Waterfall**: `flux` (chính) ➔ `flux-realism` ➔ `flux-3d` ➔ `flux-anime` ➔ `default`.
+- **IP Pacing**: Giãn cách tối thiểu 45 giây/ảnh để tuân thủ hạn mức IP miễn phí (tránh HTTP 402 `FREE_LIMIT`).
+- **Batch 1 ngày**: Tự động sinh 5-6 bài (mỗi bài gồm 2 ảnh: Cảnh chính + Ảnh góc nhìn suy tưởng).
+- **Lưu trữ**: `daily_archive/YYYY_MM_DD/` và tự động backup lên Google Drive thư mục **`c1DKck4h`**.
+
+---
+
+## 3. Kiến Trúc "Song Kiếm Hợp Bích" (Laptop + Tablet Sync)
+
+```
+[LAPTOP - Trung Tâm Chỉ Huy]
+   │
+   ├── 1. Sinh ảnh AI & tạo status mỗi 2.5 giờ (daily_cyber_generator.py)
+   ├── 2. Đăng bài ngầm lên X.com qua Opera GX Playwright (x_poster.py)
+   ├── 3. Đổi hình nền Desktop Windows (SystemParametersInfoW)
+   ├── 4. Upload ảnh lên Google Drive (gdrive_uploader.py)
+   └── 5. Bắn tín hiệu sang máy chủ nội bộ (http://192.168.0.86:8080/current_wallpaper.jpg)
+               │
+               ▼ (Wi-Fi Local Network)
+[SAMSUNG GALAXY TAB A9 - Bệ Phóng Hiển Thị]
+   ├── 1. Chạy ngầm sync_tab_wallpaper.py trong Termux (Wake-lock)
+   ├── 2. Tự động tải ảnh mới vào Samsung Gallery (/sdcard/Pictures/CyberNinja/)
+   └── 3. Tự động đổi hình nền Tablet đồng bộ cùng Laptop (termux-wallpaper)
+          * Hoàn toàn KHÔNG gián đoạn, KHÔNG mở App X, tablet dùng việc khác 100% tự do!
+```
+
+---
+
+## 4. Bộ Giáp Thích Ứng Khi Twitter Thay Đổi (Resilience Suite)
+
+File `x_poster.py` được trang bị 5 tầng phòng thủ chủ động:
+
+### 1. Chuỗi Selector Đa Tầng (Adaptive Selectors)
+Dù Twitter có đổi mã DOM hay class thì bot vẫn tìm thấy:
+- **Khung soạn bài**: `[data-testid="tweetTextarea_0"]` ➔ `div[role="textbox"][contenteditable="true"]` ➔ `[data-testid="tweetTextarea_0_label"]` ➔ `[aria-label="Post text"]` ➔ `[aria-label="Soạn bài viết"]` ➔ `div.public-DraftEditor-content`.
+- **Nút đính kèm ảnh**: `input[data-testid="fileInput"]` ➔ `input[type="file"][accept*="image"]` ➔ `input[type="file"]`.
+- **Nút Đăng bài**: `[data-testid="tweetButton"]` ➔ `[data-testid="tweetButtonInline"]` ➔ `button:has-text("Post")` ➔ `button:has-text("Đăng")`.
+
+### 2. URL Fallback
+Nếu trang soạn thảo popup `https://x.com/compose/post` bị lỗi hoặc bị chặn, bot **tự động chuyển sang Trang chủ `https://x.com/home`** để đăng bài trực tiếp ở khung đầu bảng tin feed.
+
+### 3. Phát Hiện Hết Hạn Cookies (Session Expiry)
+Nếu bị Twitter đẩy về trang `/login` hoặc `/i/flow/login`:
+- Lập tức đóng trình duyệt an toàn (không chờ timeout).
+- Bắn **Windows Toast Notification** nhắc nhở: `"Cyber Ninja Bot: Cần đăng nhập lại X.com (python x_poster.py --login)"`.
+- Chụp ảnh màn hình lưu vào `error_debug.png`.
+
+### 4. Đăng Bài Bằng Phím Tắt Chuẩn (`Ctrl + Enter`)
+Twitter có thể ẩn hoặc đổi tên nút bấm, nhưng phím tắt `Ctrl + Enter` là quy chuẩn bất biến. Bot luôn focus khung bài viết và gửi lệnh `Control+Enter` trước.
+
+### 5. Giới Hạn Thử Lại (Chống Treo Tiến Trình)
+- Nếu lỗi mạng hoặc Twitter bảo trì: Thử lại tối đa 3 lần.
+- Sau 3 lần: **Vẫn đổi hình nền Laptop & Tablet, vẫn lưu Google Drive**, và chuyển sang chu kỳ 2.5 giờ tiếp theo, đảm bảo hệ thống không bao giờ bị nghẽn.
+
+---
+
+## 5. Sổ Tay Lệnh Vận Hành (Runbook)
+
+| Thao Tác | Câu Lệnh | Nơi Chạy |
+|:---|:---|:---|
+| **Đăng nhập lưu phiên Opera GX** | `python x_poster.py --login` | Laptop |
+| **Đăng thử 1 bài cụ thể** | `python x_poster.py --post-id 1` | Laptop |
+| **Đổi thử hình nền cụ thể** | `python x_poster.py --set-wallpaper-id 1` | Laptop |
+| **Chạy lịch 2.5h có màn hình log** | `python run_daily_all.py --schedule` | Laptop |
+| **Chạy lịch 2.5h tàng hình 100%** | Nhấp đúp `start_silent.vbs` | Laptop |
+| **Khởi động đồng bộ hình nền Tablet** | `python sync_tab_wallpaper.py` | Termux (Tab A9) |
+| **Sao lưu Google Drive thủ công** | `python gdrive_uploader.py` | Laptop |
