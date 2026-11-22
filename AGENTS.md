@@ -4,15 +4,19 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
 
 ## 🚀 Quick Overview
 - **Repository**: Autonomous Cyber Ninja & Samurai AI Content Engine for X.com (@NeithOd_7).
-- **Core Workflow**:
-  1. AI Image & Caption Generation (5 daily themes: Tea, Coffee, Wudang Sword, Samurai Katana, Bagua Trigrams).
-  2. Auto-Upload to Google Drive (`c1DKck4h`).
-  3. Scheduled Posting to X.com (every 2.5 hours) with automatic Windows Wallpaper syncing.
-  4. Silent background execution via Windows Task Scheduler and `start_silent.vbs`.
+- **Core Character**: High-tech **Cyber Ninja / Cyber Shinobi** in obsidian armor with glowing crimson red neon accents.
+- **Core Themes to Always Remember**:
+  1. **Trà (Tea)**: Zen serenity amid cyber chaos, crimson steam, Wudang straight sword.
+  2. **Cà phê (Coffee)**: Bitter black coffee, neon rain, solitude and razor-sharp focus.
+  3. **Kiếm Võ Đang (Wudang Sword)**: Flowing Taoist energy, crimson plasma Jian, inner stillness.
+  4. **Kiếm Samurai Katana**: Razor-sharp crimson Katana, holographic sakura petals, Bushido honor.
+  5. **Bát Quái (Bagua & Taiji)**: Crimson holographic Eight Trigrams floor matrix, yin-yang balance.
+  6. **Ninja (Cyber Shinobi)**: Shadow stealth, crimson energy shurikens, digital ninjutsu matrix.
 
 ## 🤖 Image Generation Engine
 - **Engine**: Free multi-model Pollinations API with zero authentication requirements.
 - **Model Waterfall**: `flux` (Primary) -> `flux-realism` -> `flux-3d` -> `flux-anime` -> `default`.
+- **Rate Limit Pacing**: 45-second spacing per image to strictly comply with free IP tier.
 - **Resolution**: 1024x1024, no watermark (`nologo=true`).
 - **Archive Path**: `daily_archive/YYYY_MM_DD/`.
 

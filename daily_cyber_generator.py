@@ -85,6 +85,18 @@ THEMES_CONFIG = [
             "Âm cực sinh Dương, Dương cực sinh Âm. Trong ánh đỏ rực có mầm mống bóng tối, trong bóng tối lại ẩn chứa bình minh.\nTâm an tịnh thì đứng giữa tâm bão Bát Quái vẫn vững như bàn thạch.\n#BatQuai #AmDuong #DaoGiao #CyberNinja #TrietLy",
             "Trà ngấm vị đắng trước ngọt sau, nhận ra vạn vật biến ảo vô thường.\nKhi quẻ dịch hóa thành mã nhị phân đỏ thẫm, nhận ra: thế giới là mộng số, chỉ có đạo tâm trường tồn.\n#BatQuai #TrietLy #ThaiCuc #DaoTam #CyberpunkMystic"
         ]
+    },
+    {
+        "id": 6,
+        "theme": "ninja",
+        "theme_title": "Cyber Ninja & Nhẫn Thuật Ma Trận",
+        "prompt_main": "Masterpiece, cinematic dark art, elite cyber shinobi ninja in obsidian stealth exoskeleton armor with glowing crimson red neon circuit runes, perched on high-tech skyscraper in heavy rain, wielding dual glowing crimson energy shurikens, flowing red holographic tactical scarf in the wind, lightning illuminating dark neo-Tokyo skyline, hyper-detailed, 8k resolution",
+        "prompt_extra": "Masterpiece, dynamic macro action: high-tech glowing crimson energy shuriken spinning at high velocity cutting through falling holographic digital rain, crimson particle trails, reflections of dark cyberpunk city lights on metallic edges, razor-sharp focus, atmospheric",
+        "captions": [
+            "Bóng đêm là nơi nhẫn giả sinh ra, ánh sáng đỏ là nơi nhẫn đạo ngự trị.\nẨn mình giữa ma trận số, ra đòn trong chớp mắt. Kiếm khách có thể lưu danh thiên hạ, nhưng Ninja chỉ cần một lần xuất thủ định đoạt cõi hư vô.\n#CyberNinja #Shinobi #NhanThuat #ShadowWarrior #RedTheme",
+            "Bước đi không để lại dấu vết, ra chiêu không để lại tiếng phong thanh.\nGiữa thành phố ngập tràn camera và cảm biến, chỉ có bản lĩnh của một Cyber Ninja mới giữ được sự tự do tuyệt đối.\n#CyberShinobi #DocHanh #NinjaRed #TamTrang #Cyberpunk",
+            "Nhẫn giả dĩ nhẫn vi tiên — nhẫn nhịn để tích lũy sức mạnh, một khi bộc phát tựa sấm sét xé toạc màn đêm.\nMỗi phi tiêu năng lượng đỏ phóng ra là một lần chấm dứt những trói buộc của thế giới ảo.\n#CyberNinja #NhanGia #VoSiDao #TamTrang #RedNeon"
+        ]
     }
 ]
 
