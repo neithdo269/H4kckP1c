@@ -36,10 +36,10 @@ Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh ki
   - Batch 1 ngày: Tự động sinh 5-6 bài (mỗi bài gồm 2 ảnh: Cảnh chính + Ảnh góc nhìn suy tưởng).
   - Lưu trữ: `daily_archive/YYYY_MM_DD/` và tự động backup lên Google Drive thư mục **`c1DKck4h`**.
 
-- **Sinh status thơ độc bản 100% không trùng lặp**: `caption_engine.py`
-  - **Dynamic AI Prompting**: Sử dụng Google Gemini (`gemini-3.5-flash-lite`) sáng tạo thơ và chiêm nghiệm Đạo gia mỗi ngày.
-  - **Kiểm định RapidFuzz**: So khớp câu mới tạo với toàn bộ lịch sử (`caption_history.json`), nếu trùng > 58% tự động loại bỏ và sinh câu khác.
-  - **Ma trận tổ hợp ngoại tuyến (Offline Fallback)**: Khi mất mạng, tự động kích hoạt ma trận hoán vị (> 500 biến thể/chủ đề) đảm bảo không bao giờ trùng lặp câu chữ.
+- **Động cơ sinh status thơ độc bản 100% không trùng lặp (`caption_engine.py`)**:
+  - **Tầng 1 (Gemini AI)**: Tự động dùng `GEMINI_API_KEY` (đã có sẵn trong file `.env`) để viết thơ/status độc bản mỗi ngày theo tâm trạng thực tế qua mô hình `gemini-3.5-flash-lite`.
+  - **Tầng 2 (Lịch sử chống lặp & RapidFuzz)**: Lưu toàn bộ lịch sử vào `caption_history.json` và kiểm tra độ tương đồng bằng `rapidfuzz` (ngưỡng 58%) trước khi chốt status; nếu trùng lặp tự động yêu cầu AI sinh câu khác.
+  - **Tầng 3 (Fallback Ngoại tuyến)**: Nếu mất mạng hoặc API bận, hệ thống chuyển sang **Ma trận hoán vị Đạo Gia** (ghép ngẫu nhiên giữa 10 trạng thái tâm cảnh × 10 kiếm chiêu × 10 triết lý hư vô = hơn 1.000 biến thể không trùng nhau cho mỗi chủ đề).
 
 ---
 

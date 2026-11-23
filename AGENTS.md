@@ -20,6 +20,11 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
 - **Resolution**: 1024x1024, no watermark (`nologo=true`).
 - **Archive Path**: `daily_archive/YYYY_MM_DD/`.
 
+## ✍️ Zero-Duplicate Caption Engine (caption_engine.py)
+- **Tầng 1 (Gemini AI)**: Tự động dùng `GEMINI_API_KEY` (từ `.env`) sinh thơ/status độc bản mỗi ngày theo tâm trạng thực tế qua `gemini-3.5-flash-lite`.
+- **Tầng 2 (Lịch sử chống lặp & RapidFuzz)**: Lưu toàn bộ lịch sử vào `caption_history.json`, kiểm tra độ tương đồng bằng `rapidfuzz` (threshold 58%) trước khi chốt bài đăng.
+- **Tầng 3 (Fallback Ngoại tuyến)**: Khi mất mạng hoặc API bận, chuyển sang Ma trận hoán vị Đạo Gia (10 trạng thái tâm cảnh × 10 kiếm chiêu × 10 triết lý hư vô = >1.000 biến thể độc bản/chủ đề).
+
 ## 🛠️ Key CLI Commands
 - Refresh Opera GX Login: `python x_poster.py --login`
 - Test Image Generation: `python daily_cyber_generator.py`

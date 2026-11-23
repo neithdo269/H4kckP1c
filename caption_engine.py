@@ -117,8 +117,8 @@ def is_similar_to_history(candidate: str, past_captions: list, threshold: float 
                 return True, overlap * 100, past
         return False, 0.0, ""
 
-# ==================== 2. MA TRẬN TỔ HỢP NGOẠI TUYẾN (FALLBACK) ====================
-# Đảm bảo ngay cả khi offline, mỗi chủ đề có thể sinh ra > 500 biến thể không trùng nhau
+# ==================== 2. MA TRẬN TỔ HỢP NGOẠI TUYẾN (10x10x10 = >1.000 BIẾN THỂ) ====================
+# Ghép ngẫu nhiên giữa 10 trạng thái tâm cảnh x 10 kiếm chiêu x 10 triết lý hư vô = 1.000 biến thể/chủ đề
 OFFLINE_MATRIX = {
     "tra": {
         "openers": [
@@ -129,7 +129,9 @@ OFFLINE_MATRIX = {
             "Hơi ấm tách trà tỏa lan giữa màn đêm cyber lạnh buốt, tâm bất biến giữa ngàn biến động.",
             "Châm một tuần trà mới giữa tiếng mưa rơi rả rích trên lớp giáp carbon đen tuyền.",
             "Bên thanh trường kiếm tĩnh lặng, tuần trà đêm như nhịp thở của bậc ẩn giả thời số.",
-            "Mỗi ngụm trà như một giọt tịnh thủy gột rửa mọi nhiễu loạn của kỷ nguyên thuật toán."
+            "Mỗi ngụm trà như một giọt tịnh thủy gột rửa mọi nhiễu loạn của kỷ nguyên thuật toán.",
+            "Bàn gỗ mộc ướt đẫm hơi nước, chén trà đỏ thẫm tỏa hương thơm thanh khiết của thảo mộc cổ xưa.",
+            "Đêm neon buông xuống, gác lại kiếm phong, tĩnh tọa bên chén trà ấm chờ ánh bình minh."
         ],
         "middles": [
             "Kiếm Võ Đang lấy nhu khắc cương, ngụm trà đắng dạy lòng biết buông bỏ chấp niệm.",
@@ -139,7 +141,9 @@ OFFLINE_MATRIX = {
             "Vạn vật tuần hoàn theo lẽ tự nhiên, vội vã chỉ làm đục đi bản tính sơ khai của kiếm đạo.",
             "Lấy tĩnh chế động, lấy nhu thắng cương — kiếm trong tay hay trà trên bàn đều quy về một mối.",
             "Mặt nước trà phẳng lặng phản chiếu cả càn khôn, dẫu ngoài hiên bão dữ liệu cuộn trào.",
-            "Đạo không ở đâu xa, đạo nằm ngay trong từng hơi thở sâu lắng giữa chén trà đêm."
+            "Đạo không ở đâu xa, đạo nằm ngay trong từng hơi thở sâu lắng giữa chén trà đêm.",
+            "Nâng chén trà lên ngang mày, vận chuyển chân khí dung hòa giữa xác thịt cơ khí và linh hồn nguyên bản.",
+            "Gạn lọc mọi tạp niệm thế gian, hòa quyện kiếm khí vào từng làn khói thơm dịu ngọt."
         ],
         "closers": [
             "Trà cạn, kiếm tra vào vỏ. Bình yên tại tâm.",
@@ -147,7 +151,11 @@ OFFLINE_MATRIX = {
             "Một ngụm hư không, một đời bất biến.",
             "Kiếm khách đứng dậy, hòa mình vào bóng đêm neon với tâm thế tĩnh như mặt hồ.",
             "Gió lạnh thổi qua, lòng thanh thản bước tiếp con đường độc hành.",
-            "Thế sự như phù vân, chỉ có đạo tâm là trường tồn cùng tuệ giác."
+            "Thế sự như phù vân, chỉ có đạo tâm là trường tồn cùng tuệ giác.",
+            "Đêm tàn ngày rạng, tâm an thì vạn vật tự khắc an yên.",
+            "Trà cạn vị vương, lòng chẳng vướng một mảy may bụi trần công nghệ.",
+            "Một nén tâm hương gửi vào cõi mộng, ung dung dạo bước giữa nhân gian.",
+            "Kiếm phong thu lại, chỉ còn sự thanh tịnh vô biên ngự trị."
         ],
         "hashtags": [
             "#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
@@ -163,7 +171,10 @@ OFFLINE_MATRIX = {
             "Đêm neon càng sâu, hương cà phê đen càng trở nên gay gắt và chân thật.",
             "Giữa hẻm tối ngập ánh đèn đỏ rực, ly cà phê đen là người bạn duy nhất không bao giờ phản bội.",
             "Từng giọt cà phê chưng cất thời gian, đắng nghét nhưng giúp đầu óc tỉnh táo như lưỡi kiếm.",
-            "Gõ nhẹ ngón tay bọc giáp lên chiếc cốc giữ nhiệt, ngắm nhìn mưa tuôn qua khe visor đỏ."
+            "Gõ nhẹ ngón tay bọc giáp lên chiếc cốc giữ nhiệt, ngắm nhìn mưa tuôn qua khe visor đỏ.",
+            "Hơi đắng nồng nàn xua đi cái buốt giá của kim loại và sương mù độc hại phố ngầm.",
+            "Một góc khuất tối tăm, một ly cà phê đậm đặc, tách biệt hoàn toàn với thế giới ồn ã ngoài kia.",
+            "Cà phê đen không đường, tinh khiết và cay đắng như chính cuộc đời của kẻ du mục thời số."
         ],
         "middles": [
             "Đời người như tách cà phê không đường: nếm trọn đắng cay mới thấu hiểu sự cô độc kiêu hãnh.",
@@ -171,14 +182,23 @@ OFFLINE_MATRIX = {
             "Vị đắng chạy dọc sống lưng, nhắc nhở rằng trái tim này vẫn đang đập giữa kỷ nguyên máy móc.",
             "Một mình giữa biển người kết nối ảo, sự cô đơn này là tấm khiên vững chắc nhất.",
             "Không có thù hận trong ánh mắt, chỉ có sự thấu suốt lạnh lùng được tôi luyện qua từng đêm trắng.",
-            "Cà phê càng đắng thì giác quan càng nhạy bén, sẵn sàng rút kiếm chỉ trong một phần nghìn giây."
+            "Cà phê càng đắng thì giác quan càng nhạy bén, sẵn sàng rút kiếm chỉ trong một phần nghìn giây.",
+            "Nếm trải đắng cay quen rồi, ngọt ngào của thế giới ảo hóa ra chỉ là ảo ảnh đánh lừa giác quan.",
+            "Tâm trí sắc lạnh như lưỡi dao cạo, lọc bỏ mọi cảm xúc thừa thãi trước giờ xung trận.",
+            "Cô độc không phải là yếu đuối, đó là sự lựa chọn kiêu hãnh của bậc kiếm khách chân chính.",
+            "Chất caffeine ngấm vào mạch máu, biến mọi rung động cơ khí thành sự tập trung tột độ."
         ],
         "closers": [
             "Uống cạn giọt cuối cùng, hòa vào dòng người xa lạ trong đêm mưa.",
             "Cà phê đã nguội, nhưng ý chí kiếm khách thì luôn rực lửa.",
             "Cô độc là cái giá của tự do tuyệt đối.",
             "Tra kiếm sau lưng, lặng lẽ biến mất sau màn sương đỏ.",
-            "Vị đắng tan đi, sự tĩnh lặng vô song ở lại."
+            "Vị đắng tan đi, sự tĩnh lặng vô song ở lại.",
+            "Đứng dậy bước đi, bóng lưng in hằn trên mặt đường ướt đẫm ánh đèn.",
+            "Một giọt đắng cho hiện tại, một thanh kiếm cho tương lai vô định.",
+            "Thức trọn đêm dài để giữ trọn vẹn sự thanh tỉnh của linh hồn.",
+            "Khói cà phê tan biến, chỉ còn ánh mắt đỏ rực hướng về phía trước.",
+            "Không cần ai hiểu, chỉ cần bản thân không thẹn với kiếm tâm."
         ],
         "hashtags": [
             "#BlackCoffee #CyberNinja #Solitude #DocHanh #RedTheme #TamTrang",
@@ -192,20 +212,36 @@ OFFLINE_MATRIX = {
             "Thanh kiếm thẳng tắp ngân vang âm thanh thanh thoát, chân khí đỏ cuộn tròn quanh lưỡi thép.",
             "Gió rít qua khe kiếm, khí công Đạo gia hòa vào dòng mạch quang học của bộ giáp obsidian.",
             "Đứng giữa sân đình cổ kính đổ nát, kiếm khách chĩa mũi kiếm về phía chân trời kỹ thuật số.",
-            "Kiếm ý ngưng tụ nơi đầu ngón tay, vạch một đường cung hoàn hảo giữa không trung."
+            "Kiếm ý ngưng tụ nơi đầu ngón tay, vạch một đường cung hoàn hảo giữa không trung.",
+            "Trường kiếm xuất vỏ nửa tấc, tiếng kim loại ngân rung xé toạc màn đêm tĩnh mịch.",
+            "Mũi kiếm hướng thiên, tiếp nhận luồng năng lượng đỏ thẫm từ lõi năng lượng tương lai.",
+            "Vung kiếm chém tan màn mưa axit, những hạt nước hóa thành bụi sương phát sáng.",
+            "Từng đường vân Bát Quái trên thân kiếm rực sáng theo nhịp đập của quả tim Đạo giáo.",
+            "Dừng chân trên gác mái cổ kính, thanh kiếm thẳng sau lưng như chiếc la bàn định hướng chân lý."
         ],
         "middles": [
             "Kiếm không sát sinh vô cớ, kiếm chỉ vung lên để bảo vệ sự cân bằng của Đạo.",
             "Đường kiếm mềm mại tựa nước chảy mây trôi nhưng khi chạm đích lại cứng rắn tựa kim cương.",
             "Dĩ tĩnh chế động, lấy hư ngự thực — kiếm pháp Võ Đang hóa giải mọi thuật toán phức tạp.",
             "Người và kiếm hòa làm một, vượt ra khỏi giới hạn của xác thịt và cơ khí.",
-            "Kiếm quang rực đỏ soi sáng góc khuất tâm hồn, không vương một gợn bụi trần."
+            "Kiếm quang rực đỏ soi sáng góc khuất tâm hồn, không vương một gợn bụi trần.",
+            "Kiếm chiêu vô hình vô tướng, tùy biến theo sự biến hóa vô thường của kẻ địch.",
+            "Lấy vòng tròn Thái Cực hóa giải sát chiêu, mượn lực đả lực đẩy lùi bóng tối.",
+            "Kiếm khí phát xuất từ hư không, thu về nơi chân tâm bất hoại.",
+            "Thân như nhạn lướt sóng, kiếm như rồng lượn mây, biến ảo khôn lường giữa biển lửa neon.",
+            "Đoạn tuyệt mọi mê muội, giữ vững khí tiết trượng phu giữa thời đại AI nhiễu nhương."
         ],
         "closers": [
             "Thu kiếm về bao, tiếng gió lặng, đất trời trở về cõi hư vô.",
             "Một đường kiếm định càn khôn, dứt bỏ mọi trói buộc thế gian.",
             "Kiếm tâm sáng tỏ, ung dung dạo bước giữa đêm hồng trần.",
-            "Lưỡi kiếm nguội dần, để lại ánh hào quang đỏ thẫm trong ký ức đêm."
+            "Lưỡi kiếm nguội dần, để lại ánh hào quang đỏ thẫm trong ký ức đêm.",
+            "Tâm an kiếm định, vạn dặm chông gai cũng hóa đường bằng phẳng.",
+            "Kiếm đạo trường tồn, soi sáng con đường của kẻ đi tìm chân lý.",
+            "Một nhát kiếm buông bỏ, mở ra cõi thênh thang không giới hạn.",
+            "Bóng kiếm vụt tắt, chỉ còn sự uy nghi trầm mặc giữa không gian.",
+            "Chân lý không lời, gửi gắm trọn vẹn nơi mũi kiếm thẳng tắp.",
+            "Gió ngừng rít, mưa ngừng rơi, tâm thức hòa tan vào vũ trụ."
         ],
         "hashtags": [
             "#VoDangKiem #CyberSword #KiemDao #PlasmaBlade #RedNeon #KiemHiep",
@@ -218,19 +254,37 @@ OFFLINE_MATRIX = {
             "Lưỡi Katana tuốt vỏ nhẹ nhàng, ánh sáng đỏ rực bén ngót phản chiếu từng cánh hoa sakura số.",
             "Tay nắm chặt chuôi Katana bọc da cá đuối, nghe tiếng kim loại ngân vang trong gió bão neo-Tokyo.",
             "Cánh hoa anh đào holographic đỏ thắm rơi chậm trên lưỡi đao cong vút rực lửa.",
-            "Dưới mái hiên phố cổ tương lai, samurai đứng trầm mặc trước trận quyết đấu định mệnh."
+            "Dưới mái hiên phố cổ tương lai, samurai đứng trầm mặc trước trận quyết đấu định mệnh.",
+            "Lưỡi đao rực lửa lướt qua khoảng không, để lại vệt sáng đỏ thẫm cắt đôi màn mưa đêm.",
+            "Khẽ chạm vào chuôi kiếm gia truyền, nghe dòng máu danh dự cuộn trào trong huyết quản.",
+            "Ánh trăng nhân tạo nhuốm màu đỏ thẫm rọi thẳng xuống sống đao sắc lạnh như băng giá.",
+            "Gió cuốn ngàn cánh hoa sakura rực sáng xoay quanh thân hình võ sĩ đạo kiên trung.",
+            "Bước chân vững chãi tiến vào trận chiến, thanh Katana kề sát bên hông sẵn sàng xuất thế.",
+            "Tiếng đao tuốt vỏ tựa tiếng sấm rền từ nơi sâu thẳm của danh dự và lòng trung nghĩa."
         ],
         "middles": [
             "Võ sĩ đạo không nằm ở việc sống hay chết, mà ở danh dự khắc sâu trong từng nhát chém.",
             "Một đời một kiếm, lời thề với linh hồn còn nặng hơn cả trọng lực của tinh cầu này.",
             "Thanh Katana cong vút như vầng trăng khuyết nhuộm đỏ máu và lửa, chém đứt mọi hoài nghi.",
-            "Rực rỡ trong khoảnh khắc tựa cánh hoa rơi, sống trọn vẹn cho từng nhát chém của hiện tại."
+            "Rực rỡ trong khoảnh khắc tựa cánh hoa rơi, sống trọn vẹn cho từng nhát chém của hiện tại.",
+            "Thà gãy như ngọc nát chứ không chịu uốn cong như ngói lành giữa thế giới giả tạo.",
+            "Lưỡi đao sắc bén không phải để hủy diệt, mà để bảo vệ điều thiêng liêng nhất trong tâm khảm.",
+            "Cắt đứt ảo vọng thế gian bằng một đường chém hoàn mỹ không tì vết.",
+            "Danh dự người võ sĩ được tôi luyện qua ngàn độ lửa đỏ và nước mắt lạnh lùng.",
+            "Không sợ chết, chỉ sợ sống một cuộc đời không có lý tưởng và phụ bạc lời thề.",
+            "Nhát chém sinh tử định đoạt số phận, biến khoảnh khắc hiện tại thành sự bất tử vĩnh hằng."
         ],
         "closers": [
             "Tra đao vào vỏ với tiếng 'cạch' dứt khoát. Danh dự vẹn toàn.",
             "Bão sakura tan dần, chỉ còn bóng lưng samurai đơn độc bước đi.",
             "Lời thề khắc trên chuôi đao, ngàn năm không đổi.",
-            "Máu trên thép hóa thành tro bụi số, linh hồn bất tử."
+            "Máu trên thép hóa thành tro bụi số, linh hồn bất tử.",
+            "Sứ mệnh hoàn thành, thanh thản đón chào bình minh đỏ rực.",
+            "Tiếng đao thu lại vang vọng cõi lòng, kiên định trên con đường Bushido.",
+            "Một nhát chém đoạn ân oán, trả lại sự thanh khiết cho thế gian.",
+            "Linh hồn võ sĩ hòa vào ngàn cánh hoa bay giữa bầu trời thành phố.",
+            "Khép lại một kiếp kiếm khách, không hổ thẹn với trời đất càn khôn.",
+            "Đao đã vào bao, danh thơm lưu truyền trong từng dòng mã vĩnh cửu."
         ],
         "hashtags": [
             "#Katana #Samurai #Bushido #CyberSamurai #RedTheme #DanhDu",
@@ -243,19 +297,37 @@ OFFLINE_MATRIX = {
             "Đồ hình Bát Quái đỏ rực xoay vần dưới chân, hào âm hào dương hòa vào luồng dữ liệu lượng tử.",
             "Đứng tại tâm điểm Thái Cực, nhắm mắt lắng nghe tiếng thì thầm của vũ trụ qua các quẻ dịch.",
             "Càn Khảm Cấn Chấn Tốn Ly Khôn Đoài — tám hướng càn khôn hóa thành ma trận ánh sáng huyền ảo.",
-            "Hào quang đỏ thẫm từ vòng quay Âm Dương chiếu rọi khắp khoảng không vô tận."
+            "Hào quang đỏ thẫm từ vòng quay Âm Dương chiếu rọi khắp khoảng không vô tận.",
+            "Những dải quang phổ Bát Quái lơ lửng giữa hư không, kết nối quá khứ ngàn năm với tương lai số.",
+            "Dẫm chân lên tâm điểm vô cực, cảm nhận dòng chảy năng lượng vũ trụ vận hành không ngừng nghỉ.",
+            "Hào Âm đứt đoạn, Hào Dương liền mạch, vẽ nên bức tranh muôn màu của cõi thực và cõi ảo.",
+            "Vòng xoáy Thái Cực đỏ đen luân chuyển nhịp nhàng, dung nạp mọi biến động của thời không.",
+            "Giao thoa giữa cổ học phương Đông và siêu máy tính lượng tử mở ra cánh cửa chân lý.",
+            "Tĩnh tọa giữa đồ hình ánh sáng rực đỏ, lắng nghe sự hòa thanh của vũ trụ bao la."
         ],
         "middles": [
             "Biến dịch là quy luật duy nhất bất biến: trong cực thịnh có suy tàn, trong bóng tối có mầm ánh sáng.",
             "Khi mã nhị phân 0 và 1 quy về Lưỡng Nghi Âm Dương, con người mới nhận ra bản chất của thực tại.",
             "Tâm an tịnh thì dù đứng giữa tâm bão Bát Quái vẫn vững vàng tựa bàn thạch nghìn năm.",
-            "Không cưỡng cầu, không chống đối; thuận theo dòng chảy của Đạo thì ma trận tự khắc khai mở."
+            "Không cưỡng cầu, không chống đối; thuận theo dòng chảy của Đạo thì ma trận tự khắc khai mở.",
+            "Âm Dương hòa hợp thì vạn vật sinh sôi, mất cân bằng thì sụp đổ vào cõi hỗn mang.",
+            "Nhìn thấu lẽ tương sinh tương khắc để thong dong dạo bước giữa vạn dặm công nghệ biến ảo.",
+            "Hư vô sinh Thái Cực, Thái Cực sinh Lưỡng Nghi — vạn sự vạn vật đều từ không mà có, từ có mà về không.",
+            "Bát quái xoay chuyển biến ảo khôn cùng, người nắm vững đạo tâm sẽ không bao giờ lạc lối.",
+            "Giải mã vũ trụ bằng cái tâm trong sáng, vượt thoát khỏi ma trận của tham sân si thời đại số.",
+            "Dĩ bất biến ứng vạn biến, lấy quy luật muôn đời của vũ trụ làm kim chỉ nam soi đường."
         ],
         "closers": [
             "Quẻ dịch đã định, đạo tâm trường tồn giữa cõi vô thường.",
             "Thái Cực xoay tròn rồi thu về một điểm sáng đỏ, vạn vật quy nguyên.",
             "Nhìn thấu mộng số, mỉm cười trước bão táp nhân gian.",
-            "Âm dương hòa hợp, trời đất an định."
+            "Âm dương hòa hợp, trời đất an định.",
+            "Hư vô là tận cùng, cũng là khởi đầu của mọi sự sống.",
+            "Mở mắt nhìn càn khôn, thấy lòng thanh thản tự tại vô cùng.",
+            "Quẻ thuần Càn soi đường, hiên ngang bước tới giữa trùng khơi dữ liệu.",
+            "Bát Quái thu lại nơi lòng bàn tay, tâm thức hòa nhập vào đại đạo vô biên.",
+            "Thấu tỏ lẽ trời đất, bình thản đón nhận mọi biến thiên của cuộc đời.",
+            "Vạn pháp quy tâm, an trú trong sự tĩnh lặng vĩnh hằng."
         ],
         "hashtags": [
             "#BatQuai #ThaiCuc #AmDuong #DaoGiao #CyberDao #TrietLy",
@@ -268,19 +340,37 @@ OFFLINE_MATRIX = {
             "Ẩn mình trên đỉnh tòa chọc trời trong cơn mưa xối xả, nhẫn giả đỏ rực quan sát cả thành phố.",
             "Chiếc khăn quàng holographic đỏ bay phấp phới trong gió đêm, phi tiêu năng lượng xoay tít trên tay.",
             "Bóng đêm là mái nhà, ánh đỏ neon là lưỡi hái vô hình giữa cõi mạng.",
-            "Lướt qua các mái nhà kim loại không để lại một tiếng động, nhẫn thuật số hòa vào làn mưa."
+            "Lướt qua các mái nhà kim loại không để lại một tiếng động, nhẫn thuật số hòa vào làn mưa.",
+            "Treo mình giữa không trung trên sợi dây cáp nano phát sáng, ánh mắt đỏ sắc lẹm xuyên thủng màn đêm.",
+            "Hòa tan vào bóng tối của những tòa cao ốc, nhẫn giả như bóng ma kỹ thuật số thoắt ẩn thoắt hiện.",
+            "Tiếng phi tiêu năng lượng rít xé gió trong chớp mắt, dập tắt mọi hiểm họa ẩn tàng.",
+            "Tấm áo tàng hình phản chiếu ánh đèn neon đỏ, biến kẻ đi săn thành một phần của bóng đêm vô tận.",
+            "Bước chân nhẹ như gió thoảng trên đỉnh tháp truyền dẫn, bao quát toàn cảnh thành phố không ngủ.",
+            "Nấp sau lớp sương mù điện tử, kiên nhẫn chờ đợi thời khắc quyết định của sứ mệnh."
         ],
         "middles": [
             "Nhẫn giả dĩ nhẫn vi tiên — nhẫn nhịn để tích tụ sức mạnh, một khi xuất thủ tựa sấm sét xé toạc màn đêm.",
             "Không cầu danh tiếng thiên hạ biết, chỉ cầu hoàn thành sứ mệnh rồi tan biến vào hư không.",
             "Mỗi phi tiêu năng lượng phóng ra là một lần cắt đứt những ảo vọng trói buộc con người.",
-            "Giữa thành phố ngập tràn mắt thần và cảm biến, chỉ có bản lĩnh của Shinobi mới giữ được tự do."
+            "Giữa thành phố ngập tràn mắt thần và cảm biến, chỉ có bản lĩnh của Shinobi mới giữ được tự do.",
+            "Tự do không phải là trốn chạy, mà là khả năng làm chủ bóng tối và kiểm soát vận mệnh của chính mình.",
+            "Học cách ẩn nhẫn trước nghịch cảnh, chờ đợi thời cơ ngàn năm có một để tung đòn định đoạt.",
+            "Nhẫn thuật đích thực không nằm ở chiêu thức, mà nằm ở tinh thần bất khuất vượt qua mọi giới hạn.",
+            "Không để lại dấu vết số, không để lại hình bóng, sống như cơn gió tự do giữa cõi hư ảo.",
+            "Lấy bóng tối nuôi dưỡng ánh sáng, dùng sự im lặng để đối đầu với cuồng phong bão táp.",
+            "Một nhát phi tiêu kết liễu sự hỗn mang, trả lại sự yên bình cho những góc phố tăm tối."
         ],
         "closers": [
             "Một cái chớp mắt, bóng hình đã tan vào màn đêm mưa.",
             "Nhiệm vụ hoàn thành, dấu vết xóa sạch trong chớp mắt.",
             "Nhẫn đạo bất diệt giữa kỷ nguyên số hóa.",
-            "Bóng đen khuất dần, chỉ còn vệt sáng đỏ mờ ảo."
+            "Bóng đen khuất dần, chỉ còn vệt sáng đỏ mờ ảo.",
+            "Biến mất trong làn khói đỏ, để lại truyền thuyết về bóng ma nhẫn giả.",
+            "Tự do bay lượn giữa bầu trời đêm, không gì có thể giam cầm được ý chí.",
+            "Sứ mệnh đã xong, nhẫn giả trở về với sự tĩnh lặng của bóng tối cội nguồn.",
+            "Tiếng mưa rơi lấp đầy khoảng trống, một huyền thoại vừa lặng lẽ đi qua.",
+            "Thế giới tiếp tục xoay vần, bóng đen nhẫn giả vẫn âm thầm canh giữ công lý.",
+            "Nhẫn chữ khắc trong tim, đời đời kiếp kiếp giữ trọn lời thề bóng đêm."
         ],
         "hashtags": [
             "#CyberNinja #Shinobi #ShadowWarrior #NhanThuat #RedNeon #TamTrang",
