@@ -1,6 +1,6 @@
 {
   "version": 1.0,
-  "total_generated": 4,
+  "total_generated": 25,
   "history": [
     {
       "theme_id": 1,
@@ -25,12 +25,159 @@
       "theme": "tra",
       "caption": "Mưa neon đẫm giáp hắc thiết, nâng chén gốm thô thả lỏng luồng Chân Khí. Nhu thắng cương, vị chát ấm thanh lọc hệ thống giữa cõi vô thường. #TràĐạoVõĐang #CyberNinja",
       "created_at": "2026-11-24 01:09:03"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Mỗi ngụm trà như một giọt tịnh thủy gột rửa mọi nhiễu loạn của kỷ nguyên thuật toán.\nMặt nước trà phẳng lặng phản chiếu cả càn khôn, dẫu ngoài hiên bão dữ liệu cuộn trào.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+      "created_at": "2026-11-24 01:18:05"
+    },
+    {
+      "theme_id": 2,
+      "theme": "coffee",
+      "caption": "Giáp hắc thiết thấm lạnh mưa axit, nhấp ngụm đen không đường lặng lẽ tỉnh thức. Cô độc là nhát kiếm sắc nhất giữa thế giới ảo ảnh. \n#CyberNinja #Cafe #DarkKnight",
+      "created_at": "2026-11-24 01:18:06"
+    },
+    {
+      "theme_id": 3,
+      "theme": "kiem",
+      "caption": "Vung kiếm chém tan màn mưa axit, những hạt nước hóa thành bụi sương phát sáng.\nĐoạn tuyệt mọi mê muội, giữ vững khí tiết trượng phu giữa thời đại AI nhiễu nhương.\n#SwordMaster #DaoTam #CyberpunkVietnam #TrietLyKiem",
+      "created_at": "2026-11-24 01:18:12"
+    },
+    {
+      "theme_id": 4,
+      "theme": "kiem_samurai",
+      "caption": "Giáp hắc thiết che khuất huyết ảnh, nhát kiếm cong rạch nát màn đêm ảo ảnh. Cánh hoa sakura holographic tàn lụi dưới lòng thề Bushido bất tử. #CyberNinja #Katana #Bushido",
+      "created_at": "2026-11-24 01:18:13"
+    },
+    {
+      "theme_id": 5,
+      "theme": "bat_quai",
+      "caption": "Dưới gót giáp đen, mã nhị phân cuộn xoáy thành đồ hình Thái Cực. Chém đứt quẻ dịch vô hình, ta đứng giữa hư vô của thế giới số. #CyberNinja #BátQuái #TháiCực",
+      "created_at": "2026-11-24 01:18:15"
+    },
+    {
+      "theme_id": 6,
+      "theme": "ninja",
+      "caption": "Áo giáp hắc thiết đan cài mạch điện đỏ rực, bóng nhẫn giả tan vào biển đèn cao ốc. Phi tiêu plasma xé gió đêm vô định, ta đi giữa thế giới số bằng nhẫn đạo tự do. #CyberShinobi #CyberNinja #RedTheme",
+      "created_at": "2026-11-24 01:18:17"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Bên thanh trường kiếm tĩnh lặng, tuần trà đêm như nhịp thở của bậc ẩn giả thời số.\nGạn lọc mọi tạp niệm thế gian, hòa quyện kiếm khí vào từng làn khói thơm dịu ngọt.\n#TraThanh #Cyberpunk #KiemDao #TinhTam #DaoGiao #RedTheme",
+      "created_at": "2026-11-24 01:35:19"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Hơi ấm tách trà tỏa lan giữa màn đêm cyber lạnh buốt, tâm bất biến giữa ngàn biến động.\nNâng chén trà lên ngang mày, vận chuyển chân khí dung hòa giữa xác thịt cơ khí và linh hồn nguyên bản.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+      "created_at": "2026-11-24 01:35:23"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Trà ngấm vị chát nhẹ đầu môi, đánh thức kiếm tâm sau chuỗi ngày đắm chìm trong ma trận.\nĐạo không ở đâu xa, đạo nằm ngay trong từng hơi thở sâu lắng giữa chén trà đêm.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+      "created_at": "2026-11-24 01:35:37"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Một chén trà gốm thô, phản chiếu ánh sáng nhị phân lập lòe nơi góc phố hoang phế.\nKhí huyết lắng xuống theo từng giọt trà, kiếm ý vô hình mà sắc bén tựa hư không.\n#TeaAndSword #WudangZen #Solitude #CyberRonin #TamTrang",
+      "created_at": "2026-11-24 01:35:53"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Trà ngấm vị chát nhẹ đầu môi, đánh thức kiếm tâm sau chuỗi ngày đắm chìm trong ma trận.\nLấy tĩnh chế động, lấy nhu thắng cương — kiếm trong tay hay trà trên bàn đều quy về một mối.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+      "created_at": "2026-11-24 01:35:57"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Đêm neon buông xuống, gác lại kiếm phong, tĩnh tọa bên chén trà ấm chờ ánh bình minh.\nKiếm Võ Đang lấy nhu khắc cương, ngụm trà đắng dạy lòng biết buông bỏ chấp niệm.\n#TraThanh #Cyberpunk #KiemDao #TinhTam #DaoGiao #RedTheme",
+      "created_at": "2026-11-24 01:37:11"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Dưới cơn mưa neon đỏ thẫm, khói trà ấm cuộn lên như sương mờ trên đỉnh Võ Đang.\nVạn vật tuần hoàn theo lẽ tự nhiên, vội vã chỉ làm đục đi bản tính sơ khai của kiếm đạo.\n#TeaAndSword #WudangZen #Solitude #CyberRonin #TamTrang",
+      "created_at": "2026-11-24 01:37:28"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Lá trà trầm luân dưới đáy nước sôi, tựa người kiếm khách giữa dòng đời công nghệ.\nKhông cần vung kiếm tranh hơn thua, chỉ cần giữ một thoáng tĩnh tại giữa cuồng phong dữ liệu.\n#TraThanh #Cyberpunk #KiemDao #TinhTam #DaoGiao #RedTheme",
+      "created_at": "2026-11-24 01:37:31"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Dưới giáp đen viền huyết quang, ngụm trà đầu đắng nghét như mạng sống vô thường; hậu vị ngọt lịm tĩnh tâm thức tỉnh lưỡi kiếm vô hình. #TràĐạoVõĐang #CyberNinja",
+      "created_at": "2026-11-24 01:37:33"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Bàn gỗ mộc ướt đẫm hơi nước, chén trà đỏ thẫm tỏa hương thơm thanh khiết của thảo mộc cổ xưa.\nThế giới ngoài kia rực rỡ nghìn mã màu, nhưng đạo tâm chỉ cần một chén trà thanh tịnh.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+      "created_at": "2026-11-24 01:37:52"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Kiếm dài gác vội bàn thông,\nHớp trà ấm áp lướt dòng code đêm.\n#CyberNinja #TraDao #VoDang #Cyberpunk",
+      "created_at": "2026-11-24 01:38:51"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Giữa bão dữ liệu ngập tràn, ngụm trà Võ Đang quét sạch tạp niệm. Kiếm tâm bất động, mặc kệ thế giới ảo sụp đổ trong mưa neon. #CyberNinja #TràĐạo #Zen",
+      "created_at": "2026-11-24 01:38:52"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Đêm neon buông xuống, gác lại kiếm phong, tĩnh tọa bên chén trà ấm chờ ánh bình minh.\nLấy tĩnh chế động, lấy nhu thắng cương — kiếm trong tay hay trà trên bàn đều quy về một mối.\n#TraThanh #Cyberpunk #KiemDao #TinhTam #DaoGiao #RedTheme",
+      "created_at": "2026-11-24 01:39:08"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Mưa neon rát mái, nước sôi reo hòa khúc gươm khuya. Nâng chén gốm thô, lấy tĩnh chế cương giữa dòng ma trận đỏ. \n#CyberNinja #TràĐạoVõĐang #NeonRain",
+      "created_at": "2026-11-24 01:39:10"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Mưa neon quất rát lớp giáp Ô Kim, gác kiếm ngồi ôm chén gốm mộc. Vị trà Võ Đang chậm thấm vào tủy, lấy nhu hòa tan cái buốt giá của thành phố sắt. \n#CyberNinja #TràĐạo #Wudang",
+      "created_at": "2026-11-24 01:39:12"
     }
   ],
   "past_captions": [
     "Châm một tuần trà mới giữa tiếng mưa rơi rả rích trên lớp giáp carbon đen tuyền.\nLấy tĩnh chế động, lấy nhu thắng cương — kiếm trong tay hay trà trên bàn đều quy về một mối.\n#TraThanh #Cyberpunk #KiemDao #TinhTam #DaoGiao #RedTheme",
     "Vị đắng nguyên bản của cà phê hòa quyện cùng mùi sắt rỉ và mưa axit thành phố.\nMột mình giữa biển người kết nối ảo, sự cô đơn này là tấm khiên vững chắc nhất.\n#BlackCoffee #CyberNinja #Solitude #DocHanh #RedTheme #TamTrang",
     "Giữa bão dữ neon, giáp hắc ám tĩnh lặng vận chuyển Chân Khí, vung thanh plasma đỏ chém đứt mỏi mệt tâm thức. Tĩnh khắc động! \n#CyberNinja #VõĐangKiếmĐạo #RedTheme #DaoGia",
-    "Mưa neon đẫm giáp hắc thiết, nâng chén gốm thô thả lỏng luồng Chân Khí. Nhu thắng cương, vị chát ấm thanh lọc hệ thống giữa cõi vô thường. #TràĐạoVõĐang #CyberNinja"
+    "Mưa neon đẫm giáp hắc thiết, nâng chén gốm thô thả lỏng luồng Chân Khí. Nhu thắng cương, vị chát ấm thanh lọc hệ thống giữa cõi vô thường. #TràĐạoVõĐang #CyberNinja",
+    "Mỗi ngụm trà như một giọt tịnh thủy gột rửa mọi nhiễu loạn của kỷ nguyên thuật toán.\nMặt nước trà phẳng lặng phản chiếu cả càn khôn, dẫu ngoài hiên bão dữ liệu cuộn trào.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+    "Giáp hắc thiết thấm lạnh mưa axit, nhấp ngụm đen không đường lặng lẽ tỉnh thức. Cô độc là nhát kiếm sắc nhất giữa thế giới ảo ảnh. \n#CyberNinja #Cafe #DarkKnight",
+    "Vung kiếm chém tan màn mưa axit, những hạt nước hóa thành bụi sương phát sáng.\nĐoạn tuyệt mọi mê muội, giữ vững khí tiết trượng phu giữa thời đại AI nhiễu nhương.\n#SwordMaster #DaoTam #CyberpunkVietnam #TrietLyKiem",
+    "Giáp hắc thiết che khuất huyết ảnh, nhát kiếm cong rạch nát màn đêm ảo ảnh. Cánh hoa sakura holographic tàn lụi dưới lòng thề Bushido bất tử. #CyberNinja #Katana #Bushido",
+    "Dưới gót giáp đen, mã nhị phân cuộn xoáy thành đồ hình Thái Cực. Chém đứt quẻ dịch vô hình, ta đứng giữa hư vô của thế giới số. #CyberNinja #BátQuái #TháiCực",
+    "Áo giáp hắc thiết đan cài mạch điện đỏ rực, bóng nhẫn giả tan vào biển đèn cao ốc. Phi tiêu plasma xé gió đêm vô định, ta đi giữa thế giới số bằng nhẫn đạo tự do. #CyberShinobi #CyberNinja #RedTheme",
+    "Bên thanh trường kiếm tĩnh lặng, tuần trà đêm như nhịp thở của bậc ẩn giả thời số.\nGạn lọc mọi tạp niệm thế gian, hòa quyện kiếm khí vào từng làn khói thơm dịu ngọt.\n#TraThanh #Cyberpunk #KiemDao #TinhTam #DaoGiao #RedTheme",
+    "Hơi ấm tách trà tỏa lan giữa màn đêm cyber lạnh buốt, tâm bất biến giữa ngàn biến động.\nNâng chén trà lên ngang mày, vận chuyển chân khí dung hòa giữa xác thịt cơ khí và linh hồn nguyên bản.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+    "Trà ngấm vị chát nhẹ đầu môi, đánh thức kiếm tâm sau chuỗi ngày đắm chìm trong ma trận.\nĐạo không ở đâu xa, đạo nằm ngay trong từng hơi thở sâu lắng giữa chén trà đêm.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+    "Một chén trà gốm thô, phản chiếu ánh sáng nhị phân lập lòe nơi góc phố hoang phế.\nKhí huyết lắng xuống theo từng giọt trà, kiếm ý vô hình mà sắc bén tựa hư không.\n#TeaAndSword #WudangZen #Solitude #CyberRonin #TamTrang",
+    "Trà ngấm vị chát nhẹ đầu môi, đánh thức kiếm tâm sau chuỗi ngày đắm chìm trong ma trận.\nLấy tĩnh chế động, lấy nhu thắng cương — kiếm trong tay hay trà trên bàn đều quy về một mối.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+    "Đêm neon buông xuống, gác lại kiếm phong, tĩnh tọa bên chén trà ấm chờ ánh bình minh.\nKiếm Võ Đang lấy nhu khắc cương, ngụm trà đắng dạy lòng biết buông bỏ chấp niệm.\n#TraThanh #Cyberpunk #KiemDao #TinhTam #DaoGiao #RedTheme",
+    "Dưới cơn mưa neon đỏ thẫm, khói trà ấm cuộn lên như sương mờ trên đỉnh Võ Đang.\nVạn vật tuần hoàn theo lẽ tự nhiên, vội vã chỉ làm đục đi bản tính sơ khai của kiếm đạo.\n#TeaAndSword #WudangZen #Solitude #CyberRonin #TamTrang",
+    "Lá trà trầm luân dưới đáy nước sôi, tựa người kiếm khách giữa dòng đời công nghệ.\nKhông cần vung kiếm tranh hơn thua, chỉ cần giữ một thoáng tĩnh tại giữa cuồng phong dữ liệu.\n#TraThanh #Cyberpunk #KiemDao #TinhTam #DaoGiao #RedTheme",
+    "Dưới giáp đen viền huyết quang, ngụm trà đầu đắng nghét như mạng sống vô thường; hậu vị ngọt lịm tĩnh tâm thức tỉnh lưỡi kiếm vô hình. #TràĐạoVõĐang #CyberNinja",
+    "Bàn gỗ mộc ướt đẫm hơi nước, chén trà đỏ thẫm tỏa hương thơm thanh khiết của thảo mộc cổ xưa.\nThế giới ngoài kia rực rỡ nghìn mã màu, nhưng đạo tâm chỉ cần một chén trà thanh tịnh.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+    "Kiếm dài gác vội bàn thông,\nHớp trà ấm áp lướt dòng code đêm.\n#CyberNinja #TraDao #VoDang #Cyberpunk",
+    "Giữa bão dữ liệu ngập tràn, ngụm trà Võ Đang quét sạch tạp niệm. Kiếm tâm bất động, mặc kệ thế giới ảo sụp đổ trong mưa neon. #CyberNinja #TràĐạo #Zen",
+    "Đêm neon buông xuống, gác lại kiếm phong, tĩnh tọa bên chén trà ấm chờ ánh bình minh.\nLấy tĩnh chế động, lấy nhu thắng cương — kiếm trong tay hay trà trên bàn đều quy về một mối.\n#TraThanh #Cyberpunk #KiemDao #TinhTam #DaoGiao #RedTheme",
+    "Mưa neon rát mái, nước sôi reo hòa khúc gươm khuya. Nâng chén gốm thô, lấy tĩnh chế cương giữa dòng ma trận đỏ. \n#CyberNinja #TràĐạoVõĐang #NeonRain",
+    "Mưa neon quất rát lớp giáp Ô Kim, gác kiếm ngồi ôm chén gốm mộc. Vị trà Võ Đang chậm thấm vào tủy, lấy nhu hòa tan cái buốt giá của thành phố sắt. \n#CyberNinja #TràĐạo #Wudang"
   ]
 }

@@ -87,7 +87,13 @@ def record_caption_to_history(caption: str, theme: str, theme_id: int):
     data["total_generated"] = len(data["history"])
     save_caption_history(data)
 
-def is_similar_to_history(candidate: str, past_captions: list, threshold: float = 60.0) -> tuple:
+def strip_hashtags_for_comparison(text: str) -> str:
+    """Tách bỏ các hashtag dùng chung để kiểm định độ độc bản thuần túy của nội dung thơ/status."""
+    import re
+    cleaned = re.sub(r'#\S+', '', text).strip()
+    return ' '.join(cleaned.split()).lower()
+
+def is_similar_to_history(candidate: str, past_captions: list, threshold: float = 58.0) -> tuple:
     """
     Kiểm tra độ tương đồng giữa câu mới và kho lịch sử.
     Trả về (is_similar: bool, max_score: float, matched_text: str)
@@ -95,11 +101,15 @@ def is_similar_to_history(candidate: str, past_captions: list, threshold: float 
     if not past_captions:
         return False, 0.0, ""
     
-    cand_norm = candidate.strip().lower()
+    cand_norm = strip_hashtags_for_comparison(candidate)
+    if not cand_norm:
+        cand_norm = candidate.strip().lower()
     
     if HAS_RAPIDFUZZ:
         for past in past_captions:
-            past_norm = past.strip().lower()
+            past_norm = strip_hashtags_for_comparison(past)
+            if not past_norm:
+                past_norm = past.strip().lower()
             # Dùng token_set_ratio để chống xáo trộn từ ngữ
             score = fuzz.token_set_ratio(cand_norm, past_norm)
             if score >= threshold:
@@ -109,7 +119,8 @@ def is_similar_to_history(candidate: str, past_captions: list, threshold: float 
         # Fallback Jaccard token overlap thuần Python nếu không có rapidfuzz
         cand_words = set(cand_norm.split())
         for past in past_captions:
-            past_words = set(past.strip().lower().split())
+            past_norm = strip_hashtags_for_comparison(past)
+            past_words = set(past_norm.split())
             if not cand_words or not past_words:
                 continue
             overlap = len(cand_words & past_words) / len(cand_words | past_words)
@@ -406,23 +417,34 @@ def generate_caption_via_gemini(theme_key: str, theme_title: str, past_captions:
             "ninja": "Cyber Shinobi: nhẫn giả ẩn bóng đêm, phi tiêu năng lượng crimson, khẽ lướt qua nóc nhà chọc trời, nhẫn đạo tự do."
         }
         
+        theme_angles = [
+            "tập trung vào sự tương phản giữa hơi trà ấm bốc lên và cơn mưa neon lạnh buốt trên giáp thép",
+            "tập trung vào kiếm tâm bất động, một ngụm trà gột rửa dữ liệu rác rưởi của thế giới ảo",
+            "tập trung vào tiếng nước sôi reo tí tách hòa vào tiếng mưa rơi rả rích trên mái ngói cyber",
+            "tập trung vào vị đắng lúc đầu và vị ngọt sâu lắng về sau như kiếp hiệp khách",
+            "tập trung vào hình ảnh thanh kiếm Võ Đang tựa vào bàn gỗ mộc bên chén gốm thô"
+        ]
+        chosen_angle = random.choice(theme_angles)
+        
         prompt = f"""Bạn là một thi sĩ kiếm hiệp Cyberpunk tài ba. Hãy sáng tạo 1 bài viết status ngắn (khoảng 2-3 câu thơ hoặc chiêm nghiệm triết lý sâu sắc, DƯỚI 220 KÝ TỰ) bằng tiếng Việt cho tài khoản X.com của một kiếm khách Cyber Ninja trong trang phục giáp đen tuyền viền neon đỏ thẫm.
 
 Chủ đề hiện tại: #{theme_title}
 Gợi ý nội dung: {theme_hints.get(theme_key, '')}
+Góc nhìn sáng tạo đặc biệt cho lần này: {chosen_angle}.
 
 {past_warning}
 
 Yêu cầu nghiêm ngặt:
 1. Độ dài: Tối đa 220 ký tự (đã bao gồm hashtag) để vừa vặn quy chuẩn X.com.
-2. Giọng văn: Trầm tư, cô độc, đậm chất kiếm hiệp Đạo gia hòa quyện tương lai công nghệ số, câu chữ mới mẻ tinh tế.
+2. Giọng văn: Trầm tư, cô độc, đậm chất kiếm hiệp Đạo gia hòa quyện tương lai công nghệ số, câu chữ mới mẻ tinh tế. Tuyệt đối dùng từ ngữ khác lạ, không đi vào lối mòn cũ.
 3. Hashtag: Cuối bài đính kèm 3-4 hashtag phù hợp (ví dụ: #CyberNinja #{theme_title.split()[0]} #RedTheme #TamTrang).
 4. Chỉ xuất ra nội dung status hoàn chỉnh, không thêm lời chào hay giải thích nào khác."""
 
         # Gọi mô hình gemini-3.5-flash-lite
         response = client.models.generate_content(
             model="gemini-3.5-flash-lite",
-            contents=prompt
+            contents=prompt,
+            config={"temperature": 1.0}
         )
         
         text = response.text.strip()
@@ -467,9 +489,16 @@ def get_unique_caption(theme_id: int, theme_key: str, theme_title: str, max_atte
     print(f"    [*] Kích hoạt Ma trận tổ hợp ngoại tuyến Đạo Gia...")
     matrix = OFFLINE_MATRIX.get(theme_key, OFFLINE_MATRIX["tra"])
     
-    for attempt in range(max_attempts * 3):
-        op = random.choice(matrix["openers"])
-        mid = random.choice(matrix["middles"])
+    # Ưu tiên các opener chưa từng xuất hiện trong lịch sử
+    unused_openers = [op for op in matrix["openers"] if not any(op[:30].lower() in p.lower() for p in past_captions)]
+    opener_pool = unused_openers if unused_openers else matrix["openers"]
+    
+    unused_middles = [m for m in matrix["middles"] if not any(m[:30].lower() in p.lower() for p in past_captions)]
+    middle_pool = unused_middles if unused_middles else matrix["middles"]
+    
+    for attempt in range(max_attempts * 4):
+        op = random.choice(opener_pool)
+        mid = random.choice(middle_pool)
         cl = random.choice(matrix["closers"])
         ht = random.choice(matrix["hashtags"])
         
@@ -477,7 +506,7 @@ def get_unique_caption(theme_id: int, theme_key: str, theme_title: str, max_atte
         if len(candidate) > 260:
             candidate = f"{op}\n{mid}\n{ht}"
             
-        is_dup, score, matched = is_similar_to_history(candidate, past_captions, threshold=65.0)
+        is_dup, score, matched = is_similar_to_history(candidate, past_captions, threshold=55.0)
         if not is_dup:
             print(f"    [✓] Tạo status từ Ma trận ngoại tuyến thành công (Độ tương đồng: {score:.1f}%)")
             record_caption_to_history(candidate, theme_key, theme_id)

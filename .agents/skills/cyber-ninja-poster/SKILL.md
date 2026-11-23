@@ -41,6 +41,11 @@ Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh ki
   - **Tầng 2 (Lịch sử chống lặp & RapidFuzz)**: Lưu toàn bộ lịch sử vào `caption_history.json` và kiểm tra độ tương đồng bằng `rapidfuzz` (ngưỡng 58%) trước khi chốt status; nếu trùng lặp tự động yêu cầu AI sinh câu khác.
   - **Tầng 3 (Fallback Ngoại tuyến)**: Nếu mất mạng hoặc API bận, hệ thống chuyển sang **Ma trận hoán vị Đạo Gia** (ghép ngẫu nhiên giữa 10 trạng thái tâm cảnh × 10 kiếm chiêu × 10 triết lý hư vô = hơn 1.000 biến thể không trùng nhau cho mỗi chủ đề).
 
+- **Động cơ sinh status thơ độc bản 100% không trùng lặp (`caption_engine.py`)**:
+  - **Tầng 1 (Gemini AI)**: Tự động dùng `GEMINI_API_KEY` (đã có sẵn trong file `.env`) để viết thơ/status độc bản mỗi ngày theo tâm trạng thực tế qua mô hình `gemini-3.5-flash-lite`.
+  - **Tầng 2 (Lịch sử chống lặp & RapidFuzz)**: Lưu toàn bộ lịch sử vào `caption_history.json` và kiểm tra độ tương đồng bằng `rapidfuzz` (ngưỡng 58%) trước khi chốt status; nếu trùng lặp tự động yêu cầu AI sinh câu khác.
+  - **Tầng 3 (Fallback Ngoại tuyến)**: Nếu mất mạng hoặc API bận, hệ thống chuyển sang **Ma trận hoán vị Đạo Gia** (ghép ngẫu nhiên giữa 10 trạng thái tâm cảnh × 10 kiếm chiêu × 10 triết lý hư vô = hơn 1.000 biến thể không trùng nhau cho mỗi chủ đề).
+
 ---
 
 ## 3. Kiến Trúc "Song Kiếm Hợp Bích" (Laptop + Tablet Sync)
