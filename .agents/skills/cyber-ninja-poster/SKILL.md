@@ -96,8 +96,18 @@ Twitter có thể ẩn hoặc đổi tên nút bấm, nhưng phím tắt `Ctrl +
 
 ## 5. Sổ Tay Lệnh Vận Hành (Runbook)
 
+Tra cứu nhanh toàn bộ danh mục câu lệnh bằng công cụ:
+```powershell
+python help_H4kckP1c.py
+# Hoặc lọc theo chuyên mục:
+python help_H4kckP1c.py -c x         # Lọc lệnh X.com
+python help_H4kckP1c.py -c tab       # Lọc lệnh Samsung Tab A9
+python help_H4kckP1c.py -c wallpaper # Lọc lệnh hình nền
+```
+
 | Thao Tác | Câu Lệnh | Nơi Chạy |
 |:---|:---|:---|
+| **Tra cứu toàn bộ lệnh** | `python help_H4kckP1c.py` | Laptop |
 | **Đăng nhập lưu phiên Opera GX** | `python x_poster.py --login` | Laptop |
 | **Đăng thử 1 bài cụ thể** | `python x_poster.py --post-id 1` | Laptop |
 | **Đổi thử hình nền cụ thể** | `python x_poster.py --set-wallpaper-id 1` | Laptop |
