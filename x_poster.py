@@ -721,8 +721,22 @@ def main():
         else:
             success = playwright_post_tweet(post_images, item["caption"], headless=args.headless, use_opera=use_opera)
         
-        if success and not args.no_wallpaper:
-            set_windows_wallpaper(item.get("image_path") or post_images[0])
+        if success:
+            if not args.no_wallpaper:
+                set_windows_wallpaper(item.get("image_path") or post_images[0])
+            # Ghi nhận trạng thái đã đăng
+            try:
+                state = load_daily_state()
+                if "posted_ids" not in state:
+                    state["posted_ids"] = []
+                if item["id"] not in state["posted_ids"]:
+                    state["posted_ids"].append(item["id"])
+                state["last_post_time"] = time.time()
+                state["last_post_datetime"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                state["date"] = datetime.now().strftime("%Y-%m-%d")
+                save_daily_state(state)
+            except Exception:
+                pass
         return success
 
     if args.post_id:
