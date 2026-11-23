@@ -98,13 +98,18 @@ COMMAND_GROUPS = [
     },
     {
         "group_id": "image_generator",
-        "title": "3. SINH ẢNH AI ĐA TẦNG MIỄN PHÍ (Pollinations FLUX Waterfall)",
-        "keywords": ["image", "anh", "generate", "flux", "pollinations", "generator", "ai"],
+        "title": "3. SINH ẢNH & STATUS THƠ AI ĐỘC BẢN (Pollinations + Gemini + RapidFuzz)",
+        "keywords": ["image", "anh", "generate", "flux", "pollinations", "generator", "ai", "caption", "tho", "status"],
         "color": RED,
         "commands": [
             {
                 "cmd": "python daily_cyber_generator.py",
                 "desc": "Tạo trọn bộ 5-6 ảnh Cyber Ninja / Samurai theo 6 chủ đề cốt lõi và xuất file thơ tiếng Việt",
+                "scope": "Laptop"
+            },
+            {
+                "cmd": "python caption_engine.py",
+                "desc": "Kiểm tra động cơ sinh status thơ độc bản 100% không trùng lặp (Gemini AI + RapidFuzz)",
                 "scope": "Laptop"
             }
         ]

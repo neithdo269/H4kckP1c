@@ -28,13 +28,18 @@ Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh ki
 
 ---
 
-## 2. Động Cơ Sinh Ảnh Miễn Phí 100% (Pollinations Waterfall)
+## 2. Động Cơ Sinh Ảnh & Status Thơ Độc Bản (Image & Zero-Duplicate Caption Engine)
 
-- **File**: `daily_cyber_generator.py`
-- **Cơ chế Waterfall**: `flux` (chính) ➔ `flux-realism` ➔ `flux-3d` ➔ `flux-anime` ➔ `default`.
-- **IP Pacing**: Giãn cách tối thiểu 45 giây/ảnh để tuân thủ hạn mức IP miễn phí (tránh HTTP 402 `FREE_LIMIT`).
-- **Batch 1 ngày**: Tự động sinh 5-6 bài (mỗi bài gồm 2 ảnh: Cảnh chính + Ảnh góc nhìn suy tưởng).
-- **Lưu trữ**: `daily_archive/YYYY_MM_DD/` và tự động backup lên Google Drive thư mục **`c1DKck4h`**.
+- **Sinh ảnh AI**: `daily_cyber_generator.py`
+  - Cơ chế Waterfall: `flux` (chính) ➔ `flux-realism` ➔ `flux-3d` ➔ `flux-anime` ➔ `default`.
+  - IP Pacing: Giãn cách tối thiểu 45 giây/ảnh để tuân thủ hạn mức IP miễn phí (tránh HTTP 402 `FREE_LIMIT`).
+  - Batch 1 ngày: Tự động sinh 5-6 bài (mỗi bài gồm 2 ảnh: Cảnh chính + Ảnh góc nhìn suy tưởng).
+  - Lưu trữ: `daily_archive/YYYY_MM_DD/` và tự động backup lên Google Drive thư mục **`c1DKck4h`**.
+
+- **Sinh status thơ độc bản 100% không trùng lặp**: `caption_engine.py`
+  - **Dynamic AI Prompting**: Sử dụng Google Gemini (`gemini-3.5-flash-lite`) sáng tạo thơ và chiêm nghiệm Đạo gia mỗi ngày.
+  - **Kiểm định RapidFuzz**: So khớp câu mới tạo với toàn bộ lịch sử (`caption_history.json`), nếu trùng > 58% tự động loại bỏ và sinh câu khác.
+  - **Ma trận tổ hợp ngoại tuyến (Offline Fallback)**: Khi mất mạng, tự động kích hoạt ma trận hoán vị (> 500 biến thể/chủ đề) đảm bảo không bao giờ trùng lặp câu chữ.
 
 ---
 

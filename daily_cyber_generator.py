@@ -179,7 +179,14 @@ def generate_daily_batch(force_regenerate: bool = True):
         theme_title = item["theme_title"]
         prompt_main = item["prompt_main"]
         prompt_extra = item["prompt_extra"]
-        caption = random.choice(item["captions"])
+        
+        # Sinh status thơ/triết lý ĐỘC BẢN 100% không trùng lặp (Gemini AI + RapidFuzz + History)
+        try:
+            from caption_engine import get_unique_caption
+            caption = get_unique_caption(theme_id, theme_name, theme_title)
+        except Exception as e:
+            print(f"    [!] Fallback caption tĩnh do: {e}")
+            caption = random.choice(item["captions"])
         
         # Đường dẫn file ảnh 1 (Cảnh chính)
         filename_main = f"cyber_ninja_{theme_id:02d}.jpg"
