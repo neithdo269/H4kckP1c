@@ -265,11 +265,11 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
         }
 
         def on_response(res):
-            url = res.url
-            if "upload.json" in url and "FINALIZE" in url and res.status in (200, 201):
+            url = res.url.lower()
+            if "upload.json" in url and "finalize" in url and res.status in (200, 201):
                 upload_status["finalized_count"] += 1
-            elif "CreateTweet" in url:
-                if res.status == 200:
+            elif "createtweet" in url:
+                if res.status in (200, 201):
                     upload_status["posted"] = True
                 else:
                     upload_status["error"] = f"HTTP {res.status}"
@@ -361,14 +361,28 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
             else:
                 print("[-] Không tìm thấy nút tải ảnh, tiếp tục thử đăng bằng text...")
 
-            # Chờ quá trình upload của tất cả các ảnh hoàn tất (upload.json FINALIZE)
-            for _ in range(40):
+            # Chờ quá trình upload của tất cả các ảnh hoàn tất
+            # Nhận biết qua upload.json FINALIZE HOẶC nút Đăng chuyển sang trạng thái sẵn sàng (enabled)
+            for _ in range(45):
                 time.sleep(1)
                 if upload_status["finalized_count"] >= total_images:
                     print(f"[+] Toàn bộ {total_images} ảnh đã được upload hoàn tất lên hệ thống X!")
                     break
+                # Kiểm tra xem nút Đăng đã enabled chưa
+                btn_ready = False
+                for b_sel in BUTTON_SELECTORS:
+                    try:
+                        loc = page.locator(b_sel).first
+                        if loc.is_visible(timeout=300) and loc.is_enabled(timeout=300):
+                            btn_ready = True
+                            break
+                    except Exception:
+                        pass
+                if btn_ready:
+                    print(f"[+] Nút Đăng đã sẵn sàng (ảnh đã xử lý xong)!")
+                    break
 
-            time.sleep(2)  # Chờ UI xử lý nhãn phát hiện AI
+            time.sleep(2)  # Chờ UI ổn định nhãn phát hiện AI
 
             # 3. Gửi bài đăng: Ưu tiên phím tắt Control+Enter (chuẩn vĩnh viễn của Twitter), nút bấm làm dự phòng
             posted = False
@@ -378,30 +392,63 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
                     posted = True
                     break
 
+                # 3a. Thử bấm tổ hợp phím Control+Enter (thông qua locator để tránh DOM detachment)
                 try:
-                    editor.focus()
-                    page.keyboard.press("Control+Enter")
+                    for e_sel in EDITOR_SELECTORS:
+                        try:
+                            loc = page.locator(e_sel).first
+                            if loc.is_visible(timeout=500):
+                                loc.focus(timeout=1000)
+                                page.keyboard.press("Control+Enter")
+                                break
+                        except Exception:
+                            pass
                 except Exception:
                     pass
 
-                time.sleep(2)
-                if upload_status["posted"]:
-                    posted = True
+                # Chờ xác nhận sau khi bấm phím (tối đa 5s)
+                for _ in range(5):
+                    time.sleep(1)
+                    if upload_status["posted"]:
+                        posted = True
+                        break
+                    # Nếu modal soạn thảo đã đóng, bài viết đã được gửi đi thành công
+                    try:
+                        ed = find_first_element(EDITOR_SELECTORS, timeout_sec=1)
+                        if not ed:
+                            posted = True
+                            break
+                    except Exception:
+                        pass
+
+                if posted:
                     break
 
-                # Fallback: click chuột trực tiếp vào nút Đăng qua danh sách selector dự phòng
+                # 3b. Fallback: click chuột trực tiếp vào nút Đăng (an toàn tuyệt đối trước DOM detachment)
                 for b_sel in BUTTON_SELECTORS:
-                    btn = page.query_selector(b_sel)
-                    if btn and not btn.is_disabled():
-                        try:
-                            btn.click(force=True)
+                    try:
+                        loc = page.locator(b_sel).first
+                        if loc.is_visible(timeout=1000) and loc.is_enabled(timeout=1000):
+                            loc.click(force=True, timeout=3000)
                             break
-                        except Exception:
-                            pass
+                    except Exception:
+                        pass
 
-                time.sleep(2)
-                if upload_status["posted"]:
-                    posted = True
+                # Chờ xác nhận sau khi click chuột (tối đa 5s)
+                for _ in range(5):
+                    time.sleep(1)
+                    if upload_status["posted"]:
+                        posted = True
+                        break
+                    try:
+                        ed = find_first_element(EDITOR_SELECTORS, timeout_sec=1)
+                        if not ed:
+                            posted = True
+                            break
+                    except Exception:
+                        pass
+
+                if posted:
                     break
 
             # Kiểm tra thêm nếu modal soạn thảo đã đóng
@@ -409,15 +456,22 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
                 posted = True
 
             if posted:
+                time.sleep(3)  # Chờ 3s để hoàn tất các kết nối mạng trước khi đóng trình duyệt
                 print(f"[OK] Đăng bài thành công lên @NeithOd_7! (Gồm {total_images} ảnh: {img_names})")
-                context.storage_state(path=str(SESSION_FILE))  # Cập nhật cookies mới
+                try:
+                    context.storage_state(path=str(SESSION_FILE))  # Cập nhật cookies mới
+                except Exception:
+                    pass
                 browser.close()
                 return True
             else:
                 err_msg = upload_status["error"] if upload_status["error"] else "Không nhận được phản hồi đăng thành công từ X"
                 print(f"[-] Đăng bài thất bại: {err_msg}")
                 debug_shot = BASE_DIR / "error_debug.png"
-                page.screenshot(path=str(debug_shot))
+                try:
+                    page.screenshot(path=str(debug_shot))
+                except Exception:
+                    pass
                 browser.close()
                 return False
 
