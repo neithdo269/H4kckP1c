@@ -630,10 +630,22 @@ def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_
             # Lọc danh sách bài chưa đăng
             unposted = [p for p in posts if p["id"] not in state.get("posted_ids", [])]
 
-            # Kiểm tra tự động sinh bài mới: Nếu sang ngày mới HOẶC đã đăng hết các bài
+            # Kiểm tra xem batch trong daily_posts.json có phải từ ngày cũ không
+            is_stale_batch = False
+            if posts and "created_at" in posts[0]:
+                created_date = posts[0]["created_at"][:10]
+                if created_date != today_str:
+                    is_stale_batch = True
+
+            # Kiểm tra tự động sinh bài mới: Nếu sang ngày mới HOẶC đã đăng hết các bài HOẶC batch ảnh đã cũ
             is_new_day = state.get("date") != today_str
-            if is_new_day or not unposted:
-                reason = f"Phát hiện sang ngày mới ({today_str})" if is_new_day else "Đã đăng hết các bài trong đợt"
+            if is_new_day or not unposted or is_stale_batch:
+                if is_new_day:
+                    reason = f"Phát hiện sang ngày mới ({today_str})"
+                elif is_stale_batch:
+                    reason = f"Phát hiện ảnh trong kho là ảnh cũ ({posts[0].get('created_at', '')[:10]} != {today_str})"
+                else:
+                    reason = "Đã đăng hết các bài trong đợt - Xoay vòng sang đợt ảnh mới"
                 print(f"\n[*] [{reason}]. Đang khởi tạo đợt ảnh & status Cyber Ninja mới...")
                 try:
                     from daily_cyber_generator import generate_daily_batch

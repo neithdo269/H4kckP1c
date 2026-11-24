@@ -30,16 +30,16 @@ Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh ki
 
 ## 2. Động Cơ Sinh Ảnh & Status Thơ Độc Bản (Image & Zero-Duplicate Caption Engine)
 
+- **Nguyên tắc cốt lõi: LUÔN LUÔN VẼ ẢNH MỚI MỖI NGÀY VÀ XOAY VÒNG LIÊN TỤC**:
+  - **Mỗi ngày một đợt ảnh mới**: Bắt buộc mỗi ngày hệ thống phải gọi AI Pollinations FLUX để vẽ mới hoàn toàn 100% tất cả các ảnh (`force_regenerate=True`). Tuyệt đối không tái sử dụng ảnh tĩnh cũ từ ngày trước.
+  - **Xoay vòng vô tận (Infinite Rotation)**: Đăng tuần tự các chủ đề (Trà ➔ Cà phê ➔ Kiếm Võ Đang ➔ Katana ➔ Bát Quái ➔ Shinobi). Khi kết thúc đợt (hoặc sang ngày mới), hệ thống tự động sinh đợt ảnh và thơ mới toanh rồi xoay vòng tiếp tục 24/7.
+  - **Tự động nhận diện ảnh cũ (Stale Image Auto-Heal)**: Nếu phát hiện ảnh trong `daily_posts.json` có ngày tạo cũ hơn ngày hiện tại, scheduler tự động kích hoạt `generate_daily_batch(force_regenerate=True)` ngay lập tức trước khi đăng bài.
+
 - **Sinh ảnh AI**: `daily_cyber_generator.py`
   - Cơ chế Waterfall: `flux` (chính) ➔ `flux-realism` ➔ `flux-3d` ➔ `flux-anime` ➔ `default`.
   - IP Pacing: Giãn cách tối thiểu 45 giây/ảnh để tuân thủ hạn mức IP miễn phí (tránh HTTP 402 `FREE_LIMIT`).
   - Batch 1 ngày: Tự động sinh 5-6 bài (mỗi bài gồm 2 ảnh: Cảnh chính + Ảnh góc nhìn suy tưởng).
   - Lưu trữ: `daily_archive/YYYY_MM_DD/` và tự động backup lên Google Drive thư mục **`c1DKck4h`**.
-
-- **Động cơ sinh status thơ độc bản 100% không trùng lặp (`caption_engine.py`)**:
-  - **Tầng 1 (Gemini AI)**: Tự động dùng `GEMINI_API_KEY` (đã có sẵn trong file `.env`) để viết thơ/status độc bản mỗi ngày theo tâm trạng thực tế qua mô hình `gemini-3.5-flash-lite`.
-  - **Tầng 2 (Lịch sử chống lặp & RapidFuzz)**: Lưu toàn bộ lịch sử vào `caption_history.json` và kiểm tra độ tương đồng bằng `rapidfuzz` (ngưỡng 58%) trước khi chốt status; nếu trùng lặp tự động yêu cầu AI sinh câu khác.
-  - **Tầng 3 (Fallback Ngoại tuyến)**: Nếu mất mạng hoặc API bận, hệ thống chuyển sang **Ma trận hoán vị Đạo Gia** (ghép ngẫu nhiên giữa 10 trạng thái tâm cảnh × 10 kiếm chiêu × 10 triết lý hư vô = hơn 1.000 biến thể không trùng nhau cho mỗi chủ đề).
 
 - **Động cơ sinh status thơ độc bản 100% không trùng lặp (`caption_engine.py`)**:
   - **Tầng 1 (Gemini AI)**: Tự động dùng `GEMINI_API_KEY` (đã có sẵn trong file `.env`) để viết thơ/status độc bản mỗi ngày theo tâm trạng thực tế qua mô hình `gemini-3.5-flash-lite`.

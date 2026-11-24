@@ -13,12 +13,16 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
   5. **Bát Quái (Bagua & Taiji)**: Crimson holographic Eight Trigrams floor matrix, yin-yang balance.
   6. **Ninja (Cyber Shinobi)**: Shadow stealth, crimson energy shurikens, digital ninjutsu matrix.
 
-## 🤖 Image Generation Engine
+## 🤖 Image Generation Engine & Eternal Rotation
+- **Core Directive**: **LUÔN LUÔN VẼ ẢNH MỚI MỖI NGÀY VÀ XOAY VÒNG LIÊN TỤC**.
 - **Engine**: Free multi-model Pollinations API with zero authentication requirements.
 - **Model Waterfall**: `flux` (Primary) -> `flux-realism` -> `flux-3d` -> `flux-anime` -> `default`.
 - **Rate Limit Pacing**: 45-second spacing per image to strictly comply with free IP tier.
 - **Resolution**: 1024x1024, no watermark (`nologo=true`).
 - **Archive Path**: `daily_archive/YYYY_MM_DD/`.
+- **Daily Fresh Batch**: Bắt buộc tạo mới 100% ảnh cho ngày hôm nay qua AI Pollinations; tuyệt đối không tái sử dụng ảnh tĩnh của ngày cũ.
+- **Continuous Rotation**: Khi đăng hết chu kỳ 5-6 chủ đề (hoặc sang ngày mới), hệ thống tự động sinh đợt ảnh mới toanh và xoay vòng lại từ Bài #1.
+- **Stale Batch Auto-Heal**: Nếu `daily_posts.json` chứa ảnh từ ngày cũ, scheduler tự động nhận diện và gọi `generate_daily_batch(force_regenerate=True)` trước khi đăng.
 
 ## ✍️ Zero-Duplicate Caption Engine (caption_engine.py)
 - **Tầng 1 (Gemini AI)**: Tự động dùng `GEMINI_API_KEY` (từ `.env`) sinh thơ/status độc bản mỗi ngày theo tâm trạng thực tế qua `gemini-3.5-flash-lite`.
