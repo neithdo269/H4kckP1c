@@ -536,6 +536,26 @@ def tweepy_post_tweet(images, caption: str):
         print(f"[-] Lỗi Tweepy API: {e}")
         return False
 
+def ensure_unique_caption(item):
+    """Đảm bảo caption độc bản, không trùng lặp với bất kỳ bài nào trong lịch sử."""
+    try:
+        from caption_engine import get_unique_caption, is_similar_to_history, save_caption_to_history
+        cap = item.get("caption", "").strip()
+        # Nếu caption rỗng hoặc tương đồng với lịch sử (hoặc bài cũ)
+        if not cap or is_similar_to_history(cap):
+            print(f"[*] Caption bài #{item.get('id')} có độ tương đồng cao với bài cũ trong lịch sử. Đang tạo caption độc bản mới...")
+            theme_key = item.get("theme", "kiem")
+            theme_title = item.get("theme_title", "Võ Đang Kiếm")
+            new_cap = get_unique_caption(theme_key, theme_title)
+            if new_cap:
+                item["caption"] = new_cap
+                return new_cap
+        else:
+            save_caption_to_history(item.get("id", 1), item.get("theme", "kiem"), cap)
+    except Exception as e:
+        pass
+    return item.get("caption", "")
+
 def load_daily_state():
     """Tải trạng thái các bài đã đăng và thời gian gần nhất."""
     from datetime import datetime
@@ -660,6 +680,7 @@ def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_
             if time_to_post and unposted:
                 item = unposted[0]
                 pid = item["id"]
+                ensure_unique_caption(item)
                 post_images = item.get("image_paths") or [item["image_path"]]
                 print(f"\n[*] [ĐÃ ĐỦ {interval_hours} GIỜ - {now.strftime('%H:%M:%S')}]")
                 print(f"    -> Đang đăng bài #{pid}: {item['theme_title']} ({len(post_images)} ảnh)...")
@@ -723,6 +744,7 @@ def main():
     parser.add_argument("--schedule", action="store_true", help="Bật chế độ canh giờ tự động (mỗi 2.5 giờ đăng 1 bài) để đăng bài và đổi wallpaper")
     parser.add_argument("--interval-hours", type=float, default=DEFAULT_INTERVAL_HOURS, help="Khoảng cách giữa các lần đăng bài tính theo giờ (mặc định: 2.5 giờ)")
     parser.add_argument("--set-wallpaper-id", type=int, choices=[1, 2, 3, 4, 5], help="Đổi hình nền Windows sang ảnh tương ứng (1-5) ngay lập tức mà không đăng bài")
+    parser.add_argument("--force", action="store_true", help="Bắt buộc đăng lại bài dù đã có trong danh sách đã đăng hôm nay")
     parser.add_argument("--no-wallpaper", action="store_true", help="Không tự động đổi hình nền Windows khi đăng bài")
     parser.add_argument("--method", choices=["browser", "api"], default="browser", help="Phương thức đăng: 'browser' (Mặc định: Opera GX) hoặc 'api' (Tweepy)")
     parser.add_argument("--headless", action="store_true", help="Chạy browser ở chế độ ẩn (headless)")
@@ -769,6 +791,7 @@ def main():
 
     def execute_post(item):
         success = False
+        ensure_unique_caption(item)
         post_images = item.get("image_paths") or [item["image_path"]]
         if args.method == "api":
             success = tweepy_post_tweet(post_images, item["caption"])
@@ -796,6 +819,15 @@ def main():
     if args.post_id:
         target = next((p for p in posts if p["id"] == args.post_id), None)
         if target:
+            state = load_daily_state()
+            today_str = datetime.now().strftime("%Y-%m-%d")
+            is_today = state.get("date") == today_str
+            if is_today and target["id"] in state.get("posted_ids", []) and not args.force:
+                print(f"\n[!] CẢNH BÁO CHỐNG LẶP: Bài #{args.post_id} đã được đăng thành công hôm nay ({state.get('last_post_datetime', today_str)})!")
+                print(f"[!] Để tránh bị duplicate trên X.com (@NeithOd_7), hệ thống đã tự động ngăn bài này đăng lại.")
+                print(f"[!] Nếu bạn thực sự muốn đăng lại bài này, vui lòng thêm cờ: --force")
+                print(f"    Ví dụ: python x_poster.py --post-id {args.post_id} --force\n")
+                return
             execute_post(target)
         else:
             print(f"[-] Không tìm thấy bài #{args.post_id}")
