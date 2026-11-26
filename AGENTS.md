@@ -14,11 +14,12 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
   6. **Ninja (Cyber Shinobi)**: Shadow stealth, crimson energy shurikens, digital ninjutsu matrix.
 
 ## 🤖 Image Generation Engine & Eternal Rotation
-- **Core Directive**: **LUÔN LUÔN VẼ ẢNH MỚI MỖI NGÀY VÀ XOAY VÒNG LIÊN TỤC**.
+- **Core Directive 1**: **LUÔN LUÔN VẼ ẢNH MỚI MỖI NGÀY VÀ XOAY VÒNG LIÊN TỤC**.
+- **Core Directive 2 (QUY TẮC BẮT BUỘC)**: **100% MỖI ẢNH ĐỀU PHẢI CÓ MỘT THANH KIẾM** (Katana, Kiếm Võ Đang Jian thẳng, Ninjato, Kiếm plasma năng lượng đỏ thẫm). Tuyệt đối không sinh ảnh chỉ có tách trà, ly cà phê hay đồ hình Bát Quái trơ trọi mà thiếu kiếm.
 - **Engine**: Free multi-model Pollinations API with zero authentication requirements.
 - **Model Waterfall**: `flux` (Primary) -> `flux-realism` -> `flux-3d` -> `flux-anime` -> `default`.
 - **Rate Limit Pacing**: 45-second spacing per image to strictly comply with free IP tier.
-- **Resolution**: 1024x1024, no watermark (`nologo=true`).
+- **Resolution & Aspect Ratio**: Chuẩn **16:9 Widescreen** (`1366x768` tối ưu cho laptop ASUS GL552VX, và các laptop `1920x1080` Full HD), không watermark (`nologo=true`).
 - **Archive Path**: `daily_archive/YYYY_MM_DD/`.
 - **Daily Fresh Batch**: Bắt buộc tạo mới 100% ảnh cho ngày hôm nay qua AI Pollinations; tuyệt đối không tái sử dụng ảnh tĩnh của ngày cũ.
 - **Continuous Rotation**: Khi đăng hết chu kỳ 5-6 chủ đề (hoặc sang ngày mới), hệ thống tự động sinh đợt ảnh mới toanh và xoay vòng lại từ Bài #1.
@@ -27,7 +28,8 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
 ## 💎 4K AI Super-Resolution Engine (upscaler_engine.py)
 - **Engine**: `Real-ESRGAN NCNN Vulkan` (`xinntao/Real-ESRGAN`) chạy trực tiếp trên GPU rời NVIDIA GeForce GTX 950M.
 - **Model**: `realesrgan-x4plus-anime` chuyên biệt cho viền kiếm, giáp obsidian, và hiệu ứng ánh sáng neon đỏ.
-- **Scale 4X**: Tự động khử vỡ hạt JPEG, phóng to từ 768x768 lên **3072x3072 (True 4K)** chuẩn nét căng (Quality 95).
+- **Scale 4X (Chuẩn 4K 16:9 Widescreen)**: Tự động khử vỡ hạt JPEG, phóng to từ 1024x575 (1366x768 base) lên **4096x2300 (True 4K 16:9)** chuẩn nét căng (Quality 95).
+- **Trải nghiệm Wallpaper hoàn hảo**: Vừa khít 100% màn hình Laptop ASUS GL552VX (1366x768) và laptop Full HD 1920x1080 với chế độ Fill: Không bị cắt cụt đầu/chân, không mất thanh kiếm, không bị méo ảnh, không có viền đen.
 - **Auto-Pipeline**: Tích hợp trực tiếp vào `daily_cyber_generator.py` — cứ tải xong ảnh là tự động upscale 4K ngay lập tức.
 
 ## ✍️ Zero-Duplicate Caption Engine (caption_engine.py)

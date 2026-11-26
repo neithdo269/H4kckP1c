@@ -30,15 +30,17 @@ Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh ki
 
 ## 2. Động Cơ Sinh Ảnh & Status Thơ Độc Bản (Image & Zero-Duplicate Caption Engine)
 
-- **Nguyên tắc cốt lõi: LUÔN LUÔN VẼ ẢNH MỚI MỖI NGÀY VÀ XOAY VÒNG LIÊN TỤC**:
-  - **Mỗi ngày một đợt ảnh mới**: Bắt buộc mỗi ngày hệ thống phải gọi AI Pollinations FLUX để vẽ mới hoàn toàn 100% tất cả các ảnh (`force_regenerate=True`). Tuyệt đối không tái sử dụng ảnh tĩnh cũ từ ngày trước.
+- **Nguyên tắc cốt lõi**:
+  - **LUÔN LUÔN VẼ ẢNH MỚI MỖI NGÀY VÀ XOAY VÒNG LIÊN TỤC**: Bắt buộc mỗi ngày hệ thống phải gọi AI Pollinations FLUX để vẽ mới hoàn toàn 100% tất cả các ảnh (`force_regenerate=True`). Tuyệt đối không tái sử dụng ảnh tĩnh cũ từ ngày trước.
+  - **QUY TẮC BẮT BUỘC: 100% MỖI ẢNH ĐỀU PHẢI CÓ MỘT THANH KIẾM**: Dù là ảnh cảnh chính hay ảnh suy tưởng (Trà Đạo, Cà Phê Đắng, Bát Quái, Shinobi), **bắt buộc phải xuất hiện một thanh kiếm** (Katana, Kiếm Võ Đang Jian thẳng, Ninjato, hoặc kiếm plasma năng lượng đỏ thẫm). Tuyệt đối không sinh ảnh trơ trọi chỉ có cốc chén hay máy móc mà không có kiếm.
+  - **TỶ LỆ 16:9 WIDESCREEN CHUẨN MÀN HÌNH LAPTOP**: Thiết lập kích thước tạo ảnh gốc `width=1366&height=768` (tối ưu tuyệt đối cho laptop ASUS ROG GL552VX 1366×768 và các laptop Full HD 1920×1080, 2K, 4K). Khi đặt hình nền Windows (Fill): Tràn viền 100%, không mất đầu/chân, không mất kiếm, không viền đen.
   - **Xoay vòng vô tận (Infinite Rotation)**: Đăng tuần tự các chủ đề (Trà ➔ Cà phê ➔ Kiếm Võ Đang ➔ Katana ➔ Bát Quái ➔ Shinobi). Khi kết thúc đợt (hoặc sang ngày mới), hệ thống tự động sinh đợt ảnh và thơ mới toanh rồi xoay vòng tiếp tục 24/7.
   - **Tự động nhận diện ảnh cũ (Stale Image Auto-Heal)**: Nếu phát hiện ảnh trong `daily_posts.json` có ngày tạo cũ hơn ngày hiện tại, scheduler tự động kích hoạt `generate_daily_batch(force_regenerate=True)` ngay lập tức trước khi đăng bài.
 
 - **Sinh ảnh AI**: `daily_cyber_generator.py`
   - Cơ chế Waterfall: `flux` (chính) ➔ `flux-realism` ➔ `flux-3d` ➔ `flux-anime` ➔ `default`.
   - IP Pacing: Giãn cách tối thiểu 45 giây/ảnh để tuân thủ hạn mức IP miễn phí (tránh HTTP 402 `FREE_LIMIT`).
-  - Batch 1 ngày: Tự động sinh 5-6 bài (mỗi bài gồm 2 ảnh: Cảnh chính + Ảnh góc nhìn suy tưởng).
+  - Batch 1 ngày: Tự động sinh 5-6 bài (mỗi bài gồm 2 ảnh: Cảnh chính + Ảnh góc nhìn suy tưởng, cả 2 đều có kiếm).
   - Lưu trữ: `daily_archive/YYYY_MM_DD/` và tự động backup lên Google Drive thư mục **`c1DKck4h`**.
 
 - **Động cơ sinh status thơ độc bản 100% không trùng lặp (`caption_engine.py`)**:
@@ -49,8 +51,8 @@ Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh ki
 - **Động cơ nâng cấp ảnh 4K sắc nét (`upscaler_engine.py`)**:
   - **Công nghệ**: Tích hợp mô hình AI Super-Resolution **Real-ESRGAN NCNN Vulkan** (`xinntao/Real-ESRGAN`), tận dụng GPU rời NVIDIA GeForce GTX 950M với tốc độ xử lý ~15-20s/ảnh.
   - **Model**: `realesrgan-x4plus-anime` tối ưu chuyên sâu cho tranh nghệ thuật số, viền kiếm rực sáng, giáp hắc thiết obsidian và các hạt ánh sáng neon đỏ.
-  - **Scale 4X Ultra HD**: Phóng to 4 lần (từ 768x768 ➔ **3072x3072 (Chuẩn 3K/4K)** hoặc 1015x580 ➔ **4060x2320 (4K 16:9 Widescreen)**), khử sạch hoàn toàn hiện tượng vỡ hạt JPEG hay mờ nhòe.
-  - **Chất lượng đầu ra**: Lưu ở chuẩn JPEG Quality 95 hoặc PNG, dung lượng đạt chuẩn nét căng trên màn hình Laptop, Tablet Tab A9 và X.com.
+  - **Scale 4X Ultra HD (16:9 Widescreen)**: Phóng to 4 lần từ 1024x575 (1366x768 base) lên **4096x2300 (True 4K 16:9)**, khử sạch hoàn toàn hiện tượng vỡ hạt JPEG hay mờ nhòe.
+  - **Chất lượng đầu ra**: Lưu ở chuẩn JPEG Quality 95 hoặc PNG, dung lượng đạt chuẩn nét căng trên màn hình Laptop ASUS GL552VX, laptop 1080p/4K, Tablet Tab A9 và X.com.
 
 ---
 

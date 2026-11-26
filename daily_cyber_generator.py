@@ -24,14 +24,20 @@ FREE_IMAGE_MODELS = [
     None
 ]
 
+# Kích thước chuẩn 16:9 Widescreen cho Laptop ASUS GL552VX (1366x768) và Full HD (1920x1080)
+# Khi upscale 4X qua Real-ESRGAN Vulkan sẽ đạt chuẩn True 4K 16:9 (4096x2300)
+DEFAULT_WIDTH = 1366
+DEFAULT_HEIGHT = 768
+
 # 5 chủ đề chính: Mỗi chủ đề gồm 1 ảnh cảnh chính và 1 ảnh suy tưởng kèm caption
+# QUY TẮC BẮT BUỘC: 100% MỖI ẢNH ĐỀU PHẢI CÓ MỘT THANH KIẾM (Katana / Kiếm Võ Đang / Plasma Blade)
 THEMES_CONFIG = [
     {
         "id": 1,
         "theme": "tra",
         "theme_title": "Trà & Tĩnh Lặng Giữa Hỗn Mang",
-        "prompt_main": "Masterpiece, cinematic digital art, solitary cyber ninja in high-tech obsidian black armor with glowing crimson red accents, drinking hot tea in a rainy cyberpunk tea house ruins, cyber Wudang Jian straight sword resting on the table glowing with faint red neon light, steam rising from ceramic cup, hyper-detailed, red neon reflections on wet surface, atmospheric, 8k resolution",
-        "prompt_extra": "Masterpiece, macro close-up of steaming ceramic tea cup on wet dark lacquer wood table, glowing red holographic reflection of Bagua Yin-Yang symbol on liquid tea surface, gentle wisps of crimson steam rising, raindrops and cybernetic reflections, cyberpunk zen contemplation, 8k resolution",
+        "prompt_main": "Masterpiece, cinematic 16:9 widescreen composition, solitary cyber ninja in high-tech obsidian black armor with glowing crimson red neon accents, sitting in a rainy cyberpunk tea house ruins, sipping hot tea, an unsheathed cyber Wudang Jian straight sword resting horizontally on the dark wood table glowing with vibrant crimson plasma light along its razor-sharp steel edge, steam rising from ceramic cup, red neon reflections on wet surface, atmospheric, 8k resolution",
+        "prompt_extra": "Masterpiece, cinematic 16:9 widescreen composition, steaming dark ceramic tea cup on wet lacquer wood table, an unsheathed cyber Wudang Jian straight sword resting beside the tea cup, razor-sharp crimson plasma blade illuminating raindrops and tea surface with red glow, subtle crimson steam rising, holographic Bagua reflection in liquid, cyberpunk zen atmosphere, hyper-detailed, 8k resolution",
         "captions": [
             "Rót tuần trà ấm giữa đêm mưa neon đỏ rực.\nKiếm Võ Đang dĩ tĩnh chế động, lấy nhu thắng cương. Một ngụm trà đắng, lòng bất động thì vạn dặm sóng gió công nghệ cũng hóa hư không.\n#CyberNinja #VoDangKiem #TraDao #TamTrang",
             "Trà ngấm vị đắng trước ngọt sau, tựa như kiếp nhân sinh giữa chốn hồng trần ma trận.\nMột chén trà thanh, một thanh trường kiếm Võ Đang. Giữ cho tâm lặng giữa thế sự đảo điên.\n#TraDao #VoDang #CyberSamurai #TamTrang",
@@ -42,8 +48,8 @@ THEMES_CONFIG = [
         "id": 2,
         "theme": "coffee",
         "theme_title": "Cà Phê Đắng & Kiếm Khách Cô Độc",
-        "prompt_main": "Masterpiece, cinematic cyberpunk digital painting, lone cyber ninja sitting in a dark rainy cyberpunk alleyway, holding a futuristic thermal mug of black coffee, mechanical cybernetic hands with glowing red circuit lines, sleek carbon-fiber armor, glowing red visor, a high-tech katana sheathed on the back, puddles reflecting neon red holographic signs, melancholic mood, hyper-detailed",
-        "prompt_extra": "Masterpiece, aesthetic macro shot of dark black coffee dripping from a futuristic titanium cybernetic drip filter into a glass mug, glowing red neon backlighting passing through dark coffee liquid, rain pouring outside the neon cyberpunk window, moody atmosphere, hyper-detailed",
+        "prompt_main": "Masterpiece, cinematic 16:9 widescreen cyberpunk digital painting, lone cyber ninja sitting in a dark rainy cyberpunk alleyway, holding a futuristic thermal mug of black coffee, an unsheathed sleek Katana with a glowing crimson plasma edge resting across lap, mechanical cybernetic hands with glowing red circuit lines, sleek carbon-fiber armor, glowing red visor, puddles reflecting neon red signs, melancholic mood, hyper-detailed, 8k",
+        "prompt_extra": "Masterpiece, cinematic 16:9 widescreen macro view, dark black coffee dripping into a futuristic glass mug on a rainy balcony table, a razor-sharp cyber Katana stabbed vertically into the metallic table right beside the coffee mug, vibrant crimson red energy humming along the polished sword blade, neon city rain background, moody atmosphere, hyper-detailed, 8k",
         "captions": [
             "Mưa lạnh trên giáp thép, chỉ ly cà phê đen giữ lại chút hơi ấm.\nCà phê càng đắng, tâm trí càng thanh tỉnh. Rút kiếm giữa đêm không vì thù hận, mà để nhắc mình vẫn đang tồn tại.\n#CyberSamurai #BlackCoffee #DocHanh #TamTrang",
             "Một ngụm cà phê đen đặc sánh, góc phố mưa rơi rỉ rả không ngớt.\nGiữa triệu ánh đèn neon đỏ rực, kiếm khách cô độc bầu bạn cùng vị đắng và bóng hình của chính mình.\n#CoffeeTime #Cyberpunk #Solitude #SamuraiRed #TamTrang",
@@ -54,8 +60,8 @@ THEMES_CONFIG = [
         "id": 3,
         "theme": "kiem",
         "theme_title": "Võ Đang Kiếm Đạo & Thanh Tịnh",
-        "prompt_main": "Masterpiece, epic concept art, Wudang Cyber Swordmaster in flowing futuristic Taoist silk robes layered over crimson red cybernetic armor plates, holding an elegant dual-edged energy Jian straight sword, blade glowing fiercely with crimson plasma energy, swirling digital Qi flowing like red light ribbons around the blade, dark mystical cyberpunk temple background, razor-sharp focus, dynamic stance",
-        "prompt_extra": "Masterpiece, extreme macro detail of the Wudang Cyber Jian straight sword hilt and guard, ancient Taoist Bagua glyphs etched into obsidian steel with flowing red fiber-optic circuitry, faint crimson plasma energy humming along the straight double-edged blade, digital cherry blossom particles, razor-sharp focus",
+        "prompt_main": "Masterpiece, epic 16:9 widescreen concept art, Wudang Cyber Swordmaster in flowing futuristic Taoist silk robes layered over crimson red cybernetic armor plates, holding an elegant dual-edged energy Jian straight sword, blade glowing fiercely with crimson plasma energy, swirling digital Qi flowing like red light ribbons around the blade, dark mystical cyberpunk temple background, razor-sharp focus, dynamic stance, 8k",
+        "prompt_extra": "Masterpiece, cinematic 16:9 widescreen detailed view, full horizontal length of the Wudang Cyber Jian straight sword resting on ancient wet stone, ancient Taoist Bagua glyphs etched into obsidian steel with flowing red fiber-optic circuitry, radiant crimson plasma energy humming along the straight double-edged blade, digital cherry blossom particles, razor-sharp focus, 8k",
         "captions": [
             "Kiếm không phân thiện ác, chỉ phản chiếu tâm can.\nKiếm Võ Đang uốn lượn như nước, ngưng tụ chân khí đỏ rực giữa ma trận vô tận. Người và kiếm hợp nhất, đất trời tự khắc lặng im.\n#KiemDao #VoDang #CyberSword #TamTrang",
             "Dĩ nhu khắc cương, dĩ tĩnh chế động — yếu chỉ của Võ Đang kiếm pháp ngàn đời bất biến.\nDù thời thế chuyển sang AI hay cơ khí, khí phách kiếm hiệp vẫn vẹn nguyên trong từng đường kiếm.\n#VoDangKiem #KiemHiep #CyberDaoist #RedAesthetic #TamTrang",
@@ -66,8 +72,8 @@ THEMES_CONFIG = [
         "id": 4,
         "theme": "kiem_samurai",
         "theme_title": "Kiếm Samurai & Lời Thề Danh Dự",
-        "prompt_main": "Masterpiece, cinematic visual, futuristic cyber samurai warrior in mechanical red-and-black kabuto helmet and ornate cyber armor, slowly unsheathing a razor-sharp Katana emitting vibrant crimson energy glow, floating holographic red cherry blossom sakura petals in the air, dark stormy neo-Tokyo city skyline in background, dramatic lighting, 8k digital art",
-        "prompt_extra": "Masterpiece, dramatic split-second macro action: glowing crimson Katana razor blade slicing through a glowing digital red sakura petal in mid-air, particle trails of red neon sparks, dark rain droplets suspended in slow motion, reflections of neo-Tokyo neon signs, 8k digital art",
+        "prompt_main": "Masterpiece, cinematic 16:9 widescreen visual, futuristic cyber samurai warrior in mechanical red-and-black kabuto helmet and ornate cyber armor, slowly unsheathing a razor-sharp Katana emitting vibrant crimson energy glow, floating holographic red cherry blossom sakura petals in the air, dark stormy neo-Tokyo city skyline in background, dramatic lighting, 8k digital art",
+        "prompt_extra": "Masterpiece, cinematic 16:9 widescreen split-second macro action: glowing crimson Katana razor blade slicing through a glowing digital red sakura petal in mid-air, particle trails of red neon sparks, dark rain droplets suspended in slow motion, reflections of neo-Tokyo neon signs along the polished steel blade, 8k digital art",
         "captions": [
             "Lưỡi Katana tuốt vỏ, ánh đỏ lóe lên như giọt máu giữa tàn tro công nghệ.\nSống như một cánh hoa anh đào số: rực rỡ trong khoảnh khắc, trọn vẹn cho nhát kiếm hiện tại.\n#Katana #Samurai #CyberRonin #DanhDu #RedTheme",
             "Thanh Katana cong vút như trăng khuyết nhuộm đỏ lửa.\nNgười kiếm khách không cần vinh hoa, chỉ cần một lời hứa trọn đời khắc trên chuôi kiếm rực đỏ trong đêm neon.\n#SamuraiSoul #Katana #CyberSamurai #RedTheme #TamTrang",
@@ -78,8 +84,8 @@ THEMES_CONFIG = [
         "id": 5,
         "theme": "bat_quai",
         "theme_title": "Bát Quái & Luân Hồi Công Nghệ",
-        "prompt_main": "Masterpiece, cinematic dark science-fiction art, cyber ninja martial artist standing at the center of an immense glowing red holographic Bagua Eight Trigrams floor diagram, rotating Taiji Yin-Yang matrix of crimson and black digital glyphs beneath feet, dual glowing red energy blades crossed, floating holographic Taoist hexagrams and sacred geometry in dark misty void, mystical, ethereal, profound atmosphere",
-        "prompt_extra": "Masterpiece, profound sacred geometry: floating 3D holographic spherical Taiji Yin-Yang matrix glowing in vibrant crimson and obsidian in empty dark cosmic void, surrounded by eight glowing hexagram trigram rings, streams of crimson binary quantum code and Taoist energy ribbons orbiting smoothly, surreal and mystical",
+        "prompt_main": "Masterpiece, cinematic 16:9 widescreen dark sci-fi art, cyber ninja martial artist standing at the center of an immense glowing red holographic Bagua Eight Trigrams floor diagram, rotating Taiji Yin-Yang matrix of crimson and black digital glyphs beneath feet, dual glowing red energy Jian swords crossed in combat stance, floating holographic Taoist hexagrams in dark misty void, mystical, ethereal, profound atmosphere, 8k",
+        "prompt_extra": "Masterpiece, cinematic 16:9 widescreen composition, legendary cyber Wudang Jian straight sword hovering horizontally through the center of a gigantic glowing crimson holographic Taiji Yin-Yang and Bagua Eight Trigrams matrix, razor-sharp crimson plasma blade radiating sacred digital Qi, flowing red circuit runes etched along the steel, dark cosmic void background, mystical 8k art",
         "captions": [
             "Càn, Khảm, Cấn, Chấn, Tốn, Ly, Khôn, Đoài.\nĐồ hình Bát Quái xoay vần dưới chân, hào âm dương hòa trong biển dữ liệu đỏ thẫm. Hiểu được lẽ biến dịch chính là nhìn thấu cõi hư vô.\n#BatQuai #ThaiCuc #AmDuong #TrietLy #CyberDao",
             "Âm cực sinh Dương, Dương cực sinh Âm. Trong ánh đỏ rực có mầm mống bóng tối, trong bóng tối lại ẩn chứa bình minh.\nTâm an tịnh thì đứng giữa tâm bão Bát Quái vẫn vững như bàn thạch.\n#BatQuai #AmDuong #DaoGiao #CyberNinja #TrietLy",
@@ -90,8 +96,8 @@ THEMES_CONFIG = [
         "id": 6,
         "theme": "ninja",
         "theme_title": "Cyber Ninja & Nhẫn Thuật Ma Trận",
-        "prompt_main": "Masterpiece, cinematic dark art, elite cyber shinobi ninja in obsidian stealth exoskeleton armor with glowing crimson red neon circuit runes, perched on high-tech skyscraper in heavy rain, wielding dual glowing crimson energy shurikens, flowing red holographic tactical scarf in the wind, lightning illuminating dark neo-Tokyo skyline, hyper-detailed, 8k resolution",
-        "prompt_extra": "Masterpiece, dynamic macro action: high-tech glowing crimson energy shuriken spinning at high velocity cutting through falling holographic digital rain, crimson particle trails, reflections of dark cyberpunk city lights on metallic edges, razor-sharp focus, atmospheric",
+        "prompt_main": "Masterpiece, cinematic 16:9 widescreen dark art, elite cyber shinobi ninja in obsidian stealth exoskeleton armor with glowing crimson red neon circuit runes, perched on high-tech skyscraper in heavy rain, wielding a razor-sharp crimson plasma Ninjato sword in right hand and glowing energy shuriken in left hand, flowing red holographic tactical scarf in the wind, lightning illuminating dark neo-Tokyo skyline, hyper-detailed, 8k resolution",
+        "prompt_extra": "Masterpiece, cinematic 16:9 widescreen high-speed action shot: a razor-sharp cyber Ninjato sword blade deflecting a spinning glowing crimson energy shuriken in mid-air with explosive red plasma sparks, reflection of neon city lights on the polished obsidian steel blade, rain droplets suspended in slow motion, razor-sharp focus, 8k",
         "captions": [
             "Bóng đêm là nơi nhẫn giả sinh ra, ánh sáng đỏ là nơi nhẫn đạo ngự trị.\nẨn mình giữa ma trận số, ra đòn trong chớp mắt. Kiếm khách có thể lưu danh thiên hạ, nhưng Ninja chỉ cần một lần xuất thủ định đoạt cõi hư vô.\n#CyberNinja #Shinobi #NhanThuat #ShadowWarrior #RedTheme",
             "Bước đi không để lại dấu vết, ra chiêu không để lại tiếng phong thanh.\nGiữa thành phố ngập tràn camera và cảm biến, chỉ có bản lĩnh của một Cyber Ninja mới giữ được sự tự do tuyệt đối.\n#CyberShinobi #DocHanh #NinjaRed #TamTrang #Cyberpunk",
@@ -100,12 +106,13 @@ THEMES_CONFIG = [
     }
 ]
 
-def generate_image_free_multimodel(prompt: str, output_path: Path, max_attempts: int = 3) -> bool:
+def generate_image_free_multimodel(prompt: str, output_path: Path, width: int = DEFAULT_WIDTH, height: int = DEFAULT_HEIGHT, max_attempts: int = 3) -> bool:
     """
-    Tạo ảnh AI miễn phí 100% qua Pollinations FLUX với thuật toán tự động xử lý Rate Limit (45s/ảnh):
-    - Tự động nhận diện thời gian chờ từ thông báo lỗi (ví dụ: 'Retry after 41s').
+    Tạo ảnh AI miễn phí 100% qua Pollinations FLUX với chuẩn 16:9 Widescreen (1366x768 / 1920x1080):
+    - Tỷ lệ 16:9 hoàn hảo cho màn hình laptop ASUS GL552VX (1366x768) và laptop Full HD 1920x1080.
+    - Tự động nhận diện thời gian chờ Rate Limit (45s/ảnh) từ thông báo lỗi.
     - Tự động chuyển model dự phòng (flux -> flux-realism -> flux-3d -> flux-anime -> default).
-    - Cam kết tỷ lệ thành công tối đa mà không tốn chi phí.
+    - Mọi ảnh đều được Real-ESRGAN Vulkan tự động upscale 4X lên chuẩn True 4K (4096x2300).
     """
     encoded_prompt = urllib.parse.quote(prompt)
 
@@ -114,9 +121,9 @@ def generate_image_free_multimodel(prompt: str, output_path: Path, max_attempts:
             model_label = model_name if model_name else "default"
             seed = random.randint(1000, 99999999)
             if model_name:
-                url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1024&height=1024&nologo=true&seed={seed}&model={model_name}"
+                url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}&model={model_name}"
             else:
-                url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1024&height=1024&nologo=true&seed={seed}"
+                url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}"
 
             req = urllib.request.Request(
                 url,
