@@ -19,6 +19,7 @@ crash.log
 error_debug.png
 test_*.jpg
 test_*.png
+*_animated.gif
 
 # Operating System files
 Thumbs.db

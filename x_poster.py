@@ -12,8 +12,8 @@ SESSION_FILE = BASE_DIR / "x_session.json"
 STATE_FILE = BASE_DIR / "daily_state.json"
 ENV_FILE = BASE_DIR / ".env"
 
-# Mặc định: Mỗi 2.5 giờ đăng 1 bài (2 giờ 30 phút) và tự động đổi hình nền Desktop Windows
-DEFAULT_INTERVAL_HOURS = 2.5
+# Mặc định: Mỗi ~1 giờ 25 phút đăng 1 bài (85 phút = 1.42 giờ) và tự động đổi hình nền Desktop Windows
+DEFAULT_INTERVAL_HOURS = 1.42
 
 def notify_windows(title: str, message: str):
     """Gửi thông báo Windows Toast Notification khi có cảnh báo quan trọng."""
@@ -691,9 +691,36 @@ def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_
                 item = unposted[0]
                 pid = item["id"]
                 ensure_unique_caption(item)
-                post_images = item.get("image_paths") or [item["image_path"]]
-                print(f"\n[*] [ĐÃ ĐỦ {interval_hours} GIỜ - {now.strftime('%H:%M:%S')}]")
-                print(f"    -> Đang đăng bài #{pid}: {item['theme_title']} ({len(post_images)} ảnh)...")
+
+                # Quyết định ngẫu nhiên: ~50% đăng hình ảnh động Animation (Looping GIF), ~50% đăng ảnh tĩnh 4K 16:9
+                anim_path = item.get("animation_path")
+                if not anim_path:
+                    cand_gif = BASE_DIR / f"cyber_ninja_{pid:02d}_animated.gif"
+                    if cand_gif.exists():
+                        anim_path = str(cand_gif.resolve())
+                    elif item.get("image_path") and Path(item["image_path"]).exists():
+                        try:
+                            from animation_engine import create_cyber_animation
+                            gen_gif = BASE_DIR / f"cyber_ninja_{pid:02d}_animated.gif"
+                            create_cyber_animation(item["image_path"], gen_gif)
+                            if gen_gif.exists():
+                                anim_path = str(gen_gif.resolve())
+                        except Exception:
+                            pass
+
+                import random
+                post_as_anim = False
+                if anim_path and Path(anim_path).exists():
+                    post_as_anim = random.choice([True, False])
+
+                if post_as_anim and anim_path:
+                    post_images = [anim_path]
+                    print(f"\n[*] [ĐÃ ĐỦ {interval_hours} GIỜ (~1h25) - {now.strftime('%H:%M:%S')}]")
+                    print(f"    -> Đang đăng bài #{pid} [HÌNH ẢNH ĐỘNG ANIMATION]: {item['theme_title']} ({Path(anim_path).name})...")
+                else:
+                    post_images = item.get("image_paths") or [item["image_path"]]
+                    print(f"\n[*] [ĐÃ ĐỦ {interval_hours} GIỜ (~1h25) - {now.strftime('%H:%M:%S')}]")
+                    print(f"    -> Đang đăng bài #{pid} [ẢNH TĨNH 4K 16:9]: {item['theme_title']} ({len(post_images)} ảnh)...")
                 
                 success = False
                 if method == "api":
@@ -752,12 +779,13 @@ def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_
 def main():
     parser = argparse.ArgumentParser(description="Tool tự động đăng bài Cyber Ninja lên X.com (@NeithOd_7) mặc định bằng Opera GX")
     parser.add_argument("--login", action="store_true", help="Mở Opera GX để đăng nhập X.com và lưu phiên")
-    parser.add_argument("--post-id", type=int, choices=[1, 2, 3, 4, 5], help="Đăng bài theo ID cụ thể (1-5) và đổi wallpaper")
-    parser.add_argument("--post-all", action="store_true", help="Đăng toàn bộ 5 bài trong ngày (cách nhau một khoảng delay)")
+    parser.add_argument("--post-id", type=int, choices=[1, 2, 3, 4, 5, 6], help="Đăng bài theo ID cụ thể (1-6) và đổi wallpaper")
+    parser.add_argument("--post-all", action="store_true", help="Đăng toàn bộ các bài trong ngày (cách nhau một khoảng delay)")
     parser.add_argument("--delay-minutes", type=int, default=5, help="Số phút chờ giữa các bài đăng khi dùng --post-all (mặc định: 5 phút)")
-    parser.add_argument("--schedule", action="store_true", help="Bật chế độ canh giờ tự động (mỗi 2.5 giờ đăng 1 bài) để đăng bài và đổi wallpaper")
-    parser.add_argument("--interval-hours", type=float, default=DEFAULT_INTERVAL_HOURS, help="Khoảng cách giữa các lần đăng bài tính theo giờ (mặc định: 2.5 giờ)")
-    parser.add_argument("--set-wallpaper-id", type=int, choices=[1, 2, 3, 4, 5], help="Đổi hình nền Windows sang ảnh tương ứng (1-5) ngay lập tức mà không đăng bài")
+    parser.add_argument("--schedule", action="store_true", help="Bật chế độ canh giờ tự động (mỗi ~1h25 đăng 1 bài) để đăng bài và đổi wallpaper")
+    parser.add_argument("--interval-hours", type=float, default=DEFAULT_INTERVAL_HOURS, help="Khoảng cách giữa các lần đăng bài tính theo giờ (mặc định: 1.42 giờ = ~1h25)")
+    parser.add_argument("--animation", action="store_true", help="Ưu tiên đăng hình ảnh động Animation (Looping GIF) thay vì ảnh tĩnh")
+    parser.add_argument("--set-wallpaper-id", type=int, choices=[1, 2, 3, 4, 5, 6], help="Đổi hình nền Windows sang ảnh tương ứng (1-6) ngay lập tức mà không đăng bài")
     parser.add_argument("--force", action="store_true", help="Bắt buộc đăng lại bài dù đã có trong danh sách đã đăng hôm nay")
     parser.add_argument("--no-wallpaper", action="store_true", help="Không tự động đổi hình nền Windows khi đăng bài")
     parser.add_argument("--method", choices=["browser", "api"], default="browser", help="Phương thức đăng: 'browser' (Mặc định: Opera GX) hoặc 'api' (Tweepy)")
@@ -807,6 +835,20 @@ def main():
         success = False
         ensure_unique_caption(item)
         post_images = item.get("image_paths") or [item["image_path"]]
+        
+        # Nếu chỉ định cờ --animation, tìm hoặc tạo hình ảnh động Animation (GIF)
+        if getattr(args, "animation", False):
+            anim = item.get("animation_path") or (BASE_DIR / f"cyber_ninja_{item['id']:02d}_animated.gif")
+            if not Path(anim).exists() and item.get("image_path") and Path(item["image_path"]).exists():
+                try:
+                    from animation_engine import create_cyber_animation
+                    create_cyber_animation(item["image_path"], anim)
+                except Exception:
+                    pass
+            if Path(anim).exists():
+                post_images = [str(Path(anim).resolve())]
+                print(f"    [🎬 HÌNH ẢNH ĐỘNG] Sử dụng file Animation Looping GIF: {Path(anim).name}")
+
         if args.method == "api":
             success = tweepy_post_tweet(post_images, item["caption"])
         else:

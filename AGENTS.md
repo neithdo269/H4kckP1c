@@ -32,6 +32,16 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
 - **Trải nghiệm Wallpaper hoàn hảo**: Vừa khít 100% màn hình Laptop ASUS GL552VX (1366x768) và laptop Full HD 1920x1080 với chế độ Fill: Không bị cắt cụt đầu/chân, không mất thanh kiếm, không bị méo ảnh, không có viền đen.
 - **Auto-Pipeline**: Tích hợp trực tiếp vào `daily_cyber_generator.py` — cứ tải xong ảnh là tự động upscale 4K ngay lập tức.
 
+## 🎬 Cyber Cinemagraph & Animation Engine (animation_engine.py)
+- **Engine**: Local Cyber Cinemagraph Engine (Pillow + NumPy + ImageIO) chạy 100% ngoại tuyến, xử lý ~8s/animation.
+- **Hiệu ứng động**:
+  1. **Crimson Sword Plasma Pulse**: Nhịp thở kiếm quang đỏ tuần hoàn dao động theo hàm `sin(t)`.
+  2. **Cyber Neon Rain**: Các vệt mưa laser chéo đỏ nhạt rơi lấp lánh trong đêm ma trận.
+  3. **Drifting Sakura & Embers**: Đốm sáng tro tàn và cánh hoa anh đào số lơ lửng, nhấp nháy chuyển động.
+  4. **Ken Burns 2.5D Parallax Zoom**: Chuyển động thu phóng chiều sâu điện ảnh êm ái.
+- **Định dạng**: Looping GIF (<15MB, chuẩn Twitter/X tự động phát lặp vô tận trên feed) và MP4.
+- **Tần suất đăng**: Canh giờ tự động **khoảng mỗi 1h25 (85 phút = 1.42 giờ)** đăng 1 bài (xoay tua ngẫu nhiên giữa Ảnh động GIF và Bộ ảnh tĩnh 4K).
+
 ## ✍️ Zero-Duplicate Caption Engine (caption_engine.py)
 - **Tầng 1 (Gemini AI)**: Tự động dùng `GEMINI_API_KEY` (từ `.env`) sinh thơ/status độc bản mỗi ngày theo tâm trạng thực tế qua `gemini-3.5-flash-lite`.
 - **Tầng 2 (Lịch sử chống lặp & RapidFuzz)**: Lưu toàn bộ lịch sử vào `caption_history.json`, kiểm tra độ tương đồng bằng `rapidfuzz` (threshold 58%) trước khi chốt bài đăng.

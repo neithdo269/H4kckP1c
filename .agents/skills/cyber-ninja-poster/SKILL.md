@@ -54,6 +54,22 @@ Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh ki
   - **Scale 4X Ultra HD (16:9 Widescreen)**: Phóng to 4 lần từ 1024x575 (1366x768 base) lên **4096x2300 (True 4K 16:9)**, khử sạch hoàn toàn hiện tượng vỡ hạt JPEG hay mờ nhòe.
   - **Chất lượng đầu ra**: Lưu ở chuẩn JPEG Quality 95 hoặc PNG, dung lượng đạt chuẩn nét căng trên màn hình Laptop ASUS GL552VX, laptop 1080p/4K, Tablet Tab A9 và X.com.
 
+- **Động cơ tạo hình ảnh động Animation (`animation_engine.py`)**:
+  - **Công nghệ**: Động cơ Cyber Cinemagraph Animation Engine (Pillow + NumPy + ImageIO) xử lý cục bộ 100% không phụ thuộc mạng, hoàn tất 1 ảnh động chỉ trong 8-10 giây.
+  - **Hiệu ứng độc quyền Cyber Ninja**:
+    1. **Crimson Sword Plasma Pulse**: Nhịp thở kiếm quang đỏ tuần hoàn dao động theo hàm `sin(2*pi*t)`.
+    2. **Cyber Neon Rain**: Các vệt mưa laser chéo phản chiếu ánh sáng neon rơi lấp lánh trong màn đêm.
+    3. **Drifting Sakura & Embers**: Đốm sáng tro tàn và cánh hoa anh đào số lơ lửng, nhấp nháy chuyển động.
+    4. **Ken Burns 2.5D Parallax Zoom**: Thu phóng chiều sâu điện ảnh mượt mà tạo cảm giác 3D.
+  - **Định dạng tối ưu**: Looping GIF (<15MB, tự động phát vòng lặp vĩnh viễn trên X.com) và MP4.
+  - **Lịch trình đăng bài**: Canh giờ tự động **mỗi ~1h25 (85 phút = 1.42 giờ)** đăng 1 bài, tự động luân phiên ngẫu nhiên giữa Ảnh động GIF và Bộ ảnh tĩnh 4K.
+
+- **Các Skill & Repo hỗ trợ mở rộng Animation / Video**:
+  - **Skill `gemini-omni-flash-api`**: Tích hợp sẵn trong plugin Gemini API, cho phép dùng mô hình `gemini-omni-1.2-flash` để sinh video 3s-10s từ prompt hoặc từ ảnh bắt đầu (`--first-frame`).
+  - **Skill `gemini-api-cli`**: Gọi Gemini CLI tạo video, ảnh, audio trực tiếp từ terminal.
+  - **Repo [guoyww/AnimateDiff](https://github.com/guoyww/AnimateDiff)**: Dự án mã nguồn mở hàng đầu tạo animation/GIF chuyển động mượt mà từ Stable Diffusion.
+  - **Repo [deforum-art/deforum-stable-diffusion](https://github.com/deforum-art/deforum-stable-diffusion)**: Công cụ tạo hoạt cảnh zoom 2D/3D camera lượn quanh kiếm khách Cyberpunk.
+
 ---
 
 ## 3. Kiến Trúc "Song Kiếm Hợp Bích" (Laptop + Tablet Sync)

@@ -65,23 +65,28 @@ COMMAND_GROUPS = [
     },
     {
         "group_id": "wallpaper_scheduler",
-        "title": "2. ĐỔI HÌNH NỀN DESKTOP & CANH GIỜ TỰ ĐỘNG (2.5 GIỜ)",
-        "keywords": ["wallpaper", "schedule", "hinhnen", "bg", "background", "silent", "loop"],
+        "title": "2. ĐỔI HÌNH NỀN DESKTOP & CANH GIỜ TỰ ĐỘNG (~1H25 / 85 PHÚT)",
+        "keywords": ["wallpaper", "schedule", "hinhnen", "bg", "background", "silent", "loop", "animation"],
         "color": GREEN,
         "commands": [
             {
-                "cmd": "python x_poster.py --set-wallpaper-id <1-5>",
-                "desc": "Đổi ngay hình nền Windows sang ảnh bài 1-5 mà KHÔNG đăng bài (ví dụ: --set-wallpaper-id 1)",
+                "cmd": "python x_poster.py --set-wallpaper-id <1-6>",
+                "desc": "Đổi ngay hình nền Windows sang ảnh bài 1-6 mà KHÔNG đăng bài (ví dụ: --set-wallpaper-id 1)",
                 "scope": "Laptop"
             },
             {
                 "cmd": "python run_daily_all.py --schedule",
-                "desc": "Khởi chạy vòng lặp canh giờ (mỗi 2.5 giờ đăng bài + đổi hình nền) hiển thị log console",
+                "desc": "Khởi chạy vòng lặp canh giờ (mỗi ~1h25 đăng bài + đổi hình nền) hiển thị log console",
                 "scope": "Laptop"
             },
             {
-                "cmd": "python x_poster.py --schedule --interval-hours 2.5",
-                "desc": "Chạy lịch đăng bài với khoảng thời gian tùy chỉnh (ví dụ: 1.5 hoặc 3 giờ)",
+                "cmd": "python x_poster.py --schedule --interval-hours 1.42",
+                "desc": "Chạy lịch đăng bài tự động canh giờ mỗi ~1h25 (85 phút), tự động luân phiên Ảnh động và Ảnh 4K",
+                "scope": "Laptop"
+            },
+            {
+                "cmd": "python x_poster.py --post-id 1 --animation",
+                "desc": "Đăng bài kèm hình ảnh động Animation (Looping Cinemagraph GIF) lập tức",
                 "scope": "Laptop"
             },
             {
@@ -98,18 +103,23 @@ COMMAND_GROUPS = [
     },
     {
         "group_id": "image_generator",
-        "title": "3. SINH ẢNH & STATUS THƠ AI ĐỘC BẢN (Pollinations + Gemini + RapidFuzz)",
-        "keywords": ["image", "anh", "generate", "flux", "pollinations", "generator", "ai", "caption", "tho", "status"],
+        "title": "3. SINH ẢNH, ANIMATION & STATUS THƠ AI (Pollinations + 4K + Animation Engine)",
+        "keywords": ["image", "anh", "generate", "flux", "pollinations", "generator", "ai", "caption", "tho", "status", "animation", "gif"],
         "color": RED,
         "commands": [
             {
                 "cmd": "python daily_cyber_generator.py",
-                "desc": "Tạo trọn bộ 5-6 ảnh Cyber Ninja / Samurai theo 6 chủ đề cốt lõi và xuất file thơ tiếng Việt",
+                "desc": "Tạo trọn bộ 6 ảnh Cyber Ninja / Samurai 16:9 Widescreen (100% có kiếm) kèm status độc bản",
                 "scope": "Laptop"
             },
             {
                 "cmd": "python upscaler_engine.py",
-                "desc": "Tự động AI Super-Resolution nâng ảnh lên chuẩn 4K Ultra HD (3072x3072) sắc nét bằng Real-ESRGAN Vulkan",
+                "desc": "Tự động AI Super-Resolution nâng ảnh lên chuẩn True 4K 16:9 (4096x2300) bằng Real-ESRGAN Vulkan",
+                "scope": "Laptop"
+            },
+            {
+                "cmd": "python animation_engine.py",
+                "desc": "Tự động tạo hình ảnh động Animation (Looping GIF) với kiếm quang đỏ nhấp nháy, mưa neon và zoom 2.5D",
                 "scope": "Laptop"
             },
             {

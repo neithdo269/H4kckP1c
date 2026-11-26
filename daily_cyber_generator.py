@@ -265,6 +265,21 @@ def generate_daily_batch(force_regenerate: bool = True):
             archive_paths.append(str(archive_main.resolve()))
         if archive_extra.exists():
             archive_paths.append(str(archive_extra.resolve()))
+
+        # 3. Tự động tạo ảnh động Animation (Looping Cinemagraph GIF) cho bài đăng
+        anim_filename = f"cyber_ninja_{theme_id:02d}_animated.gif"
+        dest_anim = BASE_DIR / anim_filename
+        archive_anim = OUTPUT_DIR / f"{theme_name}_{anim_filename}"
+        if dest_main.exists() and (force_regenerate or not dest_anim.exists()):
+            try:
+                from animation_engine import create_cyber_animation
+                print(f"    [3/3] Đang tạo ảnh động Animation (Looping GIF): {anim_filename}...")
+                create_cyber_animation(dest_main, dest_anim)
+                if dest_anim.exists():
+                    import shutil
+                    shutil.copy2(dest_anim, archive_anim)
+            except Exception as e_anim:
+                print(f"    [!] Bỏ qua tạo animation: {e_anim}")
         
         daily_posts.append({
             "id": theme_id,
@@ -272,7 +287,11 @@ def generate_daily_batch(force_regenerate: bool = True):
             "theme_title": theme_title,
             "image_path": str(dest_main.resolve()),
             "image_paths": image_paths,
+            "animation_path": str(dest_anim.resolve()) if dest_anim.exists() else None,
             "archive_paths": archive_paths,
+            "caption": caption,
+            "created_at": datetime.now().isoformat()
+        })
             "caption": caption,
             "created_at": datetime.now().isoformat()
         })
