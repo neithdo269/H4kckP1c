@@ -87,7 +87,9 @@ def upscale_image_4k(input_path: Path, output_path: Path = None, scale: int = 4,
         return False
 
 if __name__ == "__main__":
-    test_img = BASE_DIR / "cyber_ninja_01.jpg"
+    test_img = BASE_DIR / "images" / "cyber_ninja_01.jpg"
+    if not test_img.exists():
+        test_img = BASE_DIR / "cyber_ninja_01.jpg"
     if test_img.exists():
         print(f"[*] Đang chạy thử nghiệm 4K Super-Resolution trên: {test_img.name}...")
         upscale_image_4k(test_img, scale=4)

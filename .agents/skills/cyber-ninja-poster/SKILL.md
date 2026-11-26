@@ -41,7 +41,12 @@ Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh ki
   - Cơ chế Waterfall: `flux` (chính) ➔ `flux-realism` ➔ `flux-3d` ➔ `flux-anime` ➔ `default`.
   - IP Pacing: Giãn cách tối thiểu 45 giây/ảnh để tuân thủ hạn mức IP miễn phí (tránh HTTP 402 `FREE_LIMIT`).
   - Batch 1 ngày: Tự động sinh 5-6 bài (mỗi bài gồm 2 ảnh: Cảnh chính + Ảnh góc nhìn suy tưởng, cả 2 đều có kiếm).
-  - Lưu trữ: `daily_archive/YYYY_MM_DD/` và tự động backup lên Google Drive thư mục **`c1DKck4h`**.
+  - Quy hoạch thư mục gọn gàng (Clean Directory Architecture):
+    * Ảnh hoạt động hiện tại & animation GIF: `images/` (`cyber_ninja_XX.jpg`, `cyber_ninja_XX_animated.gif`).
+    * Tài nguyên tĩnh & hình nền phụ: `images/assets/`.
+    * Ảnh gỡ lỗi và kiểm thử: `test_output/`.
+    * Lưu trữ lịch sử theo ngày: `daily_archive/YYYY_MM_DD/` và tự động backup lên Google Drive thư mục **`c1DKck4h`**.
+    * Thư mục gốc `d:\2. H4kckP1c` luôn giữ sạch sẽ tuyệt đối, không có file ảnh lẻ.
 
 - **Động cơ sinh status thơ độc bản 100% không trùng lặp (`caption_engine.py`)**:
   - **Tầng 1 (Gemini AI)**: Tự động dùng `GEMINI_API_KEY` (đã có sẵn trong file `.env`) để viết thơ/status độc bản mỗi ngày theo tâm trạng thực tế qua mô hình `gemini-3.5-flash-lite`.

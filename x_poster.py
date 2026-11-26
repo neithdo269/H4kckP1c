@@ -11,6 +11,8 @@ DAILY_POSTS_FILE = BASE_DIR / "daily_posts.json"
 SESSION_FILE = BASE_DIR / "x_session.json"
 STATE_FILE = BASE_DIR / "daily_state.json"
 ENV_FILE = BASE_DIR / ".env"
+IMAGES_DIR = BASE_DIR / "images"
+IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 
 # Mặc định: Mỗi ~1 giờ 25 phút đăng 1 bài (85 phút = 1.42 giờ) và tự động đổi hình nền Desktop Windows
 DEFAULT_INTERVAL_HOURS = 1.42
@@ -694,14 +696,16 @@ def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_
 
                 # Quyết định ngẫu nhiên: ~50% đăng hình ảnh động Animation (Looping GIF), ~50% đăng ảnh tĩnh 4K 16:9
                 anim_path = item.get("animation_path")
-                if not anim_path:
-                    cand_gif = BASE_DIR / f"cyber_ninja_{pid:02d}_animated.gif"
+                if not anim_path or not Path(anim_path).exists():
+                    cand_gif = IMAGES_DIR / f"cyber_ninja_{pid:02d}_animated.gif"
+                    if not cand_gif.exists():
+                        cand_gif = BASE_DIR / f"cyber_ninja_{pid:02d}_animated.gif"
                     if cand_gif.exists():
                         anim_path = str(cand_gif.resolve())
                     elif item.get("image_path") and Path(item["image_path"]).exists():
                         try:
                             from animation_engine import create_cyber_animation
-                            gen_gif = BASE_DIR / f"cyber_ninja_{pid:02d}_animated.gif"
+                            gen_gif = IMAGES_DIR / f"cyber_ninja_{pid:02d}_animated.gif"
                             create_cyber_animation(item["image_path"], gen_gif)
                             if gen_gif.exists():
                                 anim_path = str(gen_gif.resolve())
@@ -838,11 +842,14 @@ def main():
         
         # Nếu chỉ định cờ --animation, tìm hoặc tạo hình ảnh động Animation (GIF)
         if getattr(args, "animation", False):
-            anim = item.get("animation_path") or (BASE_DIR / f"cyber_ninja_{item['id']:02d}_animated.gif")
+            anim = item.get("animation_path") or (IMAGES_DIR / f"cyber_ninja_{item['id']:02d}_animated.gif")
+            if not Path(anim).exists():
+                anim = BASE_DIR / f"cyber_ninja_{item['id']:02d}_animated.gif"
             if not Path(anim).exists() and item.get("image_path") and Path(item["image_path"]).exists():
                 try:
                     from animation_engine import create_cyber_animation
-                    create_cyber_animation(item["image_path"], anim)
+                    create_cyber_animation(item["image_path"], IMAGES_DIR / f"cyber_ninja_{item['id']:02d}_animated.gif")
+                    anim = IMAGES_DIR / f"cyber_ninja_{item['id']:02d}_animated.gif"
                 except Exception:
                     pass
             if Path(anim).exists():

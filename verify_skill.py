@@ -65,7 +65,9 @@ checks.append(("3. Các file mã nguồn vận hành", status, "Đầy đủ 6/6
 # 4. Kiểm tra Win32 Wallpaper API
 try:
     from x_poster import set_windows_wallpaper
-    test_img = BASE_DIR / "cyber_ninja_01.jpg"
+    test_img = BASE_DIR / "images" / "cyber_ninja_01.jpg"
+    if not test_img.exists():
+        test_img = BASE_DIR / "cyber_ninja_01.jpg"
     if test_img.exists():
         ok = set_windows_wallpaper(test_img)
         status = "PASS" if ok else "FAIL"

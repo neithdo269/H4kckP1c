@@ -8,7 +8,9 @@ from playwright.sync_api import sync_playwright
 BASE_DIR = Path(__file__).parent.resolve()
 OPERA_PATH = r"C:\Users\Do Cong Minh Thien\AppData\Local\Programs\Opera GX\opera.exe"
 GDRIVE_CMD = r"C:\Users\Do Cong Minh Thien\.gemini\antigravity\bin\gdrive.cmd"
-TARGET_IMG = BASE_DIR / "cyber_wudang_sword_tea.jpg"
+TARGET_IMG = BASE_DIR / "images" / "cyber_ninja_01.jpg"
+if not TARGET_IMG.exists():
+    TARGET_IMG = BASE_DIR / "images" / "assets" / "cyber_wudang_sword_tea.jpg"
 if not TARGET_IMG.exists():
     TARGET_IMG = BASE_DIR / "cyber_ninja_01.jpg"
 

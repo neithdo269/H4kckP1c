@@ -153,6 +153,8 @@ def create_cyber_animation(
     return output_path
 
 if __name__ == "__main__":
-    test_img = BASE_DIR / "cyber_ninja_01.jpg"
+    test_img = BASE_DIR / "images" / "cyber_ninja_01.jpg"
+    if not test_img.exists():
+        test_img = BASE_DIR / "cyber_ninja_01.jpg"
     if test_img.exists():
         create_cyber_animation(test_img)

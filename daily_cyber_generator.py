@@ -12,6 +12,8 @@ from pathlib import Path
 
 # Cấu hình thư mục
 BASE_DIR = Path(__file__).parent.resolve()
+IMAGES_DIR = BASE_DIR / "images"
+IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR = BASE_DIR / "daily_archive" / datetime.now().strftime("%Y_%m_%d")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -197,12 +199,12 @@ def generate_daily_batch(force_regenerate: bool = True):
         
         # Đường dẫn file ảnh 1 (Cảnh chính)
         filename_main = f"cyber_ninja_{theme_id:02d}.jpg"
-        dest_main = BASE_DIR / filename_main
+        dest_main = IMAGES_DIR / filename_main
         archive_main = OUTPUT_DIR / f"{theme_name}_{filename_main}"
         
         # Đường dẫn file ảnh 2 (Ảnh suy tưởng tưởng tượng thêm)
         filename_extra = f"cyber_ninja_{theme_id:02d}_extra.jpg"
-        dest_extra = BASE_DIR / filename_extra
+        dest_extra = IMAGES_DIR / filename_extra
         archive_extra = OUTPUT_DIR / f"{theme_name}_{filename_extra}"
         
         print(f"\n[+] Đang xử lý #{theme_id}: {theme_title}...")
@@ -268,7 +270,7 @@ def generate_daily_batch(force_regenerate: bool = True):
 
         # 3. Tự động tạo ảnh động Animation (Looping Cinemagraph GIF) cho bài đăng
         anim_filename = f"cyber_ninja_{theme_id:02d}_animated.gif"
-        dest_anim = BASE_DIR / anim_filename
+        dest_anim = IMAGES_DIR / anim_filename
         archive_anim = OUTPUT_DIR / f"{theme_name}_{anim_filename}"
         if dest_main.exists() and (force_regenerate or not dest_anim.exists()):
             try:

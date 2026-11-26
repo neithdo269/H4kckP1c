@@ -20,7 +20,12 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
 - **Model Waterfall**: `flux` (Primary) -> `flux-realism` -> `flux-3d` -> `flux-anime` -> `default`.
 - **Rate Limit Pacing**: 45-second spacing per image to strictly comply with free IP tier.
 - **Resolution & Aspect Ratio**: Chuẩn **16:9 Widescreen** (`1366x768` tối ưu cho laptop ASUS GL552VX, và các laptop `1920x1080` Full HD), không watermark (`nologo=true`).
-- **Archive Path**: `daily_archive/YYYY_MM_DD/`.
+- **Clean Directory Architecture (Quy hoạch thư mục gọn gàng)**:
+  - Ảnh hoạt động hiện tại & ảnh động: `images/` (`cyber_ninja_XX.jpg`, `cyber_ninja_XX_animated.gif`).
+  - Hình nền phụ & tài nguyên tĩnh: `images/assets/`.
+  - Ảnh gỡ lỗi & kiểm thử: `test_output/`.
+  - Kho lưu trữ lịch sử theo ngày: `daily_archive/YYYY_MM_DD/`.
+  - Tuyệt đối không lưu file ảnh lẻ trực tiếp ở thư mục gốc `d:\2. H4kckP1c`.
 - **Daily Fresh Batch**: Bắt buộc tạo mới 100% ảnh cho ngày hôm nay qua AI Pollinations; tuyệt đối không tái sử dụng ảnh tĩnh của ngày cũ.
 - **Continuous Rotation**: Khi đăng hết chu kỳ 5-6 chủ đề (hoặc sang ngày mới), hệ thống tự động sinh đợt ảnh mới toanh và xoay vòng lại từ Bài #1.
 - **Stale Batch Auto-Heal**: Nếu `daily_posts.json` chứa ảnh từ ngày cũ, scheduler tự động nhận diện và gọi `generate_daily_batch(force_regenerate=True)` trước khi đăng.

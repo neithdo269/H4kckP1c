@@ -113,7 +113,9 @@ def check_login_status() -> bool:
         return False
 
 if __name__ == "__main__":
-    target_img = BASE_DIR / "cyber_wudang_sword_tea.jpg"
+    target_img = BASE_DIR / "images" / "cyber_ninja_01.jpg"
+    if not target_img.exists():
+        target_img = BASE_DIR / "images" / "assets" / "cyber_wudang_sword_tea.jpg"
     if not target_img.exists():
         target_img = BASE_DIR / "cyber_ninja_01.jpg"
 
