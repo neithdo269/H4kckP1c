@@ -206,6 +206,13 @@ def generate_daily_batch(force_regenerate: bool = True):
             print(f"    [1/2] Đang tạo ảnh cảnh chính mới: {filename_main}...")
             ok_main = generate_image_free_multimodel(prompt_main, archive_main)
             if ok_main:
+                # Tự động AI Super-Resolution nâng lên chuẩn 4K sắc nét bằng Real-ESRGAN
+                try:
+                    from upscaler_engine import upscale_image_4k
+                    upscale_image_4k(archive_main, scale=4)
+                except Exception as e:
+                    print(f"    [!] Bỏ qua upscale 4K: {e}")
+
                 with open(archive_main, "rb") as s, open(dest_main, "wb") as d:
                     d.write(s.read())
                 print(f"    -> Đã lưu ảnh chính mới: {filename_main}")
@@ -224,6 +231,13 @@ def generate_daily_batch(force_regenerate: bool = True):
             print(f"    [2/2] Đang tưởng tượng thêm ảnh suy tưởng mới: {filename_extra}...")
             ok_extra = generate_image_free_multimodel(prompt_extra, archive_extra)
             if ok_extra:
+                # Tự động AI Super-Resolution nâng lên chuẩn 4K sắc nét bằng Real-ESRGAN
+                try:
+                    from upscaler_engine import upscale_image_4k
+                    upscale_image_4k(archive_extra, scale=4)
+                except Exception as e:
+                    print(f"    [!] Bỏ qua upscale 4K: {e}")
+
                 with open(archive_extra, "rb") as s, open(dest_extra, "wb") as d:
                     d.write(s.read())
                 print(f"    -> Đã lưu ảnh suy tưởng mới: {filename_extra}")

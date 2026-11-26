@@ -384,15 +384,25 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
 
             time.sleep(2)  # Chờ UI ổn định nhãn phát hiện AI
 
-            # 3. Gửi bài đăng: Ưu tiên phím tắt Control+Enter (chuẩn vĩnh viễn của Twitter), nút bấm làm dự phòng
+            # 3. Gửi bài đăng: Tránh click đúp gây trùng bài (Duplicate Post Prevention)
             posted = False
             print("[*] Đang kích hoạt gửi bài đăng...")
-            for attempt in range(4):
-                if upload_status["posted"]:
-                    posted = True
-                    break
+            
+            # Ưu tiên tìm nút Đăng chính xác và click một lần duy nhất
+            clicked = False
+            for b_sel in BUTTON_SELECTORS:
+                try:
+                    loc = page.locator(b_sel).first
+                    if loc.is_visible(timeout=1000) and loc.is_enabled(timeout=1000):
+                        loc.click(force=True, timeout=3000)
+                        clicked = True
+                        print("[+] Đã click nút Đăng. Đang chờ X xác nhận đăng bài...")
+                        break
+                except Exception:
+                    pass
 
-                # 3a. Thử bấm tổ hợp phím Control+Enter (thông qua locator để tránh DOM detachment)
+            # Nếu không click được bằng chuột, dùng phím tắt Control+Enter
+            if not clicked:
                 try:
                     for e_sel in EDITOR_SELECTORS:
                         try:
@@ -400,56 +410,44 @@ def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera
                             if loc.is_visible(timeout=500):
                                 loc.focus(timeout=1000)
                                 page.keyboard.press("Control+Enter")
+                                clicked = True
+                                print("[+] Đã gửi lệnh bằng phím tắt Control+Enter. Đang chờ X xác nhận...")
                                 break
                         except Exception:
                             pass
                 except Exception:
                     pass
 
-                # Chờ xác nhận sau khi bấm phím (tối đa 5s)
-                for _ in range(5):
-                    time.sleep(1)
-                    if upload_status["posted"]:
+            # Chờ xác nhận hoàn tất (tối đa 20 giây để xử lý ảnh & mạng, tránh submit đúp)
+            for wait_sec in range(20):
+                time.sleep(1)
+                if upload_status["posted"]:
+                    posted = True
+                    break
+                # Nếu modal soạn thảo đã biến mất hoàn toàn, bài viết đã được gửi đi thành công
+                try:
+                    ed = find_first_element(EDITOR_SELECTORS, timeout_sec=1)
+                    if not ed:
                         posted = True
                         break
-                    # Nếu modal soạn thảo đã đóng, bài viết đã được gửi đi thành công
+                except Exception:
+                    pass
+
+            # Nếu sau 20s mà khung soạn thảo vẫn còn và chưa đăng, thử lại lần cuối duy nhất
+            if not posted:
+                ed = find_first_element(EDITOR_SELECTORS, timeout_sec=2)
+                if ed:
+                    print("[!] Chưa nhận được phản hồi sau 20s, thử nhấn phím tắt Control+Enter lần cuối...")
                     try:
-                        ed = find_first_element(EDITOR_SELECTORS, timeout_sec=1)
-                        if not ed:
-                            posted = True
-                            break
+                        ed.focus()
+                        page.keyboard.press("Control+Enter")
+                        for _ in range(10):
+                            time.sleep(1)
+                            if upload_status["posted"] or not find_first_element(EDITOR_SELECTORS, timeout_sec=1):
+                                posted = True
+                                break
                     except Exception:
                         pass
-
-                if posted:
-                    break
-
-                # 3b. Fallback: click chuột trực tiếp vào nút Đăng (an toàn tuyệt đối trước DOM detachment)
-                for b_sel in BUTTON_SELECTORS:
-                    try:
-                        loc = page.locator(b_sel).first
-                        if loc.is_visible(timeout=1000) and loc.is_enabled(timeout=1000):
-                            loc.click(force=True, timeout=3000)
-                            break
-                    except Exception:
-                        pass
-
-                # Chờ xác nhận sau khi click chuột (tối đa 5s)
-                for _ in range(5):
-                    time.sleep(1)
-                    if upload_status["posted"]:
-                        posted = True
-                        break
-                    try:
-                        ed = find_first_element(EDITOR_SELECTORS, timeout_sec=1)
-                        if not ed:
-                            posted = True
-                            break
-                    except Exception:
-                        pass
-
-                if posted:
-                    break
 
             # Kiểm tra thêm nếu modal soạn thảo đã đóng
             if not posted and not find_first_element(EDITOR_SELECTORS, timeout_sec=2):
@@ -727,8 +725,12 @@ def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_
                     print(f"[-] Đăng bài #{pid} chưa thành công (lần thử {fail_count}/3)...")
                     if fail_count >= 3:
                         print(f"[!] Đã thử 3 lần không thành công do Twitter thay đổi hoặc lỗi mạng.")
-                        print(f"[*] Vẫn cập nhật hình nền Laptop & Tablet và tiếp tục chu kỳ {interval_hours} giờ tiếp theo.")
+                        print(f"[*] Đánh dấu hoàn thành bài #{pid} để tránh đăng trùng lặp, cập nhật hình nền và tiếp tục chu kỳ {interval_hours} giờ.")
                         set_windows_wallpaper(item.get("image_path") or post_images[0])
+                        if "posted_ids" not in state:
+                            state["posted_ids"] = []
+                        if pid not in state["posted_ids"]:
+                            state["posted_ids"].append(pid)
                         state["last_post_time"] = time.time()
                         state["last_post_datetime"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                         save_daily_state(state)

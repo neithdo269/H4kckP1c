@@ -108,6 +108,11 @@ COMMAND_GROUPS = [
                 "scope": "Laptop"
             },
             {
+                "cmd": "python upscaler_engine.py",
+                "desc": "Tự động AI Super-Resolution nâng ảnh lên chuẩn 4K Ultra HD (3072x3072) sắc nét bằng Real-ESRGAN Vulkan",
+                "scope": "Laptop"
+            },
+            {
                 "cmd": "python caption_engine.py",
                 "desc": "Kiểm tra động cơ sinh status thơ độc bản 100% không trùng lặp (Gemini AI + RapidFuzz)",
                 "scope": "Laptop"

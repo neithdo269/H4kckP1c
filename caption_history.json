@@ -1,6 +1,6 @@
 {
   "version": 1.0,
-  "total_generated": 25,
+  "total_generated": 49,
   "history": [
     {
       "theme_id": 1,
@@ -151,6 +151,150 @@
       "theme": "tra",
       "caption": "Mưa neon quất rát lớp giáp Ô Kim, gác kiếm ngồi ôm chén gốm mộc. Vị trà Võ Đang chậm thấm vào tủy, lấy nhu hòa tan cái buốt giá của thành phố sắt. \n#CyberNinja #TràĐạo #Wudang",
       "created_at": "2026-11-24 01:39:12"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Giáp đen hòa đêm tối, hớp cạn vị trà thiêng gột sạch băng tần nhiễu nhương. Kiếm tâm vô ảnh, mặc kệ bão mạng cuồng quay. #CyberNinja #TraDa #DaoGia",
+      "created_at": "2026-11-24 18:58:59"
+    },
+    {
+      "theme_id": 2,
+      "theme": "coffee",
+      "caption": "Giáp Ô Kim thấm lạnh mưa ma trận, ta tựa trường kiếm Võ Đang vào góc bàn mộc. Nhấm ngụm đen không đường, vị đắng xuyên thấu mạch dữ liệu, giữ vững một cõi kiêu hãnh đơn độc.\n#CyberNinja #Coffee #CyberPunk",
+      "created_at": "2026-11-24 19:00:46"
+    },
+    {
+      "theme_id": 3,
+      "theme": "kiem",
+      "caption": "Sương ma trận phủ mờ giáp đen, ta đặt lưỡi plasma đỏ tựa góc bàn mộc. Nâng chén gốm thô trôi hết bụi trần, lấy vô vi chém đứt mọi nhiễu nhương. \n#CyberNinja #VoDang #DaoGia #RedTheme",
+      "created_at": "2026-11-24 19:04:58"
+    },
+    {
+      "theme_id": 4,
+      "theme": "kiem_samurai",
+      "caption": "Giáp đen khép kín, một ngụm lục trà thanh tẩy sạch băng tần bẩn thỉu. Katana đỏ rực ngưng đọng trong vô thức, khắc sâu lời thề cũ giữa bão dữ liệu. \n\n#CyberNinja #Bushido",
+      "created_at": "2026-11-24 19:08:21"
+    },
+    {
+      "theme_id": 5,
+      "theme": "bat_quai",
+      "caption": "Đồ hình Bát Quái đỏ rực xoay vần dưới chân, hào âm hào dương hòa vào luồng dữ liệu lượng tử.\nNhìn thấu lẽ tương sinh tương khắc để thong dong dạo bước giữa vạn dặm công nghệ biến ảo.\n#BaguaMatrix #YinYang #SacredGeometry #CyberpunkMystic #TamTrang",
+      "created_at": "2026-11-24 19:10:10"
+    },
+    {
+      "theme_id": 6,
+      "theme": "ninja",
+      "caption": "Nước ấm reo mờ ảo giữa màn mưa, giáp dạ quang chìm khuất chốn bồng lai vô định. Một đường kiếm khí cắt đứt băng tần dữ liệu, ta độc hành giữa hư không. \n#CyberNinja #Cyber #RedTheme",
+      "created_at": "2026-11-24 19:12:02"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Hơi ấm tách trà tỏa lan giữa màn đêm cyber lạnh buốt, tâm bất biến giữa ngàn biến động.\nĐạo không ở đâu xa, đạo nằm ngay trong từng hơi thở sâu lắng giữa chén trà đêm.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+      "created_at": "2026-11-25 00:00:12"
+    },
+    {
+      "theme_id": 2,
+      "theme": "coffee",
+      "caption": "Gió neon quất rát giáp dạ hành, ta lật vành nón tì thanh đạo thẳng vào mép gỗ mục. Ngụm đen không đường siết chặt cổ họng vô cảm, đắng ngắt bóng hình kẻ độc hành. \n#CyberNinja #Coffee #ĐạoGia",
+      "created_at": "2026-11-25 00:01:58"
+    },
+    {
+      "theme_id": 3,
+      "theme": "kiem",
+      "caption": "Thanh kiếm thẳng tắp ngân vang âm thanh thanh thoát, chân khí đỏ cuộn tròn quanh lưỡi thép.\nThân như nhạn lướt sóng, kiếm như rồng lượn mây, biến ảo khôn lường giữa biển lửa neon.\n#WudangJian #CyberDaoist #MartialArts #RedAesthetic #TamTrang",
+      "created_at": "2026-11-25 00:04:50"
+    },
+    {
+      "theme_id": 4,
+      "theme": "kiem_samurai",
+      "caption": "Khẽ chạm vào chuôi kiếm gia truyền, nghe dòng máu danh dự cuộn trào trong huyết quản.\nVõ sĩ đạo không nằm ở việc sống hay chết, mà ở danh dự khắc sâu trong từng nhát chém.\n#JapaneseBlade #NeoTokyo #SamuraiSoul #RedAesthetic",
+      "created_at": "2026-11-25 00:06:51"
+    },
+    {
+      "theme_id": 5,
+      "theme": "bat_quai",
+      "caption": "Chén gốm thô đọng chút trăng tàn, thanh kiếm Võ Đang tựa bàn gỗ mục, nhìn thấu nhị phân vô thường.\n#CyberNinja #BátQuái #DaoGia",
+      "created_at": "2026-11-25 00:09:24"
+    },
+    {
+      "theme_id": 6,
+      "theme": "ninja",
+      "caption": "Ngụm trà đắng gột sạch tệp rác hư ảo, kiếm tâm vô nhiễm giữa dòng mã độc. Ta cất bước đạp mây, phi tiêu đỏ rực xé toạc màn đêm. #CyberNinja #Cyber #RedTheme #Ninja",
+      "created_at": "2026-11-25 00:11:08"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Bàn gỗ mộc ướt đẫm hơi nước, chén trà đỏ thẫm tỏa hương thơm thanh khiết của thảo mộc cổ xưa.\nVạn vật tuần hoàn theo lẽ tự nhiên, vội vã chỉ làm đục đi bản tính sơ khai của kiếm đạo.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+      "created_at": "2026-11-25 15:03:38"
+    },
+    {
+      "theme_id": 2,
+      "theme": "coffee",
+      "caption": "Cầm trên tay ly cà phê bốc khói, kiếm khách tựa lưng vào bức tường gạch loang lổ vết số.\nChẳng cần đường sữa để xoa dịu thực tại, kiếm khách chấp nhận sự trần trụi của số phận.\n#CoffeeTime #CyberSamurai #NightRain #NeonRed #TrietLy",
+      "created_at": "2026-11-25 15:05:35"
+    },
+    {
+      "theme_id": 3,
+      "theme": "kiem",
+      "caption": "Vị đắng đầu lưỡi thấm dần vào cốt tủy, hóa thành ngọn hỏa diễm thuần khiết tĩnh lặng sâu thẳm. Lưỡi kiếm plasma đỏ rực chém đứt u mê, đọng lại vị ngọt hoài niệm cuối trời mưa. #CyberNinja #VoDang #RedNeon",
+      "created_at": "2026-11-25 15:08:10"
+    },
+    {
+      "theme_id": 4,
+      "theme": "kiem_samurai",
+      "caption": "Nước sôi reo mảnh hồn sắt nguội, mưa rả rích trôi mấy tầng mã độc. Lưỡi katana đỏ rực thề cùng hoa sakura ảo ảnh giữ trọn đạo nghĩa nghìn đời. \n#CyberNinja #Bushido #RedTheme #Katana",
+      "created_at": "2026-11-25 15:09:58"
+    },
+    {
+      "theme_id": 5,
+      "theme": "bat_quai",
+      "caption": "Giọt độc nhị phân đọng ở đầu môi chát đắng, đoạn trường mới thấu vị ngọt Thái Cực luân hồi. Đen tuyền giáp sắt, ta đứng trên đỉnh ma trận ngắm hư vô.\n#CyberNinja #BátQuái #DaoGia",
+      "created_at": "2026-11-25 15:11:46"
+    },
+    {
+      "theme_id": 6,
+      "theme": "ninja",
+      "caption": "Mưa rả rích rây hạt trên ngói điện, tiếng nước sôi reo tí tách pha loãng dòng dữ liệu chảy xiết. Áo giáp đen viền đỏ hòa vào bóng đêm, ta mài phi tiêu năng lượng chờ trăng rụng. #CyberNinja #CyberShinobi #Matrix",
+      "created_at": "2026-11-25 15:13:32"
+    },
+    {
+      "theme_id": 1,
+      "theme": "tra",
+      "caption": "Mưa neon gầm rú ngoài vách kính; gươm báu Võ Đang tựa lạnh lùng góc bàn mộc. Nâng chén gốm thô, thu hết bão giông nhân gian vào vị đắng tĩnh lặng. \n#CyberNinja #Trà #RedTheme #TamTrang",
+      "created_at": "2026-11-26 09:26:44"
+    },
+    {
+      "theme_id": 2,
+      "theme": "coffee",
+      "caption": "Đêm neon rỉ máu, giọt đen đặc sánh vắt kiệt tâm can. Đầu lưỡi tê dại vị sắt, hậu vị thâm trầm tựa kiếm khí xuất vỏ. \n\n#CyberNinja #CàPhêĐắng #Cyberpunk",
+      "created_at": "2026-11-26 09:29:23"
+    },
+    {
+      "theme_id": 3,
+      "theme": "kiem",
+      "caption": "Mưa rũ mái ngói ảo, tiếng nước réo hầm hập pha loãng sát khí. Gươm plasma đỏ thuần tịnh ngậm chặt hư vô, an nhiên giữa bão dữ.\n#CyberNinja #VõĐang #Cyberpunk",
+      "created_at": "2026-11-26 09:31:07"
+    },
+    {
+      "theme_id": 4,
+      "theme": "kiem_samurai",
+      "caption": "Khói trà ấm lượn lờ tan vào mưa neon băng giá; vỏ giáp đen thẫm khóc ròng khúc dạ khúc Bushido. Lưỡi kiếm chu sa thề khắc tận xương tủy! \n#CyberNinja #Bushido #RedTheme",
+      "created_at": "2026-11-26 09:32:57"
+    },
+    {
+      "theme_id": 5,
+      "theme": "bat_quai",
+      "caption": "Hào Âm đứt đoạn, Hào Dương liền mạch, vẽ nên bức tranh muôn màu của cõi thực và cõi ảo.\nDĩ bất biến ứng vạn biến, lấy quy luật muôn đời của vũ trụ làm kim chỉ nam soi đường.\n#Taoism #QuantumDao #RedMatrix #ChiemNghiem",
+      "created_at": "2026-11-26 09:34:41"
+    },
+    {
+      "theme_id": 6,
+      "theme": "ninja",
+      "caption": "Treo mình giữa không trung trên sợi dây cáp nano phát sáng, ánh mắt đỏ sắc lẹm xuyên thủng màn đêm.\nTự do không phải là trốn chạy, mà là khả năng làm chủ bóng tối và kiểm soát vận mệnh của chính mình.\n#StealthMaster #RedEnergy #NightAssassin #VoSiDao",
+      "created_at": "2026-11-26 09:36:38"
     }
   ],
   "past_captions": [
@@ -178,6 +322,30 @@
     "Giữa bão dữ liệu ngập tràn, ngụm trà Võ Đang quét sạch tạp niệm. Kiếm tâm bất động, mặc kệ thế giới ảo sụp đổ trong mưa neon. #CyberNinja #TràĐạo #Zen",
     "Đêm neon buông xuống, gác lại kiếm phong, tĩnh tọa bên chén trà ấm chờ ánh bình minh.\nLấy tĩnh chế động, lấy nhu thắng cương — kiếm trong tay hay trà trên bàn đều quy về một mối.\n#TraThanh #Cyberpunk #KiemDao #TinhTam #DaoGiao #RedTheme",
     "Mưa neon rát mái, nước sôi reo hòa khúc gươm khuya. Nâng chén gốm thô, lấy tĩnh chế cương giữa dòng ma trận đỏ. \n#CyberNinja #TràĐạoVõĐang #NeonRain",
-    "Mưa neon quất rát lớp giáp Ô Kim, gác kiếm ngồi ôm chén gốm mộc. Vị trà Võ Đang chậm thấm vào tủy, lấy nhu hòa tan cái buốt giá của thành phố sắt. \n#CyberNinja #TràĐạo #Wudang"
+    "Mưa neon quất rát lớp giáp Ô Kim, gác kiếm ngồi ôm chén gốm mộc. Vị trà Võ Đang chậm thấm vào tủy, lấy nhu hòa tan cái buốt giá của thành phố sắt. \n#CyberNinja #TràĐạo #Wudang",
+    "Giáp đen hòa đêm tối, hớp cạn vị trà thiêng gột sạch băng tần nhiễu nhương. Kiếm tâm vô ảnh, mặc kệ bão mạng cuồng quay. #CyberNinja #TraDa #DaoGia",
+    "Giáp Ô Kim thấm lạnh mưa ma trận, ta tựa trường kiếm Võ Đang vào góc bàn mộc. Nhấm ngụm đen không đường, vị đắng xuyên thấu mạch dữ liệu, giữ vững một cõi kiêu hãnh đơn độc.\n#CyberNinja #Coffee #CyberPunk",
+    "Sương ma trận phủ mờ giáp đen, ta đặt lưỡi plasma đỏ tựa góc bàn mộc. Nâng chén gốm thô trôi hết bụi trần, lấy vô vi chém đứt mọi nhiễu nhương. \n#CyberNinja #VoDang #DaoGia #RedTheme",
+    "Giáp đen khép kín, một ngụm lục trà thanh tẩy sạch băng tần bẩn thỉu. Katana đỏ rực ngưng đọng trong vô thức, khắc sâu lời thề cũ giữa bão dữ liệu. \n\n#CyberNinja #Bushido",
+    "Đồ hình Bát Quái đỏ rực xoay vần dưới chân, hào âm hào dương hòa vào luồng dữ liệu lượng tử.\nNhìn thấu lẽ tương sinh tương khắc để thong dong dạo bước giữa vạn dặm công nghệ biến ảo.\n#BaguaMatrix #YinYang #SacredGeometry #CyberpunkMystic #TamTrang",
+    "Nước ấm reo mờ ảo giữa màn mưa, giáp dạ quang chìm khuất chốn bồng lai vô định. Một đường kiếm khí cắt đứt băng tần dữ liệu, ta độc hành giữa hư không. \n#CyberNinja #Cyber #RedTheme",
+    "Hơi ấm tách trà tỏa lan giữa màn đêm cyber lạnh buốt, tâm bất biến giữa ngàn biến động.\nĐạo không ở đâu xa, đạo nằm ngay trong từng hơi thở sâu lắng giữa chén trà đêm.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+    "Gió neon quất rát giáp dạ hành, ta lật vành nón tì thanh đạo thẳng vào mép gỗ mục. Ngụm đen không đường siết chặt cổ họng vô cảm, đắng ngắt bóng hình kẻ độc hành. \n#CyberNinja #Coffee #ĐạoGia",
+    "Thanh kiếm thẳng tắp ngân vang âm thanh thanh thoát, chân khí đỏ cuộn tròn quanh lưỡi thép.\nThân như nhạn lướt sóng, kiếm như rồng lượn mây, biến ảo khôn lường giữa biển lửa neon.\n#WudangJian #CyberDaoist #MartialArts #RedAesthetic #TamTrang",
+    "Khẽ chạm vào chuôi kiếm gia truyền, nghe dòng máu danh dự cuộn trào trong huyết quản.\nVõ sĩ đạo không nằm ở việc sống hay chết, mà ở danh dự khắc sâu trong từng nhát chém.\n#JapaneseBlade #NeoTokyo #SamuraiSoul #RedAesthetic",
+    "Chén gốm thô đọng chút trăng tàn, thanh kiếm Võ Đang tựa bàn gỗ mục, nhìn thấu nhị phân vô thường.\n#CyberNinja #BátQuái #DaoGia",
+    "Ngụm trà đắng gột sạch tệp rác hư ảo, kiếm tâm vô nhiễm giữa dòng mã độc. Ta cất bước đạp mây, phi tiêu đỏ rực xé toạc màn đêm. #CyberNinja #Cyber #RedTheme #Ninja",
+    "Bàn gỗ mộc ướt đẫm hơi nước, chén trà đỏ thẫm tỏa hương thơm thanh khiết của thảo mộc cổ xưa.\nVạn vật tuần hoàn theo lẽ tự nhiên, vội vã chỉ làm đục đi bản tính sơ khai của kiếm đạo.\n#TraDao #VoDangKiem #CyberNinja #TamTrang #RedNeon #ZenMaster",
+    "Cầm trên tay ly cà phê bốc khói, kiếm khách tựa lưng vào bức tường gạch loang lổ vết số.\nChẳng cần đường sữa để xoa dịu thực tại, kiếm khách chấp nhận sự trần trụi của số phận.\n#CoffeeTime #CyberSamurai #NightRain #NeonRed #TrietLy",
+    "Vị đắng đầu lưỡi thấm dần vào cốt tủy, hóa thành ngọn hỏa diễm thuần khiết tĩnh lặng sâu thẳm. Lưỡi kiếm plasma đỏ rực chém đứt u mê, đọng lại vị ngọt hoài niệm cuối trời mưa. #CyberNinja #VoDang #RedNeon",
+    "Nước sôi reo mảnh hồn sắt nguội, mưa rả rích trôi mấy tầng mã độc. Lưỡi katana đỏ rực thề cùng hoa sakura ảo ảnh giữ trọn đạo nghĩa nghìn đời. \n#CyberNinja #Bushido #RedTheme #Katana",
+    "Giọt độc nhị phân đọng ở đầu môi chát đắng, đoạn trường mới thấu vị ngọt Thái Cực luân hồi. Đen tuyền giáp sắt, ta đứng trên đỉnh ma trận ngắm hư vô.\n#CyberNinja #BátQuái #DaoGia",
+    "Mưa rả rích rây hạt trên ngói điện, tiếng nước sôi reo tí tách pha loãng dòng dữ liệu chảy xiết. Áo giáp đen viền đỏ hòa vào bóng đêm, ta mài phi tiêu năng lượng chờ trăng rụng. #CyberNinja #CyberShinobi #Matrix",
+    "Mưa neon gầm rú ngoài vách kính; gươm báu Võ Đang tựa lạnh lùng góc bàn mộc. Nâng chén gốm thô, thu hết bão giông nhân gian vào vị đắng tĩnh lặng. \n#CyberNinja #Trà #RedTheme #TamTrang",
+    "Đêm neon rỉ máu, giọt đen đặc sánh vắt kiệt tâm can. Đầu lưỡi tê dại vị sắt, hậu vị thâm trầm tựa kiếm khí xuất vỏ. \n\n#CyberNinja #CàPhêĐắng #Cyberpunk",
+    "Mưa rũ mái ngói ảo, tiếng nước réo hầm hập pha loãng sát khí. Gươm plasma đỏ thuần tịnh ngậm chặt hư vô, an nhiên giữa bão dữ.\n#CyberNinja #VõĐang #Cyberpunk",
+    "Khói trà ấm lượn lờ tan vào mưa neon băng giá; vỏ giáp đen thẫm khóc ròng khúc dạ khúc Bushido. Lưỡi kiếm chu sa thề khắc tận xương tủy! \n#CyberNinja #Bushido #RedTheme",
+    "Hào Âm đứt đoạn, Hào Dương liền mạch, vẽ nên bức tranh muôn màu của cõi thực và cõi ảo.\nDĩ bất biến ứng vạn biến, lấy quy luật muôn đời của vũ trụ làm kim chỉ nam soi đường.\n#Taoism #QuantumDao #RedMatrix #ChiemNghiem",
+    "Treo mình giữa không trung trên sợi dây cáp nano phát sáng, ánh mắt đỏ sắc lẹm xuyên thủng màn đêm.\nTự do không phải là trốn chạy, mà là khả năng làm chủ bóng tối và kiểm soát vận mệnh của chính mình.\n#StealthMaster #RedEnergy #NightAssassin #VoSiDao"
   ]
 }

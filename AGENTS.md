@@ -24,6 +24,12 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
 - **Continuous Rotation**: Khi đăng hết chu kỳ 5-6 chủ đề (hoặc sang ngày mới), hệ thống tự động sinh đợt ảnh mới toanh và xoay vòng lại từ Bài #1.
 - **Stale Batch Auto-Heal**: Nếu `daily_posts.json` chứa ảnh từ ngày cũ, scheduler tự động nhận diện và gọi `generate_daily_batch(force_regenerate=True)` trước khi đăng.
 
+## 💎 4K AI Super-Resolution Engine (upscaler_engine.py)
+- **Engine**: `Real-ESRGAN NCNN Vulkan` (`xinntao/Real-ESRGAN`) chạy trực tiếp trên GPU rời NVIDIA GeForce GTX 950M.
+- **Model**: `realesrgan-x4plus-anime` chuyên biệt cho viền kiếm, giáp obsidian, và hiệu ứng ánh sáng neon đỏ.
+- **Scale 4X**: Tự động khử vỡ hạt JPEG, phóng to từ 768x768 lên **3072x3072 (True 4K)** chuẩn nét căng (Quality 95).
+- **Auto-Pipeline**: Tích hợp trực tiếp vào `daily_cyber_generator.py` — cứ tải xong ảnh là tự động upscale 4K ngay lập tức.
+
 ## ✍️ Zero-Duplicate Caption Engine (caption_engine.py)
 - **Tầng 1 (Gemini AI)**: Tự động dùng `GEMINI_API_KEY` (từ `.env`) sinh thơ/status độc bản mỗi ngày theo tâm trạng thực tế qua `gemini-3.5-flash-lite`.
 - **Tầng 2 (Lịch sử chống lặp & RapidFuzz)**: Lưu toàn bộ lịch sử vào `caption_history.json`, kiểm tra độ tương đồng bằng `rapidfuzz` (threshold 58%) trước khi chốt bài đăng.

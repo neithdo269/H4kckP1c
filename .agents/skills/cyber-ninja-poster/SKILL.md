@@ -46,6 +46,12 @@ Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh ki
   - **Tầng 2 (Lịch sử chống lặp & RapidFuzz)**: Lưu toàn bộ lịch sử vào `caption_history.json` và kiểm tra độ tương đồng bằng `rapidfuzz` (ngưỡng 58%) trước khi chốt status; nếu trùng lặp tự động yêu cầu AI sinh câu khác.
   - **Tầng 3 (Fallback Ngoại tuyến)**: Nếu mất mạng hoặc API bận, hệ thống chuyển sang **Ma trận hoán vị Đạo Gia** (ghép ngẫu nhiên giữa 10 trạng thái tâm cảnh × 10 kiếm chiêu × 10 triết lý hư vô = hơn 1.000 biến thể không trùng nhau cho mỗi chủ đề).
 
+- **Động cơ nâng cấp ảnh 4K sắc nét (`upscaler_engine.py`)**:
+  - **Công nghệ**: Tích hợp mô hình AI Super-Resolution **Real-ESRGAN NCNN Vulkan** (`xinntao/Real-ESRGAN`), tận dụng GPU rời NVIDIA GeForce GTX 950M với tốc độ xử lý ~15-20s/ảnh.
+  - **Model**: `realesrgan-x4plus-anime` tối ưu chuyên sâu cho tranh nghệ thuật số, viền kiếm rực sáng, giáp hắc thiết obsidian và các hạt ánh sáng neon đỏ.
+  - **Scale 4X Ultra HD**: Phóng to 4 lần (từ 768x768 ➔ **3072x3072 (Chuẩn 3K/4K)** hoặc 1015x580 ➔ **4060x2320 (4K 16:9 Widescreen)**), khử sạch hoàn toàn hiện tượng vỡ hạt JPEG hay mờ nhòe.
+  - **Chất lượng đầu ra**: Lưu ở chuẩn JPEG Quality 95 hoặc PNG, dung lượng đạt chuẩn nét căng trên màn hình Laptop, Tablet Tab A9 và X.com.
+
 ---
 
 ## 3. Kiến Trúc "Song Kiếm Hợp Bích" (Laptop + Tablet Sync)
