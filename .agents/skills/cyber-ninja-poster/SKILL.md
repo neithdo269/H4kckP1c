@@ -48,6 +48,19 @@ Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh ki
     * Lưu trữ lịch sử theo ngày: `daily_archive/YYYY_MM_DD/` và tự động backup lên Google Drive thư mục **`c1DKck4h`**.
     * Thư mục gốc `d:\2. H4kckP1c` luôn giữ sạch sẽ tuyệt đối, không có file ảnh lẻ.
 
+- **Động cơ Đồng Bộ Chi Tiết Ngữ Nghĩa & Ổn Định Trực Quan (`semantic_sync_engine.py`)**:
+  - **Đạo diễn Thị Giác Song Ngữ (Gemini Co-Director)**: Thay vì sinh caption và prompt ảnh rời rạc, hệ thống gọi Gemini tạo **Scene Manifest đồng bộ 100%**: Mọi chi tiết trong bài thơ (chén gốm thô, mưa gõ vách kính, thanh gươm tựa góc bàn mộc, tuyết phủ vai áo) đều được dịch chính xác thành các token mô tả cụ thể trong prompt sinh ảnh FLUX.
+  - **Neo giữ đặc trưng nhân vật (Character Identity Anchor)**: Khóa cứng ngoại hình kiếm khách qua chuỗi token chuẩn: giáp nanotech obsidian đen mờ (`sleek matte obsidian nanotech armor`), rãnh viền neon đỏ thẫm (`crimson red circuit seams`), nửa mặt nạ visor hiển thị HUD đỏ (`half-face cyber visor with crimson HUD`), khăn choàng holographic đỏ tung bay.
+  - **Độ ổn định hình học thanh kiếm (Weapon Geometry Stability)**: Định danh chuẩn xác từng loại kiếm (Kiếm thẳng hai lưỡi Võ Đang Jian, Katana cong Samurai, Ninjato thẳng), bổ sung token kiểm soát bàn tay (`anatomically correct hands, perfect sword geometry`) và loại trừ biến dạng (`no duplicate weapons, no crooked blade, no deformed fingers`).
+  - **Ma trận ghép đôi ngoại tuyến (Offline Paired Matrix)**: Khi mất mạng hoặc không dùng API, hệ thống kích hoạt kho cặp (Status Tiếng Việt + Prompt FLUX Chi Tiết) được ghép đôi 1:1, đảm bảo dù chạy offline thì chữ và ảnh vẫn ăn khớp tuyệt đối.
+
+- **Kho Repo, Add-on & Codebase Chuyên Dụng Hỗ Trợ Đồng Bộ & Ổn Định Chi Tiết**:
+  - **[HVision-NKU/StoryDiffusion](https://github.com/HVision-NKU/StoryDiffusion)**: Công nghệ *Consistent Self-Attention* duy trì nhất quán 100% khuôn mặt, trang phục và đạo cụ của nhân vật xuyên suốt nhiều khung cảnh truyện/storyboard dài tập.
+  - **[lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus)**: Bộ công cụ sinh ảnh Stable Diffusion XL đỉnh cao với động cơ mở rộng prompt tự động (*Fooocus-Prompt-Expansion*), chế độ *Image Prompt (CPDS)* và *FaceSwap* giúp cố định dáng vẻ nhân vật mà không bị biến dạng cơ thể hay lỗi bàn tay.
+  - **[tencent-ailab/IP-Adapter](https://github.com/tencent-ailab/IP-Adapter)**: Bộ giải mã hình ảnh tham chiếu (Image Prompt Adapter) giúp "ghim" thiết kế giáp Obsidian và thanh kiếm đỏ thẫm vào mọi prompt mới mà không làm mất chất riêng.
+  - **[adieyal/sd-dynamic-prompts](https://github.com/adieyal/sd-dynamic-prompts)**: Động cơ tạo prompt động và template Jinja2, cho phép đồng bộ biến số giữa câu chữ status và chi tiết tạo ảnh trong Diffusion.
+  - **[Mikubill/sd-webui-controlnet](https://github.com/Mikubill/sd-webui-controlnet)**: Kiểm soát tư thế cầm kiếm (OpenPose), phối cảnh 3D (Depth) và đường viền lưỡi kiếm (Canny/LineArt) chống cong vênh méo mó.
+
 - **Động cơ sinh status thơ độc bản 100% không trùng lặp (`caption_engine.py`)**:
   - **Tầng 1 (Gemini AI)**: Tự động dùng `GEMINI_API_KEY` (đã có sẵn trong file `.env`) để viết thơ/status độc bản mỗi ngày theo tâm trạng thực tế qua mô hình `gemini-3.5-flash-lite`.
   - **Tầng 2 (Lịch sử chống lặp & RapidFuzz)**: Lưu toàn bộ lịch sử vào `caption_history.json` và kiểm tra độ tương đồng bằng `rapidfuzz` (ngưỡng 58%) trước khi chốt status; nếu trùng lặp tự động yêu cầu AI sinh câu khác.

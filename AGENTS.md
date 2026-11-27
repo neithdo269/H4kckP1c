@@ -47,6 +47,17 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
 - **Định dạng**: Looping GIF (<15MB, chuẩn Twitter/X tự động phát lặp vô tận trên feed) và MP4.
 - **Tần suất đăng**: Canh giờ tự động **khoảng mỗi 1h25 (85 phút = 1.42 giờ)** đăng 1 bài (xoay tua ngẫu nhiên giữa Ảnh động GIF và Bộ ảnh tĩnh 4K).
 
+## 🎯 Semantic Co-Director & Visual Stability Engine (semantic_sync_engine.py)
+- **100% Semantic Synchronization**: Loại bỏ hoàn toàn độ lệch giữa thơ và ảnh. Gọi Gemini tạo kịch bản JSON đồng thời gồm bài thơ tiếng Việt và prompt tiếng Anh cho Flux: Mọi chi tiết trong thơ (chén gốm thô, gươm tựa góc bàn mộc, vách kính mưa neon) đều được ánh xạ trực tiếp thành từ khóa trong prompt.
+- **Character Identity Anchor**: Cố định ngoại hình kiếm khách (`matte obsidian carbon-fiber nanotech armor, crimson red circuit seams, half-face visor HUD, flowing crimson scarf`).
+- **Weapon Stability**: Định hình chuẩn xác lưỡi kiếm (Wudang Jian thẳng, Katana cong, Ninjato thẳng) và giải phẫu bàn tay (`anatomically correct hands, perfect sword geometry`), triệt tiêu méo mó hoặc đa kiếm.
+- **Top Ecosystem Repos**:
+  - `HVision-NKU/StoryDiffusion`: Consistent Self-Attention cho nhân vật xuyên suốt nhiều khung cảnh.
+  - `lllyasviel/Fooocus`: Mở rộng prompt, CPDS & FaceSwap chống biến dạng cơ thể.
+  - `tencent-ailab/IP-Adapter`: Giữ nguyên chất liệu giáp & kiếm qua image prompt.
+  - `adieyal/sd-dynamic-prompts`: Đồng bộ biến số giữa câu chữ thơ và prompt Diffusion.
+  - `Mikubill/sd-webui-controlnet`: Khóa góc đặt kiếm và tư thế võ thuật chuẩn xác.
+
 ## ✍️ Zero-Duplicate Caption Engine (caption_engine.py)
 - **Tầng 1 (Gemini AI)**: Tự động dùng `GEMINI_API_KEY` (từ `.env`) sinh thơ/status độc bản mỗi ngày theo tâm trạng thực tế qua `gemini-3.5-flash-lite`.
 - **Tầng 2 (Lịch sử chống lặp & RapidFuzz)**: Lưu toàn bộ lịch sử vào `caption_history.json`, kiểm tra độ tương đồng bằng `rapidfuzz` (threshold 58%) trước khi chốt bài đăng.
@@ -54,6 +65,7 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
 
 ## 🛠️ Key CLI Commands
 - Refresh Opera GX Login: `python x_poster.py --login`
+- Test Semantic Sync (Co-Director): `python semantic_sync_engine.py`
 - Test Image Generation: `python daily_cyber_generator.py`
 - Test Manual Posting (Single Post): `python x_poster.py --post-id 1`
 - Test Wallpaper Switch: `python x_poster.py --set-wallpaper-id 1`

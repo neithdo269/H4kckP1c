@@ -34,6 +34,8 @@ def notify_windows(title: str, message: str):
 
 def set_windows_wallpaper(image_path) -> bool:
     """Tự động đổi hình nền Desktop Windows sang tấm ảnh tương ứng."""
+    if sys.platform != "win32":
+        return True
     try:
         import ctypes
         import winreg
@@ -783,6 +785,7 @@ def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_
 def main():
     parser = argparse.ArgumentParser(description="Tool tự động đăng bài Cyber Ninja lên X.com (@NeithOd_7) mặc định bằng Opera GX")
     parser.add_argument("--login", action="store_true", help="Mở Opera GX để đăng nhập X.com và lưu phiên")
+    parser.add_argument("--post-next", action="store_true", help="Tự động tìm và đăng bài tiếp theo trong vòng xoay (dùng cho GitHub Actions / Cloud Cron)")
     parser.add_argument("--post-id", type=int, choices=[1, 2, 3, 4, 5, 6], help="Đăng bài theo ID cụ thể (1-6) và đổi wallpaper")
     parser.add_argument("--post-all", action="store_true", help="Đăng toàn bộ các bài trong ngày (cách nhau một khoảng delay)")
     parser.add_argument("--delay-minutes", type=int, default=5, help="Số phút chờ giữa các bài đăng khi dùng --post-all (mặc định: 5 phút)")
@@ -878,6 +881,36 @@ def main():
             except Exception:
                 pass
         return success
+
+    if args.post_next:
+        state = load_daily_state()
+        today_str = datetime.now().strftime("%Y-%m-%d")
+        is_new_day = state.get("date") != today_str
+        unposted = [p for p in posts if p["id"] not in state.get("posted_ids", [])]
+
+        if is_new_day or not unposted:
+            print(f"[*] [{'Phát hiện ngày mới' if is_new_day else 'Đã đăng hết vòng lặp'}] - Đang tạo đợt ảnh & status mới...")
+            try:
+                from daily_cyber_generator import generate_daily_batch
+                posts = generate_daily_batch(force_regenerate=True)
+                state["date"] = today_str
+                state["posted_ids"] = []
+                save_daily_state(state)
+                unposted = posts
+            except Exception as e:
+                print(f"[-] Lỗi sinh đợt mới: {e}")
+                unposted = posts
+
+        if unposted:
+            target = unposted[0]
+            print(f"\n[POST-NEXT] >>> Tiến hành đăng bài tiếp theo: #{target['id']} ({target['theme_title']}) <<<")
+            if random.random() < 0.5:
+                args.animation = True
+            ok = execute_post(target)
+            sys.exit(0 if ok else 1)
+        else:
+            print("[-] Không có bài nào cần đăng.")
+            sys.exit(0)
 
     if args.post_id:
         target = next((p for p in posts if p["id"] == args.post_id), None)

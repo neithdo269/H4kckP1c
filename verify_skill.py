@@ -56,11 +56,15 @@ required_files = [
     "run_daily_all.py",
     "start_silent.vbs",
     "sync_tab_wallpaper.py",
-    "gdrive_uploader.py"
+    "gdrive_uploader.py",
+    "semantic_sync_engine.py",
+    "upscaler_engine.py",
+    "animation_engine.py",
+    "caption_engine.py"
 ]
 missing = [f for f in required_files if not (BASE_DIR / f).exists()]
 status = "PASS" if not missing else "FAIL"
-checks.append(("3. Các file mã nguồn vận hành", status, "Đầy đủ 6/6 file" if not missing else f"Thiếu: {missing}"))
+checks.append(("3. Các file mã nguồn vận hành", status, f"Đầy đủ {len(required_files)}/{len(required_files)} file" if not missing else f"Thiếu: {missing}"))
 
 # 4. Kiểm tra Win32 Wallpaper API
 try:

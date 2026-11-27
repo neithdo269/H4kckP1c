@@ -186,16 +186,33 @@ def generate_daily_batch(force_regenerate: bool = True):
         theme_id = item["id"]
         theme_name = item["theme"]
         theme_title = item["theme_title"]
-        prompt_main = item["prompt_main"]
-        prompt_extra = item["prompt_extra"]
         
-        # Sinh status thơ/triết lý ĐỘC BẢN 100% không trùng lặp (Gemini AI + RapidFuzz + History)
+        # 1. Gọi hệ thống Semantic Co-Director để tạo kịch bản đồng bộ 100% giữa Thơ và Chi tiết hình ảnh
+        sync_summary = "Đồng bộ chi tiết trực quan"
         try:
-            from caption_engine import get_unique_caption
-            caption = get_unique_caption(theme_id, theme_name, theme_title)
+            from semantic_sync_engine import get_synchronized_scene
+            from caption_engine import load_caption_history, record_caption_to_history
+            
+            history_data = load_caption_history()
+            past_captions = history_data.get("past_captions", [])
+            
+            sync_scene = get_synchronized_scene(theme_id, theme_name, theme_title, past_captions)
+            caption = sync_scene["caption"]
+            prompt_main = sync_scene["prompt_main"]
+            prompt_extra = sync_scene["prompt_extra"]
+            sync_summary = sync_scene.get("sync_summary", "")
+            
+            # Lưu caption vào lịch sử
+            record_caption_to_history(caption, theme_title, theme_id)
         except Exception as e:
-            print(f"    [!] Fallback caption tĩnh do: {e}")
-            caption = random.choice(item["captions"])
+            print(f"    [!] Fallback sang cấu hình tĩnh do: {e}")
+            prompt_main = item["prompt_main"]
+            prompt_extra = item["prompt_extra"]
+            try:
+                from caption_engine import get_unique_caption
+                caption = get_unique_caption(theme_id, theme_name, theme_title)
+            except Exception:
+                caption = random.choice(item["captions"])
         
         # Đường dẫn file ảnh 1 (Cảnh chính)
         filename_main = f"cyber_ninja_{theme_id:02d}.jpg"
@@ -292,6 +309,9 @@ def generate_daily_batch(force_regenerate: bool = True):
             "animation_path": str(dest_anim.resolve()) if dest_anim.exists() else None,
             "archive_paths": archive_paths,
             "caption": caption,
+            "prompt_main": prompt_main,
+            "prompt_extra": prompt_extra,
+            "sync_summary": sync_summary,
             "created_at": datetime.now().isoformat()
         })
         

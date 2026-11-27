@@ -29,3 +29,5 @@ $RECYCLE.BIN/
 .DS_Store
 test_output/
 tools/
+*.zip
+test_*.py
