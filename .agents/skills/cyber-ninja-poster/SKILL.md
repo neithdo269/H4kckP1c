@@ -48,6 +48,18 @@ Tất cả hình ảnh và bài thơ caption tiếng Việt đều xoay quanh ki
     * Lưu trữ lịch sử theo ngày: `daily_archive/YYYY_MM_DD/` và tự động backup lên Google Drive thư mục **`c1DKck4h`**.
     * Thư mục gốc `d:\2. H4kckP1c` luôn giữ sạch sẽ tuyệt đối, không có file ảnh lẻ.
 
+- **Động Cơ Tự Hoàn Thiện & Tiến Hóa Nghệ Thuật (`self_improving_engine.py`)**:
+  - **Triết lý "Càng tạo ảnh nhiều - Càng vẽ đẹp & chuẩn xác hơn"**: Hệ thống không sinh ảnh mù quáng mà có **Bộ Nhớ Nghệ Thuật Tích Lũy (`artistic_memory.json`)**. Cứ sau mỗi tác phẩm được tạo ra, một Giám khảo Thị Giác (Art Critic) sẽ tự động chấm điểm (độ sắc nét của kiếm, giải phẫu bàn tay, độ tương phản ánh sáng neon đỏ) và ghi nhận điểm số.
+  - **Cơ chế Tích lũy Bộ Gen Từ Khóa (Winning Traits & Flaw Registry)**: Các cụm từ mô tả đem lại bức ảnh điểm cao (như `volumetric crimson ray-traced lighting`, `anatomically correct gauntlet fingers`, `impeccably straight Wudang Jian`) được gắn nhãn là "Gen Ưu Tú" và tự động tiêm vào các thế hệ ảnh kế tiếp; ngược lại các từ khóa gây lỗi bàn tay hay méo kiếm sẽ bị đào thải.
+  - **Cấp độ Tiến hóa (Artistic Evolution Level)**: Tăng cấp dần theo số lượng tác phẩm đã qua đào tạo (`LVL 1` ➔ `LVL 2` ➔ `LVL 10`...), giúp chất lượng tranh ở bài thứ 100 luôn vượt trội, chi tiết và mượt mà hơn hẳn bài đầu tiên.
+
+- **Kho Repo & Nghiên Cứu Đỉnh Cao Về Tự Hoàn Thiện Prompt Ảnh (Self-Improving AI Art)**:
+  - **[THUDM/ImageReward (zai-org/ImageReward)](https://github.com/THUDM/ImageReward)**: Mô hình phần thưởng (Reward Model) đầu tiên dựa trên sở thích con người cho Text-to-Image, đóng vai trò giám khảo khách quan chấm điểm bức ảnh đạt chuẩn thẩm mỹ và khớp chữ hay không.
+  - **[google-research/promptbreeder](https://github.com/google-research/promptbreeder)**: Động cơ tiến hóa prompt của Google DeepMind sử dụng thuật toán di truyền (Genetic Algorithm) để tự động đột biến và lai tạo các thế hệ prompt ngày càng hoàn thiện.
+  - **[LAION-AI/aesthetic-predictor](https://github.com/LAION-AI/aesthetic-predictor)**: Mô hình mạng nơ-ron CLIP chấm điểm thẩm mỹ (Aesthetic Score 1-10) dự đoán trực tiếp mức độ hấp dẫn của bức tranh.
+  - **[m-bain/dpo-diffusion (Diffusion-DPO)](https://github.com/m-bain/dpo-diffusion)**: Công nghệ Direct Preference Optimization huấn luyện mô hình khuếch tán nghiêng về các bức ảnh đẹp hơn dựa trên dữ liệu đánh giá lịch sử.
+  - **[stanfordnlp/dspy](https://github.com/stanfordnlp/dspy)**: Khung lập trình tối ưu hóa prompt tự động qua các teleprompter dựa trên phản hồi của hệ thống đánh giá.
+
 - **Động cơ Đồng Bộ Chi Tiết Ngữ Nghĩa & Ổn Định Trực Quan (`semantic_sync_engine.py`)**:
   - **Đạo diễn Thị Giác Song Ngữ (Gemini Co-Director)**: Thay vì sinh caption và prompt ảnh rời rạc, hệ thống gọi Gemini tạo **Scene Manifest đồng bộ 100%**: Mọi chi tiết trong bài thơ (chén gốm thô, mưa gõ vách kính, thanh gươm tựa góc bàn mộc, tuyết phủ vai áo) đều được dịch chính xác thành các token mô tả cụ thể trong prompt sinh ảnh FLUX.
   - **Neo giữ đặc trưng nhân vật (Character Identity Anchor)**: Khóa cứng ngoại hình kiếm khách qua chuỗi token chuẩn: giáp nanotech obsidian đen mờ (`sleek matte obsidian nanotech armor`), rãnh viền neon đỏ thẫm (`crimson red circuit seams`), nửa mặt nạ visor hiển thị HUD đỏ (`half-face cyber visor with crimson HUD`), khăn choàng holographic đỏ tung bay.

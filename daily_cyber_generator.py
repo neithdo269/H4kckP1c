@@ -242,6 +242,14 @@ def generate_daily_batch(force_regenerate: bool = True):
                 with open(archive_main, "rb") as s, open(dest_main, "wb") as d:
                     d.write(s.read())
                 print(f"    -> Đã lưu ảnh chính mới: {filename_main}")
+                
+                # Tự hoàn thiện & Tiến hóa nghệ thuật qua Feedback Loop
+                try:
+                    from self_improving_engine import critique_and_learn_from_image
+                    eval_res = critique_and_learn_from_image(dest_main, theme_name, prompt_main)
+                    print(f"    [🧠 TỰ TIẾN HÓA] Đã học hỏi từ ảnh (Cấp độ: {eval_res['evolution_level']} | Điểm: {eval_res['score']}/10)")
+                except Exception as e_learn:
+                    pass
             elif dest_main.exists():
                 print(f"    [!] Giữ lại ảnh cảnh chính hiện có làm fallback: {filename_main}")
         else:
@@ -267,6 +275,14 @@ def generate_daily_batch(force_regenerate: bool = True):
                 with open(archive_extra, "rb") as s, open(dest_extra, "wb") as d:
                     d.write(s.read())
                 print(f"    -> Đã lưu ảnh suy tưởng mới: {filename_extra}")
+                
+                # Tự hoàn thiện & Tiến hóa nghệ thuật qua Feedback Loop
+                try:
+                    from self_improving_engine import critique_and_learn_from_image
+                    eval_res = critique_and_learn_from_image(dest_extra, theme_name, prompt_extra)
+                    print(f"    [🧠 TỰ TIẾN HÓA] Đã học hỏi từ ảnh phụ (Cấp độ: {eval_res['evolution_level']} | Điểm: {eval_res['score']}/10)")
+                except Exception as e_learn:
+                    pass
             elif dest_extra.exists():
                 print(f"    [!] Giữ lại ảnh suy tưởng hiện có làm fallback: {filename_extra}")
         else:

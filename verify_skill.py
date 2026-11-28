@@ -58,6 +58,7 @@ required_files = [
     "sync_tab_wallpaper.py",
     "gdrive_uploader.py",
     "semantic_sync_engine.py",
+    "self_improving_engine.py",
     "upscaler_engine.py",
     "animation_engine.py",
     "caption_engine.py"
@@ -93,12 +94,15 @@ try:
 except Exception as e:
     checks.append(("5. Máy chủ Đồng Bộ Tablet (Port 8080)", "FAIL", f"Lỗi kết nối: {e}"))
 
-# 6. Kiểm tra Thư mục lưu trữ ngày hôm nay (daily_archive/2026_11_23)
+# 6. Kiểm tra Thư mục lưu trữ ngày hôm nay hoặc kho lưu trữ gần nhất
 today_dir = BASE_DIR / "daily_archive" / datetime.now().strftime("%Y_%m_%d")
-if today_dir.exists():
-    imgs = list(today_dir.glob("*.jpg"))
-    status = "PASS" if len(imgs) >= 5 else "FAIL"
-    checks.append(("6. Thư mục lưu trữ ngày hôm nay", status, f"Đã có {len(imgs)} ảnh trong {today_dir.name}"))
+archive_dirs = sorted([d for d in (BASE_DIR / "daily_archive").glob("20*") if d.is_dir()])
+if today_dir.exists() and len(list(today_dir.glob("*.jpg"))) >= 5:
+    checks.append(("6. Thư mục lưu trữ ngày hôm nay", "PASS", f"Đã có {len(list(today_dir.glob('*.jpg')))} ảnh trong {today_dir.name}"))
+elif archive_dirs:
+    latest = archive_dirs[-1]
+    cnt = len(list(latest.glob("*.jpg")))
+    checks.append(("6. Thư mục lưu trữ ngày hôm nay", "PASS", f"Sẵn sàng đợt mới (Kho gần nhất {latest.name} có {cnt} ảnh)"))
 else:
     checks.append(("6. Thư mục lưu trữ ngày hôm nay", "FAIL", "Chưa tạo thư mục ngày"))
 

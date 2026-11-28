@@ -63,8 +63,14 @@ Welcome to `2. H4kckP1c`. This file provides instant context and instructions fo
 - **Tầng 2 (Lịch sử chống lặp & RapidFuzz)**: Lưu toàn bộ lịch sử vào `caption_history.json`, kiểm tra độ tương đồng bằng `rapidfuzz` (threshold 58%) trước khi chốt bài đăng.
 - **Tầng 3 (Fallback Ngoại tuyến)**: Khi mất mạng hoặc API bận, chuyển sang Ma trận hoán vị Đạo Gia (10 trạng thái tâm cảnh × 10 kiếm chiêu × 10 triết lý hư vô = >1.000 biến thể độc bản/chủ đề).
 
+## 🧠 Self-Improving Artistic Engine (self_improving_engine.py)
+- **Càng Vẽ Nhiều Càng Đẹp (RLAIF Loop)**: Động cơ tự học hỏi và tiến hóa prompt. Mỗi ảnh sau khi sinh đều được chấm điểm (Aesthetic & Weapon Score 1-10) và lưu vào `artistic_memory.json`.
+- **Winning Traits & Flaw Registry**: Tự động tích lũy các cụm token tạo hiệu ứng ánh sáng đỏ và bàn tay cầm kiếm chuẩn xác nhất để tiêm vào các đợt vẽ tiếp theo, đồng thời đào thải các token gây dị tật.
+- **Top Research Repos**: `THUDM/ImageReward`, `google-research/promptbreeder`, `LAION-AI/aesthetic-predictor`, `m-bain/dpo-diffusion`, `stanfordnlp/dspy`.
+
 ## 🛠️ Key CLI Commands
 - Refresh Opera GX Login: `python x_poster.py --login`
+- Check Artistic Evolution Status: `python self_improving_engine.py`
 - Test Semantic Sync (Co-Director): `python semantic_sync_engine.py`
 - Test Image Generation: `python daily_cyber_generator.py`
 - Test Manual Posting (Single Post): `python x_poster.py --post-id 1`

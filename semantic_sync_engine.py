@@ -276,17 +276,39 @@ def get_synchronized_scene(theme_id: int, theme_key: str, theme_title: str, past
     scene_ai = generate_synchronized_scene_gemini(theme_id, theme_key, theme_title, past_captions)
     if scene_ai:
         print("    [✓] Gemini Co-Director đã tạo kịch bản đồng bộ ngữ nghĩa 100%!")
+        # Kế thừa các 'gen' từ khóa tiến hóa từ Artistic Memory Bank
+        try:
+            from self_improving_engine import get_evolved_prompt_modifiers
+            evolved_mods = get_evolved_prompt_modifiers(theme_key)
+            if evolved_mods:
+                scene_ai["prompt_main"] = f"{scene_ai['prompt_main']}, {evolved_mods}"
+                scene_ai["prompt_extra"] = f"{scene_ai['prompt_extra']}, {evolved_mods}"
+                scene_ai["sync_summary"] += f" | Gen tiến hóa: {evolved_mods[:50]}..."
+        except Exception:
+            pass
         return scene_ai
 
     # 2. Fallback ngoại tuyến: Lấy từ ma trận đồng bộ 1:1 có sẵn
     print("    [!] Chuyển sang Ma trận Đồng Bộ Ngoại Tuyến (Offline Paired Matrix)...")
     options = OFFLINE_PAIRED_SYNC.get(theme_id, OFFLINE_PAIRED_SYNC[1])
     chosen = random.choice(options)
+    
+    p_main = chosen["prompt_main"]
+    p_extra = chosen["prompt_extra"]
+    try:
+        from self_improving_engine import get_evolved_prompt_modifiers
+        evolved_mods = get_evolved_prompt_modifiers(theme_key)
+        if evolved_mods:
+            p_main = f"{p_main}, {evolved_mods}"
+            p_extra = f"{p_extra}, {evolved_mods}"
+    except Exception:
+        pass
+
     return {
         "caption": chosen["caption"],
-        "prompt_main": chosen["prompt_main"],
-        "prompt_extra": chosen["prompt_extra"],
-        "sync_summary": "Đồng bộ ngoại tuyến 1:1 qua Ma trận Đạo Gia chuẩn hóa"
+        "prompt_main": p_main,
+        "prompt_extra": p_extra,
+        "sync_summary": "Đồng bộ ngoại tuyến 1:1 qua Ma trận Đạo Gia & Gen tiến hóa"
     }
 
 # ==================== 5. KIỂM THỬ ĐƠN VỊ ====================
