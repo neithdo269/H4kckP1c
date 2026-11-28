@@ -58,7 +58,7 @@ def main():
         print("=====================================================================")
         print(f"   HỆ THỐNG TỰ ĐỘNG CANH GIỜ ĐĂNG BÀI (MỖI {interval} GIỜ) & ĐỔI HÌNH NỀN   ")
         print("=====================================================================")
-        run_schedule_loop(interval_hours=interval)
+        run_schedule_loop(interval_hours=interval, use_opera=False)
         return
 
     print("=====================================================================")
@@ -95,7 +95,7 @@ def main():
         return
 
     method = "api" if (has_api and not has_session) else "browser"
-    print(f"[*] Phương thức sử dụng: {method.upper()} (Opera GX)")
+    print(f"[*] Phương thức sử dụng: {method.upper()} (Chromium Silent)")
     
     for i, post in enumerate(posts):
         post_images = post.get("image_paths") or [post["image_path"]]
@@ -104,7 +104,7 @@ def main():
         if method == "api":
             success = tweepy_post_tweet(post_images, post["caption"])
         else:
-            success = playwright_post_tweet(post_images, post["caption"], headless=True)
+            success = playwright_post_tweet(post_images, post["caption"], headless=True, use_opera=False)
 
         if success:
             set_windows_wallpaper(post.get("image_path") or post_images[0])

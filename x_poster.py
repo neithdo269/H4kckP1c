@@ -97,6 +97,30 @@ if ENV_FILE.exists():
                 k, v = line.split("=", 1)
                 os.environ[k.strip()] = v.strip().strip('"').strip("'")
 
+def neutralize_opera_splash():
+    """Tự động vô hiệu hóa opera_gx_splash.exe để triệt tiêu hoàn toàn màn hình chờ Opera GX."""
+    try:
+        local_app_data = os.environ.get("LOCALAPPDATA", "")
+        if not local_app_data:
+            return
+        opera_dir = Path(local_app_data) / "Programs" / "Opera GX"
+        if not opera_dir.exists():
+            return
+        for splash_file in opera_dir.glob("**/opera_gx_splash.exe"):
+            try:
+                disabled_name = splash_file.with_name("opera_gx_splash.exe.disabled")
+                if not disabled_name.exists():
+                    splash_file.rename(disabled_name)
+                else:
+                    splash_file.unlink()
+            except Exception:
+                pass
+    except Exception:
+        pass
+
+# Triệt tiêu màn hình splash ngay khi nạp module
+neutralize_opera_splash()
+
 def get_opera_gx_path() -> str:
     """Tự động tìm đường dẫn file thực thi của trình duyệt Opera GX trên Windows."""
     # 1. Kiểm tra từ biến môi trường nếu có cấu hình thủ công
@@ -191,7 +215,7 @@ def playwright_login(use_opera: bool = True):
         browser.close()
     return True
 
-def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera: bool = True):
+def playwright_post_tweet(images, caption: str, headless: bool = True, use_opera: bool = False):
     """Đăng ảnh + status lên X.com bằng trình duyệt Opera GX và phiên đã lưu.
     Tham số `images` có thể là đường dẫn 1 ảnh (str) hoặc danh sách nhiều ảnh (list[str]).
     """
@@ -587,7 +611,7 @@ def save_daily_state(state):
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
 
-def run_schedule_loop(use_opera: bool = True, method: str = "browser", interval_hours: float = DEFAULT_INTERVAL_HOURS, check_interval_sec: int = 30):
+def run_schedule_loop(use_opera: bool = False, method: str = "browser", interval_hours: float = DEFAULT_INTERVAL_HOURS, check_interval_sec: int = 30):
     """Vòng lặp tự động canh thời gian: Cứ mỗi 2.5 giờ đăng 1 bài và tự động thay đổi hình nền Windows."""
     from datetime import datetime
     interval_seconds = int(interval_hours * 3600)
@@ -797,15 +821,20 @@ def main():
     parser.add_argument("--no-wallpaper", action="store_true", help="Không tự động đổi hình nền Windows khi đăng bài")
     parser.add_argument("--method", choices=["browser", "api"], default="browser", help="Phương thức đăng: 'browser' (Mặc định: Opera GX) hoặc 'api' (Tweepy)")
     parser.add_argument("--headless", action="store_true", help="Chạy browser ở chế độ ẩn (headless)")
+    parser.add_argument("--use-opera", action="store_true", help="Ưu tiên dùng Opera GX thay vì Chromium mặc định")
     parser.add_argument("--no-opera", action="store_true", help="Không dùng Opera GX, dùng Chromium mặc định của Playwright")
     parser.add_argument("--dry-run", action="store_true", help="Chỉ hiển thị nội dung sẽ đăng, không gửi lên X")
 
     args = parser.parse_args()
-    use_opera = not args.no_opera
 
     if args.login:
+        use_opera = not args.no_opera
         playwright_login(use_opera=use_opera)
         return
+
+    # Đối với các tác vụ chạy tự động/nền (--schedule, --post-id, --post-next, --post-all),
+    # mặc định sử dụng Chromium siêu êm ái, KHÔNG mở bất kỳ màn hình khởi động/splash nào.
+    use_opera = args.use_opera and not args.no_opera
 
     posts = load_daily_posts()
     if not posts:
